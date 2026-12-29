@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>英语单词背诵</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Nunito:wght@500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+/* ============================================================
+   主题变量：透明底 + 跟随系统浅色/深色
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: #fff; }
+@media (prefers-color-scheme: dark) { html, body { background: #000; } }
+:root {
+  color-scheme: light dark;
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", "Yuanti SC", "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  --ink: #111114;
+  --ink2: rgba(60, 60, 67, .64);
+  --ink3: rgba(60, 60, 67, .40);
+  --hair: rgba(60, 60, 67, .16);
+  --accent: #0a84ff;
+  --accent-2: #54b3ff;
+  --ok: #0f9b8e;
+  --danger: #ff453a;
+  --glass-top: rgba(255, 255, 255, .40);
+  --glass-mid: rgba(255, 255, 255, .10);
+  --glass-bot: rgba(255, 255, 255, .22);
+  --glass-border: rgba(255, 255, 255, .85);
+  --glass-shadow:
+    0 0 0 1px rgba(15, 30, 60, .055),
+    0 16px 34px rgba(15, 30, 60, .10),
+    0 3px 8px rgba(15, 30, 60, .05),
+    inset 0 1.5px 1px rgba(255, 255, 255, .95),
+    inset 0 -10px 18px rgba(255, 255, 255, .16),
+    inset 0 -1px 2px rgba(15, 30, 60, .06);
+  --gloss-a: rgba(255, 255, 255, .65);
+  --gloss-b: rgba(150, 215, 255, .30);
+  --rim-op: .5;
+  --muted-bg: rgba(120, 130, 150, .16);
+  --track: rgba(120, 120, 128, .22);
+  --switch-off: rgba(120, 120, 128, .30);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f5f5f7;
+    --ink2: rgba(235, 235, 245, .62);
+    --ink3: rgba(235, 235, 245, .36);
+    --hair: rgba(255, 255, 255, .15);
+    --glass-top: rgba(255, 255, 255, .15);
+    --glass-mid: rgba(255, 255, 255, .035);
+    --glass-bot: rgba(255, 255, 255, .08);
+    --glass-border: rgba(255, 255, 255, .22);
+    --glass-shadow:
+      0 0 0 1px rgba(255, 255, 255, .07),
+      0 18px 40px rgba(0, 0, 0, .5),
+      inset 0 1.5px 1px rgba(255, 255, 255, .38),
+      inset 0 -10px 18px rgba(0, 0, 0, .22),
+      inset 0 -1px 2px rgba(255, 255, 255, .05);
+    --gloss-a: rgba(255, 255, 255, .30);
+    --gloss-b: rgba(120, 200, 255, .22);
+    --rim-op: .34;
+    --muted-bg: rgba(120, 130, 150, .20);
+    --track: rgba(120, 120, 128, .35);
+    --switch-off: rgba(120, 120, 128, .40);
+  }
+}
+body {
+  min-height: 100dvh;
+  font-family: var(--font);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.stage { min-height: 100dvh; display: grid; place-items: center; }
+
+.phone {
+  position: relative;
+  width: 400px;
+  height: min(860px, 100dvh);
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ============================================================
+   液态玻璃材质（通透 · 高光 · 折射边）
+   ============================================================ */
+.lg {
+  position: relative;
+  background: linear-gradient(180deg, var(--glass-top) 0%, var(--glass-mid) 46%, var(--glass-bot) 100%);
+  backdrop-filter: blur(11px) saturate(185%);
+  -webkit-backdrop-filter: blur(11px) saturate(185%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.lg::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px;
+  background: conic-gradient(from 200deg at 50% 50%,
+    rgba(255,255,255,.95), rgba(120,200,255,.55), rgba(255,255,255,.30),
+    rgba(200,150,255,.42), rgba(255,255,255,.85), rgba(110,230,255,.5), rgba(255,255,255,.95));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: var(--rim-op); pointer-events: none;
+}
+
+/* ============================================================
+   视图
+   ============================================================ */
+.app { position: absolute; inset: 0; }
+.view {
+  position: absolute; inset: 0;
+  overflow-y: auto; overflow-x: hidden;
+  padding: calc(16px + env(safe-area-inset-top)) 20px calc(118px + env(safe-area-inset-bottom));
+  scrollbar-width: none; -ms-overflow-style: none;
+  display: none;
+}
+.view::-webkit-scrollbar { display: none; }
+.view.active { display: block; animation: viewIn .55s var(--sp-soft, cubic-bezier(.22,.9,.3,1)); }
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(16px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+/* 目录页 / 单词页：顶栏作为独立悬浮玻璃层，内容全屏滚动并从其下方穿过 */
+#viewCatalog.active, #viewDay.active {
+  display: block;
+  overflow: hidden; padding: 0;
+}
+.cat-scroll {
+  position: absolute; inset: 0;
+  overflow-y: auto;
+  padding: calc(74px + env(safe-area-inset-top)) 20px calc(118px + env(safe-area-inset-bottom));
+  scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch;
+}
+.cat-scroll::-webkit-scrollbar { display: none; }
+.cat-topbar {
+  position: absolute; z-index: 8;
+  top: calc(10px + env(safe-area-inset-top)); left: 20px; right: 20px;
+  pointer-events: none;
+}
+.cat-topbar .seg { pointer-events: auto; margin-bottom: 0; }
+.day-scroll {
+  position: absolute; inset: 0;
+  overflow-y: auto;
+  padding: calc(72px + env(safe-area-inset-top)) 16px calc(120px + env(safe-area-inset-bottom));
+  scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch;
+}
+.day-scroll::-webkit-scrollbar { display: none; }
+.day-topbar {
+  position: absolute; z-index: 8;
+  top: calc(10px + env(safe-area-inset-top)); left: 16px; right: 16px;
+  display: flex; align-items: center; gap: 10px;
+  pointer-events: none;
+}
+.day-topbar .hide-row { flex: 1; min-width: 0; pointer-events: auto; margin-bottom: 0; }
+.day-topbar .back-btn {
+  pointer-events: auto;
+  width: 52px; height: 52px;
+  background:
+    linear-gradient(180deg, var(--glass-top) 0%, var(--glass-mid) 46%, var(--glass-bot) 100%);
+  backdrop-filter: blur(14px) saturate(190%);
+  -webkit-backdrop-filter: blur(14px) saturate(190%);
+  border: 1px solid var(--glass-border);
+}
+.cat-topbar .seg.lg, .day-topbar .hide-row.lg, .day-topbar .back-btn.lg {
+  box-shadow:
+    0 18px 40px rgba(15, 30, 60, .16),
+    inset 0 1.5px 1px rgba(255, 255, 255, .55),
+    inset 0 -8px 14px rgba(15, 30, 60, .05);
+}
+@media (prefers-color-scheme: dark) {
+  .cat-topbar .seg.lg, .day-topbar .hide-row.lg, .day-topbar .back-btn.lg {
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .55), inset 0 1.5px 1px rgba(255, 255, 255, .35);
+  }
+}
+.hide-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px 10px 18px;
+  border-radius: 22px;
+}
+.day-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 4px 14px; }
+.day-title-wrap { display: flex; align-items: baseline; gap: 10px; }
+#dayTitle { margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -.3px; color: var(--ink); }
+#dayRange { font-size: 16px; font-weight: 600; color: var(--ink3); }
+.back-btn {
+  width: 42px; height: 42px; border-radius: 50%; flex: none;
+  display: grid; place-items: center;
+  color: var(--ink);
+  transition: transform .45s var(--sp-snappy, cubic-bezier(.32,1.35,.5,1));
+}
+.back-btn:active { transform: scale(.86); }
+.back-btn .ic { width: 20px; height: 20px; stroke-width: 2.4; }
+.day-topbar .back-btn .ic { width: 22px; height: 22px; stroke-width: 2.5; }
+/* ============================================================
+   主页（纯文本排版，无卡片）
+   ============================================================ */
+.home-head { padding: 8px 4px 0; }
+.home-title { margin: 0; font-size: 36px; font-weight: 800; letter-spacing: -.5px; color: var(--ink); }
+.home-meta { margin-top: 6px; text-align: right; font-size: 14px; font-weight: 600; color: var(--ink3); }
+.eyebrow { margin-top: 26px; padding: 0 4px; font-size: 16px; font-weight: 700; color: #f37021; letter-spacing: .4px; }
+@media (prefers-color-scheme: dark) { .eyebrow { color: #ff8b3d; } }
+.countdown { display: flex; align-items: baseline; justify-content: flex-start; gap: 6px; padding: 0 4px; margin-top: 4px; }
+#countDays { font-size: 78px; line-height: 1; font-weight: 800; letter-spacing: -2px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.unit { font-size: 22px; font-weight: 800; color: var(--ink); }
+.count-sub { padding: 0 4px; margin-top: 6px; font-size: 15.5px; font-weight: 500; color: var(--ink2); line-height: 1.5; }
+.count-sub b { color: var(--ink); font-weight: 700; }
+.hair { height: 1px; border: 0; background: var(--hair); margin: 22px 4px; }
+.home-sec { padding: 0 4px; }
+.sec-h2 { margin: 0 0 12px; font-size: 20px; font-weight: 700; letter-spacing: .2px; color: var(--ink); }
+.sec-h2 span { font-variant-numeric: tabular-nums; }
+.prog-bar { height: 9px; border-radius: 5px; background: var(--track); overflow: hidden; }
+.prog-fill {
+  height: 100%; width: 0%; border-radius: 5px;
+  background: linear-gradient(90deg, #0a84ff, #5cc8ff);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.5);
+  transition: width .8s var(--sp-soft, cubic-bezier(.22,.9,.3,1));
+}
+.prog-meta { margin-top: 12px; font-size: 14px; font-weight: 500; color: var(--ink2); line-height: 1.6; }
+.prog-meta b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.prog-meta .dot { margin: 0 6px; color: var(--ink3); }
+.go-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; padding: 16px 4px;
+  font-size: 17px; font-weight: 600; color: var(--accent);
+  text-align: left;
+  transition: transform .45s var(--sp-snappy, cubic-bezier(.32,1.35,.5,1));
+}
+.go-row:active { transform: scale(.975); }
+.go-row .ic { width: 19px; height: 19px; stroke-width: 2.4; }
+
+/* ============================================================
+   目录页（列表）
+   ============================================================ */
+.page-h1 { margin: 0; font-size: 36px; font-weight: 800; letter-spacing: -.5px; color: var(--ink); }
+.page-sub { font-size: 14px; font-weight: 600; color: var(--ink3); }
+.seg { display: flex; position: relative; padding: 4px; border-radius: 999px; }
+.seg-thumb {
+  position: absolute; top: 4px; bottom: 4px; left: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(10,132,255,.20), rgba(10,132,255,.10));
+  border: 1px solid rgba(10,132,255,.22);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.55), 0 4px 12px rgba(10,132,255,.16);
+  will-change: transform, width; pointer-events: none;
+}
+.seg-btn {
+  position: relative; z-index: 1; flex: 1;
+  padding: 9px 0; border-radius: 999px;
+  font-size: 14.5px; font-weight: 700; color: var(--ink2);
+  transition: color .3s ease;
+}
+.seg-btn.active { color: var(--accent); }
+
+.list { border-radius: 24px; padding: 0 16px; }
+.day-row { display: flex; align-items: center; gap: 10px; padding: 13px 0; position: relative; }
+.day-row + .day-row::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--hair); }
+.day-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; text-align: left; }
+.day-name { flex: none; min-width: 62px; font-size: 24px; font-weight: 800; letter-spacing: -.3px; color: var(--ink); transition: color .35s ease; }
+.day-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.day-range { font-size: 15px; font-weight: 600; color: var(--ink2); transition: color .35s ease; }
+.day-cnt { font-size: 12.5px; font-weight: 600; color: var(--ink3); transition: color .35s ease; }
+.ds-btn { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; padding: 4px 0 4px 8px; }
+.ds-top { display: flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 700; color: var(--ink3); transition: color .35s ease; white-space: nowrap; }
+.ds-circle {
+  flex: none;
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1.8px solid var(--ink3);
+  transition: background .4s ease, border-color .4s ease, transform .5s var(--sp-bouncy, cubic-bezier(.3,1.55,.5,1)), box-shadow .4s ease;
+}
+.ds-circle .ic { width: 12px; height: 12px; stroke: #fff; stroke-width: 3; opacity: 0; transform: scale(.3); transition: all .4s var(--sp-bouncy, cubic-bezier(.3,1.55,.5,1)); }
+.ds-date { min-height: 15px; font-size: 12px; font-weight: 600; color: var(--ink3); }
+.day-row.done .day-name { color: var(--ink3); }
+.day-row.done .day-range { color: var(--ink3); opacity: .75; }
+.day-row.done .day-cnt { color: var(--ink3); opacity: .6; }
+.day-row.done .ds-top { color: var(--accent); }
+.day-row.done .ds-circle {
+  background: linear-gradient(180deg, #45aaff 0%, #0a84ff 100%);
+  border-color: transparent;
+  box-shadow: 0 4px 10px rgba(10,132,255,.38);
+}
+.day-row.done .ds-circle .ic { opacity: 1; transform: scale(1); }
+.empty { padding: 30px 0; text-align: center; font-size: 14.5px; font-weight: 600; color: var(--ink3); }
+
+.hide-label { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: .2px; }
+
+.switch {
+  position: relative; flex: none;
+  width: 56px; height: 32px; border-radius: 16px;
+  background: var(--switch-off);
+  box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, .18);
+  transition: background .35s ease, box-shadow .35s ease;
+}
+.switch.on {
+  background: linear-gradient(180deg, #4fb0ff 0%, #0a84ff 100%);
+  box-shadow: inset 0 1.5px 3px rgba(0, 30, 90, .25), 0 0 14px rgba(10, 132, 255, .38);
+}
+.switch .knob {
+  position: absolute; left: 3px; top: 3px;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #ffffff 0%, #ffffff 45%, #eef3fa 100%);
+  box-shadow: 0 3px 7px rgba(0, 0, 0, .22), inset 0 1px 1px rgba(255, 255, 255, .95), inset 0 -3px 5px rgba(20, 40, 90, .10);
+  transition: transform .56s var(--sp-bouncy, cubic-bezier(.3,1.55,.5,1));
+  will-change: transform;
+}
+.switch.on .knob { transform: translateX(24px); }
+.switch.on.snap .knob { animation: knobOn .56s var(--sp-snappy, cubic-bezier(.32,1.35,.5,1)); }
+.switch:not(.on).snap .knob { animation: knobOff .56s var(--sp-snappy, cubic-bezier(.32,1.35,.5,1)); }
+@keyframes knobOn {
+  0% { transform: translateX(0) scale(1); }
+  38% { transform: translateX(12px) scale(1.7, .7); }
+  72% { transform: translateX(24px) scale(.93, 1.07); }
+  100% { transform: translateX(24px) scale(1); }
+}
+@keyframes knobOff {
+  0% { transform: translateX(24px) scale(1); }
+  38% { transform: translateX(10px) scale(1.7, .7); }
+  72% { transform: translateX(0) scale(.93, 1.07); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+.wcard {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 12px 12px 16px;
+  margin-bottom: 10px;
+  border-radius: 22px;
+  transition: background .4s ease, border-color .4s ease, box-shadow .4s ease, transform .45s var(--sp-snappy, cubic-bezier(.32,1.35,.5,1));
+}
+.wc-main { flex: 1; min-width: 0; }
+.wc-num { font-size: 12px; font-weight: 700; letter-spacing: .5px; color: var(--ink3); margin-bottom: 1px; font-variant-numeric: tabular-nums; transition: color .35s; }
+.wc-word { margin: 0; font-size: 29px; font-weight: 800; line-height: 1.14; letter-spacing: -.1px; color: var(--ink); word-break: break-word; transition: color .35s; }
+.wc-phon { margin-top: 1px; font-size: 15.5px; font-weight: 500; color: var(--ink2); transition: color .35s; }
+.wc-cn { margin-top: 2px; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--ink); transition: opacity .35s ease, color .35s; }
+
+.wc-btn {
+  position: relative; flex: none;
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, .28);
+  border: 1.6px solid var(--ink3);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .6);
+  transition: background .35s ease, border-color .35s ease, box-shadow .35s ease, transform .5s var(--sp-bouncy, cubic-bezier(.3,1.55,.5,1));
+}
+@media (prefers-color-scheme: dark) { .wc-btn { background: rgba(255, 255, 255, .08); } }
+.wc-btn:active { transform: scale(.82); }
+.wc-btn .ic { width: 17px; height: 17px; stroke: #fff; stroke-width: 3; opacity: 0; transform: scale(.3); transition: all .4s var(--sp-bouncy, cubic-bezier(.3,1.55,.5,1)); }
+.wc-excl { position: absolute; font-size: 19px; font-weight: 900; line-height: 1; color: #fff; opacity: 0; transform: scale(.3); transition: all .4s var(--sp-bouncy, cubic-bezier(.3,1.55,.5,1)); }
+
+/* 状态 1：已掌握（卡片变灰，按钮蓝色打勾） */
+.wcard[data-state="1"] {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .03) 100%), var(--muted-bg);
+  border-color: transparent;
+  box-shadow: none;
+}
+.wcard[data-state="1"]::before { opacity: 0; }
+.wcard[data-state="1"] .wc-word { color: var(--ink3); }
+.wcard[data-state="1"] .wc-phon { color: var(--ink3); opacity: .8; }
+.wcard[data-state="1"] .wc-num { color: var(--ink3); opacity: .7; }
+.wcard[data-state="1"] .wc-cn { color: var(--ink3); }
+.wcard[data-state="1"] .wc-btn {
+  background: linear-gradient(180deg, #45aaff 0%, #0a84ff 100%);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(10, 132, 255, .38), inset 0 1px 1px rgba(255, 255, 255, .5);
+}
+.wcard[data-state="1"] .wc-btn .ic { opacity: 1; transform: scale(1); }
+
+/* 状态 2：待复习（红边高亮，按钮红色感叹号） */
+.wcard[data-state="2"] {
+  border-color: rgba(255, 69, 58, .8);
+  box-shadow:
+    0 0 0 1px rgba(255, 69, 58, .22),
+    0 0 22px rgba(255, 69, 58, .22),
+    var(--glass-shadow);
+}
+.wcard[data-state="2"] .wc-btn {
+  background: linear-gradient(180deg, #ff6f63 0%, #ff453a 100%);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(255, 69, 58, .4), inset 0 1px 1px rgba(255, 255, 255, .45);
+}
+.wcard[data-state="2"] .wc-excl { opacity: 1; transform: scale(1); }
+
+.hide-cn .wc-cn { opacity: 0; }
+
+/* 一键到顶悬浮球 */
+.fab {
+  position: absolute; right: 16px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 45;
+  width: 50px; height: 50px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--ink);
+  opacity: 0; pointer-events: none;
+  transform: translateY(70px) scale(.5);
+  transition: opacity .3s ease, transform .6s var(--sp-bouncy, cubic-bezier(.3,1.55,.5,1));
+  /* 与返回键同款液态玻璃材质（同模糊/描边/阴影），透明度比返回键低（更实一点） */
+  background: linear-gradient(180deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.15) 46%, rgba(255,255,255,.30) 100%);
+  backdrop-filter: blur(14px) saturate(190%);
+  -webkit-backdrop-filter: blur(14px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 18px 40px rgba(15, 30, 60, .16),
+    0 0 18px rgba(120, 200, 255, .28),
+    inset 0 1.5px 1px rgba(255, 255, 255, .62),
+    inset 0 -8px 14px rgba(15, 30, 60, .05);
+}
+@media (prefers-color-scheme: dark) {
+  .fab {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, .06) 46%, rgba(255, 255, 255, .12) 100%);
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, .55),
+      0 0 18px rgba(120, 200, 255, .22),
+      inset 0 1.5px 1px rgba(255, 255, 255, .38);
+  }
+}
+.phone[data-page="day"] .fab { opacity: 1; pointer-events: auto; transform: none; }
+.fab:active { transform: scale(.86); }
+.fab .ic { width: 21px; height: 21px; stroke-width: 2.4; }
+
+/* ============================================================
+   底部 Dock
+   ============================================================ */
+.dock {
+  position: absolute; left: 16px; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30;
+  height: 62px; padding: 5px;
+  border-radius: 31px;
+  display: flex;
+  box-shadow:
+    0 18px 40px rgba(15, 30, 60, .16),
+    inset 0 1.5px 1px rgba(255, 255, 255, .55),
+    inset 0 -8px 14px rgba(15, 30, 60, .05);
+  transition: transform .62s var(--sp-soft, cubic-bezier(.32,.72,0,1)), opacity .35s ease;
+}
+@media (prefers-color-scheme: dark) {
+  .dock { box-shadow: 0 18px 40px rgba(0, 0, 0, .55), inset 0 1.5px 1px rgba(255, 255, 255, .35); }
+}
+.phone[data-page="day"] .dock { transform: translateY(150%); opacity: 0; pointer-events: none; }
+.dock-ind {
+  position: absolute; top: 5px; bottom: 5px; left: 0;
+  width: 80px; border-radius: 26px;
+  background: linear-gradient(180deg, rgba(10, 132, 255, .20), rgba(10, 132, 255, .10));
+  border: 1px solid rgba(10, 132, 255, .22);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .55), 0 4px 12px rgba(10, 132, 255, .16);
+  will-change: transform, width; pointer-events: none;
+}
+.dock-btn {
+  position: relative; z-index: 2; flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: 12.5px; font-weight: 700;
+  color: var(--ink2);
+  border-radius: 26px;
+  transition: color .35s ease, transform .42s var(--sp-snappy, cubic-bezier(.32,1.35,.5,1));
+}
+.dock-btn:active { transform: scale(.92); }
+.dock-btn .ic { width: 22px; height: 22px; }
+.dock-btn.active { color: var(--accent); }
+
+/* ============================================================
+   顶部提示条
+   ============================================================ */
+.toast {
+  position: absolute; z-index: 160;
+  left: 50%; bottom: calc(90px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 16px 9px 10px;
+  border-radius: 22px;
+  font-size: 14px; font-weight: 700; color: var(--ink);
+  white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transform: translate(-50%, 30px) scale(.85);
+  transition: opacity .22s ease, transform .55s var(--sp-bouncy, cubic-bezier(.3,1.55,.5,1));
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.toast-ic {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff;
+  background: linear-gradient(180deg, #4fb0ff, #0a84ff);
+  box-shadow: 0 0 12px rgba(10, 132, 255, .45);
+}
+.toast-ic .ic { width: 12px; height: 12px; stroke-width: 3; }
+
+@media (max-width: 560px) {
+  .stage { padding: 0; }
+  .phone { width: 100vw; height: 100dvh; }
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone" id="phone" data-page="home">
+    <div class="app" id="app">
+
+      <!-- ===== 主页（纯文本，无卡片） ===== -->
+      <section class="view active" data-view="home" id="viewHome">
+        <div class="home-head">
+          <h1 class="home-title">高考倒计时</h1>
+          <div class="home-meta" id="heroMeta">更新于 12月29日 周二</div>
+        </div>
+
+        <div class="eyebrow">距高考还有</div>
+        <div class="countdown"><span id="countDays">160</span><span class="unit">天</span></div>
+        <div class="count-sub">高考日 <b>2027年6月7日（周一）</b> · 福建普通高考</div>
+
+        <hr class="hair">
+
+        <div class="home-sec">
+          <h2 class="sec-h2">单词进度：<span id="progText">0/1000</span></h2>
+          <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+          <div class="prog-meta">
+            目录已完成 <b id="statDays">0/20</b><span class="dot">·</span>已掌握 <b id="statDone">0</b><span class="dot">·</span>待复习 <b id="statWarn">0</b>
+          </div>
+        </div>
+
+        <hr class="hair">
+
+        <button class="go-row" id="goCatalog" type="button">
+          <span>点击目录开始今天的背单词吧～</span>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M9 5.5L15.5 12 9 18.5"/></svg>
+        </button>
+      </section>
+
+      <!-- ===== 目录 ===== -->
+      <section class="view" data-view="catalog" id="viewCatalog">
+        <div class="cat-scroll" id="catScroll">
+          <div class="list lg" id="dayList"></div>
+        </div>
+
+        <div class="cat-topbar">
+          <div class="seg lg" id="seg">
+            <span class="seg-thumb" id="segThumb"></span>
+            <button class="seg-btn active" data-f="all" type="button">全部</button>
+            <button class="seg-btn" data-f="undone" type="button">未完成</button>
+            <button class="seg-btn" data-f="done" type="button">已完成</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 单词页 ===== -->
+      <section class="view" data-view="day" id="viewDay">
+        <div class="day-scroll" id="dayScroll">
+          <div class="day-top">
+            <div class="day-title-wrap">
+              <h1 id="dayTitle">Day 1</h1>
+              <span id="dayRange">000-050</span>
+            </div>
+          </div>
+
+          <div class="card-list" id="cardList"></div>
+        </div>
+
+        <div class="day-topbar">
+          <button class="back-btn lg" id="backBtn" type="button" aria-label="退出">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M19 12H6M11.5 5.5L5 12l6.5 6.5"/></svg>
+          </button>
+          <div class="hide-row lg">
+            <span class="hide-label">隐藏中文意思</span>
+            <button class="switch" id="cnSwitch" type="button" role="switch" aria-checked="false"><span class="knob"></span></button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Dock -->
+    <nav class="dock lg" id="dock">
+      <span class="dock-ind" id="dockInd"></span>
+      <button class="dock-btn active" data-tab="home" type="button">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5z"/><path d="M9.5 20.5v-5.5h5v5.5"/></svg>
+        <span>主页</span>
+      </button>
+      <button class="dock-btn" data-tab="catalog" type="button">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M8 6.5h12M8 12h12M8 17.5h12"/><path d="M4 6.5h.01M4 12h.01M4 17.5h.01" stroke-width="2.6"/></svg>
+        <span>目录</span>
+      </button>
+    </nav>
+
+    <!-- 一键到顶悬浮球 -->
+    <button class="fab lg" id="fabTop" type="button" aria-label="回到顶部">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V6M5.5 12.5L12 6l6.5 6.5"/></svg>
+    </button>
+
+    <!-- 提示条 -->
+    <div class="toast lg" id="toast">
+      <span class="toast-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <span id="toastText">已完成</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  /* ============ 弹簧缓动（Apple 丝滑 / Q弹） ============ */
+  function makeSpring(zeta, omega, n) {
+    var pts = [], wd = omega * Math.sqrt(1 - zeta * zeta);
+    for (var i = 0; i <= n; i++) {
+      var t = i / n;
+      var e = Math.exp(-zeta * omega * t);
+      var x = 1 - e * (Math.cos(wd * t) + (zeta * omega / wd) * Math.sin(wd * t));
+      pts.push(Math.round(x * 1000) / 1000);
+    }
+    pts[0] = 0; pts[n] = 1;
+    return 'linear(' + pts.join(',') + ')';
+  }
+  var hasLinear = !!(window.CSS && CSS.supports && CSS.supports('animation-timing-function', 'linear(0, 1)'));
+  var rs = document.documentElement.style;
+  rs.setProperty('--sp-snappy', hasLinear ? makeSpring(0.78, 15, 56) : 'cubic-bezier(.32,1.35,.5,1)');
+  rs.setProperty('--sp-bouncy', hasLinear ? makeSpring(0.58, 14, 64) : 'cubic-bezier(.3,1.55,.5,1)');
+  rs.setProperty('--sp-soft',   hasLinear ? makeSpring(1.0, 12.5, 48) : 'cubic-bezier(.22,.9,.3,1)');
+
+  /* ============ 数据 ============ */
+  var DAYS = [{"day":1,"start":0,"end":50,"words":[{"i":0,"w":"television","p":"/ˈtelɪvɪʒn/","c":"n. 电视"},{"i":1,"w":"extreme","p":"/ɪkˈstriːm/","c":"a. 极其的，非常的"},{"i":2,"w":"western","p":"/ˈwest(ə)n/","c":"a. 西方的，西部的"},{"i":3,"w":"forecast","p":"/ˈfɔːkɑːst/","c":"n.&vt. 预告"},{"i":4,"w":"light","p":"/laɪt/","c":"n. 光，光亮；灯，灯光 vt. 点（火），点燃 a. 明亮的；轻的；浅色的"},{"i":5,"w":"Sunday","p":"/ˈsʌndeɪ/","c":"n. 星期日"},{"i":6,"w":"rainbow","p":"/ˈreɪnbəʊ/","c":"n. 虹，彩虹"},{"i":7,"w":"grammar","p":"/ˈɡræmə(r)/","c":"n. 语法"},{"i":8,"w":"accuse","p":"/əˈkjuːz/","c":"v. 控告；谴责；控诉"},{"i":9,"w":"sound","p":"/saʊnd/","c":"vi. 听起来，发出声音 n. 声音"},{"i":10,"w":"blow","p":"/bləʊ/","c":"v. 吹；刮风；吹气"},{"i":11,"w":"Christmastree","p":"/ˈkrɪsməstriː/","c":"n. 圣诞树"},{"i":12,"w":"clear","p":"/klɪə(r)/","c":"adj.&v. 清晰的&清除"},{"i":13,"w":"hurricane","p":"/ˈhʌrɪkən/","c":"n. 飓风，十二级风"},{"i":14,"w":"northeast","p":"/nɔːθˈiːst/","c":"n.&adj. 东北部&东北的"},{"i":15,"w":"bishop","p":"/ˈbɪʃəp/","c":"n. 主教"},{"i":16,"w":"red","p":"/red/","c":"n. 红色 a. 红色的"},{"i":17,"w":"fish","p":"/fɪʃ/","c":"n. 鱼；鱼肉 vi. 钓鱼；捕鱼"},{"i":18,"w":"pepper","p":"/ˈpepə(r)/","c":"n. 胡椒粉"},{"i":19,"w":"beat","p":"/biːt/","c":"v. 敲打；跳动；打赢 n.（音乐）节拍"},{"i":20,"w":"adjustment","p":"/əˈdʒʌstmənt/","c":"n. 调整，适应"},{"i":21,"w":"record","p":"/ˈrekɔːd/","c":"v. 录制，记录"},{"i":22,"w":"plastic","p":"/ˈplæstɪk/","c":"a. 塑料的"},{"i":23,"w":"speak(spoke, spoken)","p":"/spiːk/","c":"v. 说，讲；谈话；发言"},{"i":24,"w":"contemporary","p":"/kənˈtempərəri/","c":"adj.&n. 同时代的&同代人"},{"i":25,"w":"budget","p":"/ˈbʌdʒɪt/","c":"n.&v. 预算&制定预算"},{"i":26,"w":"printing","p":"/ˈprɪntɪŋ/","c":"n. 印刷，印刷术"},{"i":27,"w":"ski","p":"/skiː/","c":"n.&vi. 滑雪板；滑雪"},{"i":28,"w":"access","p":"/ˈækses/","c":"n./v. 通道，入径，存取（计算机文件）"},{"i":29,"w":"superb","p":"/suːˈpɜːb/","c":"a. 卓越的，质量极高的"},{"i":30,"w":"trust","p":"/trʌst/","c":"n./vt. 相信，信任，信赖"},{"i":31,"w":"ceremony","p":"/ˈserɪməni/","c":"n. 典礼，仪式，礼节"},{"i":32,"w":"acquire","p":"/əˈkwaɪə(r)/","c":"v. 获得，得到"},{"i":33,"w":"parcel","p":"/ˈpɑːs(ə)l/","c":"n. 包裹"},{"i":34,"w":"athletic","p":"/æθˈletɪk/","c":"a. 健壮的，体育运动的"},{"i":35,"w":"open","p":"/ˈəʊpən/","c":"a. 开着的，开的 vt. 开，打开"},{"i":36,"w":"chance","p":"/tʃɑːns/","c":"n.&v. 机会；可能性&碰巧"},{"i":37,"w":"door","p":"/dɔː(r)/","c":"n. 门"},{"i":38,"w":"exchange","p":"/ɪksˈtʃeɪndʒ/","c":"n. 交换，掉换；交流"},{"i":39,"w":"green","p":"/ɡriːn/","c":"a. 绿色的；青的 n. 绿色"},{"i":40,"w":"careful","p":"/ˈkeəful/","c":"a. 小心，仔细，谨慎的"},{"i":41,"w":"means","p":"/miːnz/","c":"n. 方法，手段；财产"},{"i":42,"w":"aim","p":"/eɪm/","c":"n. 目的；目标 v. 计划，打算；瞄准；针对"},{"i":43,"w":"playroom","p":"/ˈpleɪˌruːm/","c":"n. 游戏室"},{"i":44,"w":"welfare","p":"/ˈwelfeə(r)/","c":"n. 幸福，福利"},{"i":45,"w":"northwards","p":"/ˈnɔːθwədz/","c":"ad. 向北"},{"i":46,"w":"eat","p":"/iːt/","c":"v. 吃"},{"i":47,"w":"billion","p":"/ˈbɪlɪən/","c":"num. 十亿，百亿"},{"i":48,"w":"season","p":"/ˈsiːz(ə)n/","c":"n. 季；季节"},{"i":49,"w":"throw(threw, thrown)","p":"/θrəʊ/","c":"v. 投，掷，扔"},{"i":50,"w":"physicist","p":"/ˈfɪzɪsɪst/","c":"n. 物理学家"}]},{"day":2,"start":51,"end":100,"words":[{"i":51,"w":"origin","p":"/ˈɔrɪdʒɪn/","c":"n. 起源，由来"},{"i":52,"w":"spoonful","p":"/ˈspuːnful/","c":"n. 一匙（的量）"},{"i":53,"w":"scientific","p":"/saɪənˈtɪfɪk/","c":"a. 科学的"},{"i":54,"w":"tourist","p":"/ˈtuərɪst/","c":"n. 旅行者，观光者"},{"i":55,"w":"fight","p":"/faɪt/","c":"n./v. 打架"},{"i":56,"w":"missile","p":"/ˈmɪsaɪl/","c":"n. 导弹"},{"i":57,"w":"ring-road","p":"/ˈrɪŋ-rəʊd/","c":"n. 环形公路"},{"i":58,"w":"thick","p":"/θɪk/","c":"a. 厚的"},{"i":59,"w":"promote","p":"/prəˈməʊt/","c":"v. 促进，推动，促销，晋升"},{"i":60,"w":"fortunate","p":"/ˈfɔːtʃənət/","c":"a. 幸运的；侥幸的"},{"i":61,"w":"environment","p":"/ɪnˈvaɪərənmənt/","c":"n. 环境"},{"i":62,"w":"memorize","p":"/ˈmeməraɪz/","c":"v. 记忆"},{"i":63,"w":"rule","p":"/ruːl/","c":"n. 规则，规定 vt. 统治，支配"},{"i":64,"w":"fireplace","p":"/ˈfaɪəpleɪs/","c":"n. 壁炉"},{"i":65,"w":"identification","p":"/aɪdentɪfɪˈkeɪʃ(ə)n/","c":"n. 鉴定，辨别"},{"i":66,"w":"certificate","p":"/səˈtɪfɪkət/","c":"n. 证明，证明书"},{"i":67,"w":"publicly","p":"/ˈpʌblɪklɪ/","c":"ad. 当众；公开地"},{"i":68,"w":"keeper","p":"/ˈkiːpə(r)/","c":"n.（动物园中的）饲养员，看守人"},{"i":69,"w":"sir","p":"/sɜː(r)/","c":"n. 先生；阁下"},{"i":70,"w":"sorrow","p":"/ˈsɔrəʊ/","c":"n. 悲伤，悲痛"},{"i":71,"w":"chose","p":"/tʃəʊz/","c":"vt. 选择（choose的过去式）"},{"i":72,"w":"self-service","p":"/self-ˈsɜːvɪs/","c":"n. 自助，自我服务的"},{"i":73,"w":"microwave","p":"/ˈmaɪkrəʊweɪv/","c":"n. 微波"},{"i":74,"w":"support","p":"/səˈpɔːt/","c":"vt.&n. 支持，赞助"},{"i":75,"w":"ox","p":"/ɒks/","c":"（复oxen）n. 牛；公牛"},{"i":76,"w":"disturbing","p":"/dɪˈstɜːbɪŋ/","c":"a. 令人不安的，引起恐慌的"},{"i":77,"w":"chemical","p":"/ˈkemɪk(ə)l/","c":"a. 化学的 n. 化学品"},{"i":78,"w":"Anchor","p":"/ˈæŋkə/","c":"n. 锚，抛锚"},{"i":79,"w":"creature","p":"/ˈkriːtʃə(r)/","c":"n. 生物，动物"},{"i":80,"w":"inventor","p":"/ɪnˈventə(r)/","c":"n. 发明者，创造者"},{"i":81,"w":"abortion","p":"/əˈbɔːʃ(ə)n/","c":"n. 人工流产，堕胎"},{"i":82,"w":"optional","p":"/ˈɔpʃən(ə)l/","c":"a. 可选择的，选修的"},{"i":83,"w":"fall","p":"/fɔːl/","c":"n.（美）秋季 v. 落下"},{"i":84,"w":"scold","p":"/skəʊld/","c":"vt. 责骂"},{"i":85,"w":"damage","p":"/ˈdæmɪdʒ/","c":"n.&vt. 毁坏，损害"},{"i":86,"w":"session","p":"/ˈseʃ(ə)n/","c":"n. 一场，一节，一段时间"},{"i":87,"w":"absorb","p":"/əbˈsɔːb/","c":"v. 吸收，使全神贯注"},{"i":88,"w":"uncertain","p":"/ʌnˈsɜːt(ə)n/","c":"a. 不确定的"},{"i":89,"w":"Frenchman","p":"/ˈfrentʃmən/","c":"（复Frenchmen）n. 法国人（男）"},{"i":90,"w":"classify","p":"/ˈklæsɪfaɪ/","c":"v. 分类，归类"},{"i":91,"w":"past","p":"/pɑːst/","c":"ad. 过 n. 过去，昔日，往事 prep. 过…，走过某处"},{"i":92,"w":"wing","p":"/wɪŋ/","c":"n. 机翼，翅膀"},{"i":93,"w":"pile","p":"/paɪl/","c":"n./v. 堆"},{"i":94,"w":"politician","p":"/pɔlɪˈtɪʃ(ə)n/","c":"n. 政治家"},{"i":95,"w":"souvenirs","p":"/suːvəˈnɪə(r)/","c":"n. 旅游纪念品，纪念物"},{"i":96,"w":"manner","p":"/ˈmænə(r)/","c":"n. 方式，态度，举止"},{"i":97,"w":"thirst","p":"/θɜːst/","c":"n. 渴；口渴"},{"i":98,"w":"everyday","p":"/ˈevrɪdeɪ/","c":"a. 每日的；日常的"},{"i":99,"w":"weekend","p":"/wiːkˈend, ˈwiːkənd/","c":"n. 周末"},{"i":100,"w":"whistle","p":"/ˈwɪsl/","c":"n.&v. 口哨声&吹口哨"}]},{"day":3,"start":101,"end":150,"words":[{"i":101,"w":"protection","p":"/prəˈtekʃ(ə)n/","c":"n. 保护"},{"i":102,"w":"cow","p":"/kaʊ/","c":"n. 母牛，奶牛"},{"i":103,"w":"show","p":"/ʃəʊ/","c":"(showed, shown或showed) v. 给…看，出示，显示"},{"i":104,"w":"chat","p":"/tʃæt/","c":"n.&vi. 聊天，闲谈"},{"i":105,"w":"offence","p":"/əˈfens/","c":"n. 违法行为，犯罪"},{"i":106,"w":"everywhere","p":"/ˈevrɪweə(r)/","c":"ad. 到处"},{"i":107,"w":"lid","p":"/lɪd/","c":"n. 盖子"},{"i":108,"w":"move","p":"/muːv/","c":"v. 移动，搬动，搬家"},{"i":109,"w":"catholic","p":"/ˈkæθəlɪk/","c":"a. 天主教的"},{"i":110,"w":"thrill","p":"/θrɪl/","c":"n./v. 兴奋，激动"},{"i":111,"w":"arithmetic","p":"/əˈrɪθmətɪk/","c":"n. 算术"},{"i":112,"w":"evolution","p":"/iːvəˈluːʃ(ə)n/","c":"n. 进化，演变"},{"i":113,"w":"cheek","p":"/tʃiːk/","c":"n. 面颊，脸蛋"},{"i":114,"w":"convince","p":"/kənˈvɪns/","c":"v. 使确信，使信服"},{"i":115,"w":"cheers","p":"/tʃɪə(r)/","c":"int. 干杯，（口）谢谢，再见"},{"i":116,"w":"roller","p":"/ˈrəʊlə(r)/","c":"n. 滚筒；辊"},{"i":117,"w":"pleased","p":"/pliːzd/","c":"a. 高兴的"},{"i":118,"w":"attractive","p":"/əˈtræktɪv/","c":"a. 迷人的，有吸引力的"},{"i":119,"w":"tune","p":"/tjuːn/","c":"n. 曲调，曲子"},{"i":120,"w":"agent","p":"/ˈeɪdʒənt/","c":"n. 代理人，经济人"},{"i":121,"w":"rob","p":"/rɒb/","c":"v. 抢夺，抢劫"},{"i":122,"w":"would","p":"/wəd, wʊd/","c":"modal v.（will的过去时）将会，打算，想要，过去常常"},{"i":123,"w":"best-seller","p":"/ˌbest-ˈselə(r)/","c":"n. 畅销书"},{"i":124,"w":"spring","p":"/sprɪŋ/","c":"n.&vi. 春天；泉水；弹簧&跳"},{"i":125,"w":"expand","p":"/ɪkˈspænd/","c":"v. 扩大，增加，扩展"},{"i":126,"w":"lame","p":"/leɪm/","c":"a. 跛的，瘸的，残废的"},{"i":127,"w":"competition","p":"/kɔmpəˈtɪʃ(ə)n/","c":"n. 比赛，竞赛"},{"i":128,"w":"pace","p":"/peɪs/","c":"n. 步子；节奏"},{"i":129,"w":"cathedral","p":"/kəˈθiːdr(ə)l/","c":"n. 大教堂（天主教）"},{"i":130,"w":"intention","p":"/ɪnˈtenʃ(ə)n/","c":"n. 打算，计划，意图"},{"i":131,"w":"foresee","p":"/fɔːˈsiː/","c":"(foresaw, foreseen) vt. 预见，预知"},{"i":132,"w":"fine","p":"/faɪn/","c":"a. 细的；晴朗的；美好的；（身体）健康的 n.&v. 罚款"},{"i":133,"w":"fit","p":"/fɪt/","c":"a. 健康的，适合的 v.（使）适合，安装"},{"i":134,"w":"room","p":"/ruːm/","c":"n. 房间，室；空间；地方"},{"i":135,"w":"along","p":"/əˈlɒŋ/","c":"ad. 向前；和…一起；一同 prep. 沿着；顺着"},{"i":136,"w":"saucer","p":"/ˈsɔːsə(r)/","c":"n. 茶碟，茶托，小圆盘"},{"i":137,"w":"sour","p":"/ˈsaʊə(r)/","c":"a. 酸的，馊的"},{"i":138,"w":"adaptation","p":"/ədæpˈteɪʃ(ə)n/","c":"n. 适应，改编本"},{"i":139,"w":"sure","p":"/ʃʊə(r), ʃɔː(r)/","c":"a. 确信，肯定 ad.（口语）的确，一定，当然"},{"i":140,"w":"band","p":"/bænd/","c":"n. 乐队"},{"i":141,"w":"carrier","p":"/ˈkæriə(r)/","c":"n. 搬运者；媒介；（自行车等的）置物架；（车的）货架"},{"i":142,"w":"chairwoman(pl. chairwomen)","p":"/ˈtʃeəˌwʊmən/","c":"n. 女主席，女会长；女议长"},{"i":143,"w":"anxious","p":"/ˈæŋkʃəs/","c":"a. 忧虑的，焦急的"},{"i":144,"w":"caution","p":"/ˈkɔːʃ(ə)n/","c":"n. 谨慎，小心，警告"},{"i":145,"w":"reservation","p":"/rezəˈveɪʃ(ə)n/","c":"n. 预定"},{"i":146,"w":"premier","p":"/ˈpremɪə(r)/","c":"n. 首相，总理"},{"i":147,"w":"dictation","p":"/dɪkˈteɪʃ(ə)n/","c":"n. 听写"},{"i":148,"w":"line","p":"/laɪn/","c":"n. 绳索，线，排，行，线路 v. 画线于，（使）成行"},{"i":149,"w":"vain","p":"/veɪn/","c":"n. 自负的，自视过高的，徒劳的，无效的"},{"i":150,"w":"ladder","p":"/ˈlædə(r)/","c":"n. 梯子"}]},{"day":4,"start":151,"end":200,"words":[{"i":151,"w":"zip","p":"/zɪp/","c":"v.&n. 拉开（或扣上）……的拉链；拉链"},{"i":152,"w":"blind","p":"/blaɪnd/","c":"a. 瞎的"},{"i":153,"w":"India","p":"/ˈɪndɪə/","c":"*n. 印度"},{"i":154,"w":"handbag","p":"/ˈhændbæɡ/","c":"n. 女用皮包，手提包"},{"i":155,"w":"Moscow","p":"/ˈmɒskəʊ/","c":"n. 莫斯科"},{"i":156,"w":"ad","p":"/æd/","c":"（缩）“＝”advertisement n. 广告"},{"i":157,"w":"elect","p":"/ɪˈlekt/","c":"vt.（投票）选举"},{"i":158,"w":"health","p":"/helθ/","c":"n. 健康，卫生"},{"i":159,"w":"recover","p":"/rɪˈkʌvə(r)/","c":"vi. 痊愈；恢复"},{"i":160,"w":"winter","p":"/ˈwɪntə(r)/","c":"n. 冬天，冬季"},{"i":161,"w":"that","p":"/ðæt/","c":"a.&pron. 那，那个 conj. 那，那个（引导宾语从句等）ad. 那么，那样"},{"i":162,"w":"department(缩Dept.)","p":"/dɪˈpɑːtmənt/","c":"n. 部门；（机关的）司，处；（大学的）系"},{"i":163,"w":"repairs","p":"/rɪˈpeə(r)/","c":"n. 修理工作"},{"i":164,"w":"class","p":"/klɑːs/","c":"n.（学校的）班；年级；课"},{"i":165,"w":"accommodation","p":"/əkɔməˈdeɪʃ(ə)n/","c":"n. 住宿，膳宿"},{"i":166,"w":"return","p":"/rɪˈtɜːn/","c":"v. 归还"},{"i":167,"w":"by","p":"/baɪ/","c":"prep. 靠近，在…旁；在…时间；不迟于；被；用；由；乘（车）"},{"i":168,"w":"organise","p":"/ˈɔːɡənaɪz/","c":"（美organize）vt. 组织"},{"i":169,"w":"head","p":"/hed/","c":"n. 头；头脑（像）；才智；首脑；源头；标题 a. 头部的；主要的；首席的 v. 率领；加标题；用头顶"},{"i":170,"w":"hillside","p":"/ˈhɪlsaɪd/","c":"n.（小山）山腰，山坡"},{"i":171,"w":"framework","p":"/ˈfreɪmwɜːk/","c":"n.（建筑物）框架，结构"},{"i":172,"w":"top","p":"/tɒp/","c":"n. 顶部，（物体的）上面"},{"i":173,"w":"director","p":"/dɪˈrektə(r)/","c":"n. 所长，处长，主任；董事；导演"},{"i":174,"w":"lorry","p":"/ˈlɔri/","c":"n.（英）运货汽车，卡车"},{"i":175,"w":"spell","p":"/spel/","c":"vt. 拼写"},{"i":176,"w":"dialogue","p":"/ˈdaɪəlɒɡ/","c":"（美dialog）n. 对话"},{"i":177,"w":"description","p":"/dɪˈskrɪpʃ(ə)n/","c":"n. 描述，描写"},{"i":178,"w":"annoy","p":"/əˈnɔɪ/","c":"vi. 使烦恼"},{"i":179,"w":"picnic","p":"/ˈpɪknɪk/","c":"n.&v. 野餐"},{"i":180,"w":"cowboy","p":"/ˈkaʊbɔɪ/","c":"n.（美国）牛仔；牧场骑士"},{"i":181,"w":"six","p":"/sɪks/","c":"num. 六"},{"i":182,"w":"pig","p":"/pɪɡ/","c":"n. 猪"},{"i":183,"w":"cafeteria","p":"/kæfɪˈtɪərɪə/","c":"n. 自助餐厅"},{"i":184,"w":"hero","p":"/ˈhɪərəʊ/","c":"n. 英雄，勇士，男主角"},{"i":185,"w":"Greece","p":"/ɡriːk/","c":"a./n. 希腊的，希腊人的，希腊语的；希腊人，希腊语"},{"i":186,"w":"delighted","p":"/dɪˈlaɪtɪd/","c":"a. 高兴的，快乐的"},{"i":187,"w":"quit","p":"/kwɪt/","c":"v. 离任，离校，戒掉"},{"i":188,"w":"cancer","p":"/ˈkænsə(r)/","c":"n. 癌"},{"i":189,"w":"businesswoman(businesswomen)","p":"/ˈbɪznɪswʊmən/","c":"n. 商人（女）；女企业家"},{"i":190,"w":"squirrel","p":"/ˈskwɪr(ə)l/","c":"n. 松鼠"},{"i":191,"w":"yourselves","p":"/jɔːˈselvz/","c":"pron. 你们自己"},{"i":192,"w":"asleep","p":"/əˈsliːp/","c":"a. 睡着的，熟睡"},{"i":193,"w":"dinner","p":"/ˈdɪnə(r)/","c":"n. 正餐，宴会"},{"i":194,"w":"weep","p":"/wiːp/","c":"v. 哭泣，流泪"},{"i":195,"w":"comprehension","p":"/kɔmprɪˈhenʃ(ə)n/","c":"n. 理解"},{"i":196,"w":"botanical","p":"/bəˈtænɪk(ə)l/","c":"a. 植物学的"},{"i":197,"w":"recordholder","p":"/ˈrekɔːdˌhəʊldə(r)/","c":"n. 记录保持者"},{"i":198,"w":"tennis","p":"/ˈtenɪs/","c":"n. 网球"},{"i":199,"w":"minus","p":"/ˈmaɪnəs/","c":"prep.&a. 负的，减去的"},{"i":200,"w":"summary","p":"/ˈsʌməri/","c":"n. 摘要，概要"}]},{"day":5,"start":201,"end":250,"words":[{"i":201,"w":"bowling","p":"/ˈbəʊlɪŋ/","c":"n. 保龄球"},{"i":202,"w":"universe","p":"/ˈjuːnɪvɜːs/","c":"n. 宇宙"},{"i":203,"w":"life","p":"/laɪf/","c":"（复lives）n. 生命；生涯；生活；人生；生物"},{"i":204,"w":"British","p":"/ˈbrɪtɪʃ/","c":"a. 英国的；大不列颠的；英国人的"},{"i":205,"w":"up","p":"/ʌp/","c":"ad. 向上；在上方；起来；在…以上 a. 上面的，向上的，上行的 n. 上升；上坡；繁荣"},{"i":206,"w":"guest","p":"/ɡest/","c":"n. 客人，宾客"},{"i":207,"w":"eager","p":"/ˈiːɡə(r)/","c":"a. 渴望的，热切的"},{"i":208,"w":"holiday","p":"/ˈhɒlɪdɪ/","c":"n. 假日；假期"},{"i":209,"w":"ad.","p":"/æd/","c":"（用于否定句或短语后）也"},{"i":210,"w":"accelerate","p":"/əkˈseləreɪt/","c":"v.（使）加速，加快"},{"i":211,"w":"social","p":"/ˈsəʊʃ(ə)l/","c":"a. 社会的；社交的"},{"i":212,"w":"exactly","p":"/ɪɡˈzæktli/","c":"ad. 精确地；确切地"},{"i":213,"w":"housework","p":"/ˈhaʊswɜːk/","c":"n. 家务劳动"},{"i":214,"w":"bay","p":"/beɪ/","c":"n. 湾；海湾"},{"i":215,"w":"permission","p":"/pəˈmɪʃ(ə)n/","c":"n. 允许，许可，同意"},{"i":216,"w":"rest","p":"/rest/","c":"n. 休息；剩余的部分，其余的人（物）vi. 休息，歇息"},{"i":217,"w":"greengrocer","p":"/ˈɡriːnɡrəʊsə(r)/","c":"n.（英）蔬菜水果商"},{"i":218,"w":"clone","p":"/kləʊn/","c":"v./n. 克隆"},{"i":219,"w":"backward(s)","p":"/ˈbækwəd/","c":"adj./adv. 向后的（地）"},{"i":220,"w":"franc","p":"/fræŋk/","c":"n. 法郎"},{"i":221,"w":"bad","p":"/bæd/","c":"a. 坏的；有害的，不利的；严重的"},{"i":222,"w":"progress","p":"/ˈprəʊɡres/","c":"n. 进步，上进 vi. 进展，进行"},{"i":223,"w":"set","p":"/set/","c":"(set, set) vt. 释放，安置 n. 装备，设备"},{"i":224,"w":"hotel","p":"/həʊˈtel/","c":"n. 旅馆，饭店，宾馆"},{"i":225,"w":"less","p":"/les/","c":"（little的比较级）a.&ad. 少于，小于"},{"i":226,"w":"reasonable","p":"/ˈriːzənəb(ə)l/","c":"a. 合乎情理的"},{"i":227,"w":"delicate","p":"/ˈdelɪkət/","c":"a. 易损的，易碎的"},{"i":228,"w":"starve","p":"/stɑːv/","c":"v. 饿死"},{"i":229,"w":"pardon","p":"/ˈpɑːd(ə)n/","c":"n./vt. 原谅"},{"i":230,"w":"bungalow","p":"/ˈbʌŋɡələʊ/","c":"n. 平房"},{"i":231,"w":"puzzle","p":"/ˈpʌz(ə)l/","c":"n.&vt. 难题&困惑"},{"i":232,"w":"cent","p":"/sent/","c":"n. 美分（100cents“＝”1dollar）"},{"i":233,"w":"fuel","p":"/ˈfjuːəl/","c":"n. 燃料"},{"i":234,"w":"teacher","p":"/ˈtiːtʃə(r)/","c":"n. 教师，教员"},{"i":235,"w":"shorts","p":"/ʃɔːts/","c":"n. 短裤；运动短裤"},{"i":236,"w":"relationship","p":"/rɪˈleɪʃənʃɪp/","c":"n. 关系"},{"i":237,"w":"model","p":"/ˈmɒd(ə)l/","c":"n. 模型，原形，范例，模范"},{"i":238,"w":"accuracy","p":"/ˈækjurəsi/","c":"n. 准确，精确"},{"i":239,"w":"cigar","p":"/sɪˈɡɑː(r)/","c":"n. 雪茄烟"},{"i":240,"w":"moustache","p":"/məsˈtɑːʃ/","c":"n. 小胡子"},{"i":241,"w":"Saturday","p":"/ˈsætədeɪ, ˈsætədɪ/","c":"n. 星期六"},{"i":242,"w":"phenomenon(pl. phenomena)","p":"/fɪˈnɒmɪnən/","c":"n. 现象"},{"i":243,"w":"milk","p":"/mɪlk/","c":"n. 牛奶 vt. 挤奶"},{"i":244,"w":"willingly","p":"/ˈwɪlɪŋli/","c":"ad. 乐意地"},{"i":245,"w":"clearly","p":"/ˈklɪəli/","c":"ad. 清楚地，无疑地"},{"i":246,"w":"sob","p":"/sɒb/","c":"n.&v. 抽泣，啜泣"},{"i":247,"w":"cocoa","p":"/ˈkəʊkəʊ/","c":"n. 可可粉"},{"i":248,"w":"sixth","p":"/sɪksθ/","c":"num. 第六"},{"i":249,"w":"aggressive","p":"/əˈɡresɪv/","c":"a. 侵略的；咄咄逼人"},{"i":250,"w":"ahead","p":"/əˈhed/","c":"ad. 在前，向前"}]},{"day":6,"start":251,"end":300,"words":[{"i":251,"w":"family","p":"/ˈfæmɪlɪ/","c":"n. 家庭；家族；子女"},{"i":252,"w":"bury","p":"/ˈberɪ/","c":"vt. 埋；葬"},{"i":253,"w":"the Arctic","p":"/ˈɑːktɪk/","c":"北极"},{"i":254,"w":"Mr.","p":"/ˈmɪstə(r)/","c":"(mister) n. 先生（用于姓名前）"},{"i":255,"w":"ferry","p":"/ˈferɪ/","c":"n. 渡船"},{"i":256,"w":"sunshine","p":"/ˈsʌnʃaɪn/","c":"n. 阳光"},{"i":257,"w":"cheque","p":"/tʃek/","c":"（美check）n. 支票"},{"i":258,"w":"juicy","p":"/ˈdʒuːsɪ/","c":"a. 多汁的；水分多的"},{"i":259,"w":"alcohol","p":"/ˈælkəhɒl/","c":"n. 含酒精饮料，酒"},{"i":260,"w":"mid-autumn","p":"/mɪd-ˈɔːtəm/","c":"n. 中秋"},{"i":261,"w":"marble","p":"/ˈmɑːb(ə)l/","c":"n. 大理石；玻璃弹子"},{"i":262,"w":"mailbox","p":"/ˈmeɪlbɒks/","c":"n. 邮筒；邮箱"},{"i":263,"w":"disappoint","p":"/dɪsəˈpɔɪnt/","c":"vt. 使失望"},{"i":264,"w":"hundred","p":"/ˈhʌndrəd/","c":"num. 百"},{"i":265,"w":"daily","p":"/ˈdeɪlɪ/","c":"a. 每日的；日常的 ad. 每天 n. 日报"},{"i":266,"w":"educate","p":"/ˈedjukeɪt/","c":"vt. 教育，培养"},{"i":267,"w":"when","p":"/wen/","c":"conj. 当…的时候 ad. 什么时候，何时"},{"i":268,"w":"patience","p":"/ˈpeɪʃəns/","c":"n. 容忍；耐心"},{"i":269,"w":"space","p":"/speɪs/","c":"n. 空间"},{"i":270,"w":"moon","p":"/muːn/","c":"n. 月球；月光；月状物"},{"i":271,"w":"consultant","p":"/kənˈsʌltənt/","c":"n. 顾问"},{"i":272,"w":"distant","p":"/ˈdɪst(ə)nt/","c":"a. 远的，遥远的"},{"i":273,"w":"illegal","p":"/ɪˈliːɡ(ə)l/","c":"a. 非法的"},{"i":274,"w":"govern","p":"/ˈɡʌv(ə)n/","c":"v. 统治；管理"},{"i":275,"w":"admit","p":"/ədˈmɪt/","c":"vt. 承认，准许（入场，入学，入会）"},{"i":276,"w":"Iceland","p":"/ˈaɪslənd/","c":"*n. 冰岛"},{"i":277,"w":"scholar","p":"/ˈskɒlə(r)/","c":"n. 学者"},{"i":278,"w":"tremble","p":"/ˈtremb(ə)l/","c":"v. 颤抖"},{"i":279,"w":"own","p":"/əʊn/","c":"a. 自己的 v. 拥有，所有"},{"i":280,"w":"mouse","p":"/maʊs/","c":"（复mice）n. 鼠，耗子；（计算机）鼠标"},{"i":281,"w":"foreign","p":"/ˈfɒrən/","c":"a. 外国的"},{"i":282,"w":"from","p":"/frəm, frɒm/","c":"prep. 从；从…起；距；来自"},{"i":283,"w":"suite","p":"/swiːt/","c":"n. 套间；组曲"},{"i":284,"w":"operation","p":"/ɔpəˈreɪʃ(ə)n/","c":"n. 手术，操作"},{"i":285,"w":"rabbit","p":"/ˈræbɪt/","c":"n. 兔，家兔"},{"i":286,"w":"scores","p":"/skɔː(r)z/","c":"n. 许多，很多"},{"i":287,"w":"nation","p":"/ˈneɪʃ(ə)n/","c":"n. 民族，国家"},{"i":288,"w":"presentation","p":"/prezənˈteɪʃ(ə)n/","c":"n. 演示，演出"},{"i":289,"w":"abstract","p":"/ˈæbstrækt/","c":"a./n. 抽象的&摘要"},{"i":290,"w":"freeway","p":"/ˈfriːweɪ/","c":"n. 高速公路"},{"i":291,"w":"acute","p":"/əˈkjuːt/","c":"a. 十分严重的，（病）急性的"},{"i":292,"w":"wage","p":"/weɪdʒ/","c":"n. 工资，工钱，报酬"},{"i":293,"w":"trunk","p":"/trʌŋk/","c":"n. 树干；大箱子"},{"i":294,"w":"servant","p":"/ˈsɜːvənt/","c":"n. 仆人，佣人"},{"i":295,"w":"expensive","p":"/ɪkˈspensɪv/","c":"a. 昂贵的"},{"i":296,"w":"latter","p":"/ˈlætə(r)/","c":"n.（两者之中的）后者"},{"i":297,"w":"lonely","p":"/ˈləʊnlɪ/","c":"a. 孤独的，寂寞的"},{"i":298,"w":"rail","p":"/reɪl/","c":"n. 铁路"},{"i":299,"w":"above","p":"/əˈbʌv/","c":"prep. 在……上面 a. 上面的 ad. 在……之上"},{"i":300,"w":"twentieth","p":"/ˈtwentɪθ/","c":"num. 第二十"}]},{"day":7,"start":301,"end":350,"words":[{"i":301,"w":"boycott","p":"/ˈbɔɪkɒt/","c":"v. 拒绝购买，抵制"},{"i":302,"w":"good-bye","p":"/ɡʊd-ˈbaɪ/","c":"int. 再见；再会"},{"i":303,"w":"reason","p":"/ˈriːz(ə)n/","c":"vi. 评理，劝说 n. 理由，原因"},{"i":304,"w":"relation","p":"/rɪˈleɪʃ(ə)n/","c":"n. 关系；亲属"},{"i":305,"w":"uncle","p":"/ˈʌŋk(ə)l/","c":"n. 叔，伯，舅，姑夫，姨父"},{"i":306,"w":"pronunciation","p":"/prənʌnsɪˈeɪʃ(ə)n/","c":"n. 发音"},{"i":307,"w":"republic","p":"/rɪˈpʌblɪk/","c":"n. 共和国"},{"i":308,"w":"division","p":"/dɪˈvɪʒ(ə)n/","c":"n.（算术用语）除"},{"i":309,"w":"sale","p":"/seɪl/","c":"n. 卖，出售"},{"i":310,"w":"cheap","p":"/tʃiːp/","c":"a. 便宜的，贱"},{"i":311,"w":"silly","p":"/ˈsɪlɪ/","c":"a. 傻的，愚蠢的"},{"i":312,"w":"abandon","p":"/əˈbændən/","c":"v. 抛弃，舍弃，放弃"},{"i":313,"w":"much","p":"/mʌtʃ/","c":"(more, most) a. 许多的，大量的 ad. 非常；更加 n. 许多，大量，非常"},{"i":314,"w":"brush","p":"/brʌʃ/","c":"v. 刷；擦 n. 刷子"},{"i":315,"w":"ankle","p":"/ˈæŋk(ə)l/","c":"n. 踝，踝关节"},{"i":316,"w":"thermos","p":"/ˈθɜːməs/","c":"n. 热水瓶"},{"i":317,"w":"suffering","p":"/ˈsʌfərɪŋ/","c":"n. 痛苦，苦难"},{"i":318,"w":"news","p":"/njuːz/","c":"n. 新闻，消息"},{"i":319,"w":"scenery","p":"/ˈsiːnəri/","c":"n. 风景，景色，风光"},{"i":320,"w":"sadness","p":"/ˈsædnɪs/","c":"n. 悲哀，忧伤"},{"i":321,"w":"skin","p":"/skɪn/","c":"n. 皮，皮肤；兽皮"},{"i":322,"w":"fan","p":"/fæn/","c":"n.（电影、运动等的）迷；热心的爱好者（支持者）n. 风扇"},{"i":323,"w":"profit","p":"/ˈprɒfɪt/","c":"n. 利润，收益"},{"i":324,"w":"diet","p":"/ˈdaɪət/","c":"n. 饮食"},{"i":325,"w":"worthless","p":"/ˈwɜːθlɪs/","c":"a. 没有价值，没有用的"},{"i":326,"w":"plant","p":"/plɑːnt/","c":"vt. 种植，播种 n. 植物"},{"i":327,"w":"academy","p":"/əˈkædəmɪ/","c":"n. 学会；研究院"},{"i":328,"w":"popular","p":"/ˈpɒpjulə(r)/","c":"a. 流行，大众，受欢迎的"},{"i":329,"w":"opera","p":"/ˈɒpərə/","c":"n. 歌剧"},{"i":330,"w":"visual","p":"/ˈvɪzjuəl/","c":"a. 视力的，视觉的"},{"i":331,"w":"behalf","p":"/bɪˈhɑːf/","c":"n. 利益；支持"},{"i":332,"w":"heavy","p":"/ˈhevɪ/","c":"a. 重的"},{"i":333,"w":"eye","p":"/aɪ/","c":"n. 眼睛"},{"i":334,"w":"sock","p":"/sɒk/","c":"n. 短袜"},{"i":335,"w":"hardly","p":"/ˈhɑːdlɪ/","c":"ad. 几乎不"},{"i":336,"w":"score","p":"/skɔː(r)/","c":"n.&v. 得分，分数"},{"i":337,"w":"spot","p":"/spɒt/","c":"n. 斑点，污点；场所，地点 v. 沾上污渍，弄脏"},{"i":338,"w":"gate","p":"/ɡeɪt/","c":"n. 大门"},{"i":339,"w":"centigrade","p":"/ˈsentɪɡreɪd/","c":"a. 摄氏的"},{"i":340,"w":"driver","p":"/ˈdraɪvə(r)/","c":"n. 司机，驾驶员"},{"i":341,"w":"essay","p":"/ˈeseɪ/","c":"n. 散文；文章；随笔"},{"i":342,"w":"once","p":"/wʌns/","c":"n.&ad. 一次，一度，从前 conj. 一旦"},{"i":343,"w":"sixteen","p":"/ˈsɪkstiːn/","c":"num. 十六"},{"i":344,"w":"collection","p":"/kəˈlekʃ(ə)n/","c":"n. 收藏品，收集物"},{"i":345,"w":"correct","p":"/kəˈrekt/","c":"v. 改正；纠正 a. 正确的，对的；恰当的"},{"i":346,"w":"pregnant","p":"/ˈpreɡnənt/","c":"a. 怀孕的"},{"i":347,"w":"inspect","p":"/ɪnˈspekt/","c":"vt. 检查；检验；审视"},{"i":348,"w":"stomach","p":"/ˈstʌmək/","c":"n. 胃，胃部"},{"i":349,"w":"teapot","p":"/ˈtiːpɒt/","c":"n. 茶壶"},{"i":350,"w":"sharp","p":"/ʃɑːp/","c":"a. 锋利的，尖的"}]},{"day":8,"start":351,"end":400,"words":[{"i":351,"w":"grape","p":"/ɡreɪp/","c":"n. 葡萄"},{"i":352,"w":"loose","p":"/luːs/","c":"a. 松散的；宽松的"},{"i":353,"w":"learn","p":"/lɜːn/","c":"(learnt, learnt; —ed —ed) vt. 学，学习，学会"},{"i":354,"w":"sea","p":"/siː/","c":"n. 海，海洋"},{"i":355,"w":"concrete","p":"/ˈkɒŋkriːt/","c":"n.&adj. 混凝土&具体的"},{"i":356,"w":"promise","p":"/ˈprɒmɪs/","c":"n.&vi. 答应，允诺"},{"i":357,"w":"offshore","p":"/ˈɔfʃɔː(r)/","c":"a. 近海的"},{"i":358,"w":"textbook","p":"/ˈtekstbʊk/","c":"n. 课本，教科书"},{"i":359,"w":"fundamental","p":"/fʌndəˈment(ə)l/","c":"adj.&n. 基本的&基本原则"},{"i":360,"w":"worm","p":"/wɜːm/","c":"n. 软体虫，蠕虫（尤指蚯蚓）"},{"i":361,"w":"strike","p":"/straɪk/","c":"vt. 擦（打）火，侵袭"},{"i":362,"w":"salt","p":"/sɔːlt, sɒlt/","c":"n. 盐"},{"i":363,"w":"super","p":"/ˈsuːpə(r), ˈsjuːpə(r)/","c":"a. 顶好的，超级的"},{"i":364,"w":"myself","p":"/maɪˈself/","c":"pron. 我自己"},{"i":365,"w":"liberate","p":"/ˈlɪbəreɪt/","c":"vt. 解放，使获自由"},{"i":366,"w":"lung","p":"/lʌŋ/","c":"n. 肺；肺脏"},{"i":367,"w":"punctuation","p":"/ˌpʌŋktjuˈeɪʃən/","c":"n. 标点符号"},{"i":368,"w":"affection","p":"/əˈfekʃ(ə)n/","c":"n. 喜爱，钟爱"},{"i":369,"w":"outside","p":"/ˌaʊtˈsaɪd/","c":"n. 外面 ad. 在外面；向外面 prep. 在…外面"},{"i":370,"w":"twenty","p":"/ˈtwentɪ/","c":"num. 二十"},{"i":371,"w":"attraction","p":"/əˈtrækʃ(ə)n/","c":"n. 吸引，爱慕"},{"i":372,"w":"sweet","p":"/swiːt/","c":"n. 甜食；蜜饯；甜点；糖果；芳香 a. 甜的；新鲜的；可爱的；亲切的"},{"i":373,"w":"ceiling","p":"/ˈsiːlɪŋ/","c":"n. 天花板，顶棚"},{"i":374,"w":"penny","p":"/ˈpenɪ/","c":"（英复pence）n.（英）便士；美分"},{"i":375,"w":"wisdom","p":"/ˈwɪzdəm/","c":"n. 智慧"},{"i":376,"w":"horrible","p":"/ˈhɒrɪb(ə)l/","c":"a. 令人恐惧；恐怖的"},{"i":377,"w":"allergic","p":"/əˈlɜːdʒɪk/","c":"a. 过敏的，厌恶的"},{"i":378,"w":"war","p":"/wɔː(r)/","c":"n. 战争"},{"i":379,"w":"consume","p":"/kənˈsjuːm/","c":"v. 消耗，耗费（燃料，能量，时间等）"},{"i":380,"w":"teach","p":"/tiːtʃ/","c":"(taught, taught) v. 教书，教"},{"i":381,"w":"zebra-crossing","p":"/ˈzebrə-ˈkrɒsɪŋ/","c":"人行横道线（斑马线）"},{"i":382,"w":"smog","p":"/smɒɡ/","c":"n. 烟雾（“＝”smoke+fog）"},{"i":383,"w":"café","p":"/ˈkæfeɪ/","c":"n. 咖啡馆；餐馆"},{"i":384,"w":"disadvantage","p":"/dɪsədˈvɑːntɪdʒ/","c":"n. 不利条件；弱点"},{"i":385,"w":"furniture","p":"/ˈfɜːnɪtʃə(r)/","c":"n.（总称）家具"},{"i":386,"w":"TV","p":"/ˌtiːˈviː/","c":"（缩）“＝”television n. 电视机"},{"i":387,"w":"insure","p":"/ɪnˈʃʊə(r)/","c":"vt. 给……保险"},{"i":388,"w":"volcano","p":"/vɒlˈkeɪnəʊ/","c":"n. 火山"},{"i":389,"w":"example","p":"/ɪɡˈzɑːmp(ə)l/","c":"n. 例子；榜样"},{"i":390,"w":"brake","p":"/breɪk/","c":"n. 闸 vi. 刹车"},{"i":391,"w":"defence","p":"/dɪˈfens/","c":"（美defense）n.&v. 防御；防务"},{"i":392,"w":"soldier","p":"/ˈsəʊldʒə(r)/","c":"n. 士兵，战士"},{"i":393,"w":"systematic","p":"/sɪstəˈmætɪk/","c":"a. 系统的，有条理的"},{"i":394,"w":"Arctic","p":"/ˈɑːktɪk/","c":"a. 北极的"},{"i":395,"w":"not","p":"/nɒt/","c":"ad. 不，没"},{"i":396,"w":"accompany","p":"/əˈkʌmpənɪ/","c":"v. 陪同，陪伴，与…同时发生"},{"i":397,"w":"tent","p":"/tent/","c":"n. 帐篷"},{"i":398,"w":"instrument","p":"/ˈɪnstrʊmənt/","c":"n. 乐器；工具，器械"},{"i":399,"w":"people","p":"/ˈpiːp(ə)l/","c":"n. 人，人们；人民"},{"i":400,"w":"each","p":"/iːtʃ/","c":"a.&pron. 每人，每个，每件"}]},{"day":9,"start":401,"end":450,"words":[{"i":401,"w":"fighter","p":"/ˈfaɪtə(r)/","c":"n. 战士；斗士"},{"i":402,"w":"baggage","p":"/ˈbæɡɪdʒ/","c":"n. 行李"},{"i":403,"w":"sun","p":"/sʌn/","c":"n. 太阳，阳光"},{"i":404,"w":"flexible","p":"/ˈfleksəbl/","c":"a. 灵活的，可变动的"},{"i":405,"w":"gale","p":"/ɡeɪl/","c":"n. 强风（约每小时60英里）"},{"i":406,"w":"organ","p":"/ˈɔːɡən/","c":"n.（人，动物）器官"},{"i":407,"w":"lawyer","p":"/ˈlɔːjə(r), ˈlɔɪə(r)/","c":"n. 律师"},{"i":408,"w":"whatever","p":"/wɒtˈevə(r)/","c":"conj.&pron. 无论什么，不管什么"},{"i":409,"w":"typewriter","p":"/ˈtaɪpraɪtə(r)/","c":"n. 打字机"},{"i":410,"w":"state","p":"/steɪt/","c":"n.&vt. 状态；国家&陈述"},{"i":411,"w":"woman","p":"/ˈwʊmən/","c":"n. 妇女，女人"},{"i":412,"w":"meal","p":"/miːl/","c":"n. 一餐（饭）"},{"i":413,"w":"button","p":"/ˈbʌt(ə)n/","c":"n. 纽扣；（电铃等的）按钮 v. 扣（纽扣）"},{"i":414,"w":"fun","p":"/fʌn/","c":"n. 有趣的事，娱乐，玩笑"},{"i":415,"w":"butter","p":"/ˈbʌtə(r)/","c":"n. 黄油，奶油"},{"i":416,"w":"pass","p":"/pɑːs/","c":"v.&n. 传；经过&通行证"},{"i":417,"w":"visa","p":"/ˈviːzə/","c":"n. 签证，背签"},{"i":418,"w":"strange","p":"/streɪndʒ/","c":"a. 奇怪，奇特的，陌生的"},{"i":419,"w":"bamboo","p":"/bæmˈbuː/","c":"n. 竹"},{"i":420,"w":"pool","p":"/puːl/","c":"n. 水塘，水池"},{"i":421,"w":"custom","p":"/ˈkʌstəm/","c":"n. 习惯，习俗，风俗习惯"},{"i":422,"w":"must modal","p":"/mʌst/","c":"v. 必须，应当；必定是"},{"i":423,"w":"below","p":"/bɪˈləʊ/","c":"prep. 在……下面"},{"i":424,"w":"hardship","p":"/ˈhɑːdʃɪp/","c":"n. 困难"},{"i":425,"w":"awkward","p":"/ˈɔːkwəd/","c":"a. 令人尴尬，使人难堪的"},{"i":426,"w":"hope","p":"/həʊp/","c":"n.&v. 希望"},{"i":427,"w":"convey","p":"/kənˈveɪ/","c":"v. 表达，传递（思想，感情等）"},{"i":428,"w":"include","p":"/ɪnˈkluːd/","c":"vt. 包含，包括"},{"i":429,"w":"wounded","p":"/ˈwuːndɪd/","c":"a. 受伤的"},{"i":430,"w":"printer","p":"/ˈprɪntə(r)/","c":"n. 打印机"},{"i":431,"w":"scholarship","p":"/ˈskɒləʃɪp/","c":"n. 奖学金"},{"i":432,"w":"me","p":"/miː, mɪ/","c":"pron. 我（宾格）"},{"i":433,"w":"apply","p":"/əˈplaɪ/","c":"v. 申请"},{"i":434,"w":"bored","p":"/bɔːd/","c":"a.（对人，事）厌倦的，烦闷的"},{"i":435,"w":"unfold","p":"/ʌnˈfəʊld/","c":"vt. 展开，打开"},{"i":436,"w":"junkfood","p":"/dʒʌŋkfuːd/","c":"n. 没有营养的垃圾食品"},{"i":437,"w":"living","p":"/ˈlɪvɪŋ/","c":"a. 活着的 n. 生计"},{"i":438,"w":"pick","p":"/pɪk/","c":"v. 拾起，采集；挑选"},{"i":439,"w":"potential","p":"/pəˈtenʃ(ə)l/","c":"adj.&n. 潜在的&潜力，潜能"},{"i":440,"w":"overcoat","p":"/ˈəʊvəkəʊt/","c":"n. 大衣"},{"i":441,"w":"win","p":"/wɪn/","c":"(won, won) n. 获胜，赢得"},{"i":442,"w":"stove","p":"/stəʊv/","c":"n.（供烹饪用的）火炉，煤炉，电炉"},{"i":443,"w":"attract","p":"/əˈtrækt/","c":"v. 吸引，引起"},{"i":444,"w":"nearby","p":"/ˈnɪəbaɪ/","c":"a. 附近的"},{"i":445,"w":"specialist","p":"/ˈspeʃəlɪst/","c":"n.（医学）专家，专科医生；专家；专业人员"},{"i":446,"w":"during","p":"/ˈdjuərɪŋ/","c":"prep. 在…期间；在…过程中"},{"i":447,"w":"more","p":"/mɔː(r)/","c":"(much或many的比较级) a./ad. 另外的；附加的；较多的；再；另外；而且；更 n. 更多的量；另…"},{"i":448,"w":"right-wing","p":"/raɪt-wɪŋ/","c":"n. 右翼"},{"i":449,"w":"blanket","p":"/ˈblæŋkɪt/","c":"n. 毛毯，毯子"},{"i":450,"w":"rubbish","p":"/ˈrʌbɪʃ/","c":"n. 垃圾；废物"}]},{"day":10,"start":451,"end":500,"words":[{"i":451,"w":"possibility","p":"/pɒsəˈbɪlɪtɪ/","c":"n. 可能，可能性"},{"i":452,"w":"voyage","p":"/ˈvɔɪɪdʒ/","c":"n. 航行，旅行"},{"i":453,"w":"experiment","p":"/ɪkˈsperɪmənt/","c":"n.&vi. 实验&做实验"},{"i":454,"w":"somewhere","p":"/ˈsʌmweə(r)/","c":"ad. 在某处"},{"i":455,"w":"yawn","p":"/jɔːn/","c":"vi.&n. 打呵欠&呵欠"},{"i":456,"w":"stadium","p":"/ˈsteɪdɪəm/","c":"n.（露天）体育场"},{"i":457,"w":"worry","p":"/ˈwʌrɪ/","c":"n.&v. 烦恼，担忧，发怒，困扰"},{"i":458,"w":"compete","p":"/kəmˈpiːt/","c":"vi. 比赛，竞赛"},{"i":459,"w":"long","p":"/lɒŋ/","c":"a. 长的，远 ad. 长久"},{"i":460,"w":"tool","p":"/tuːl/","c":"n. 工具，器具"},{"i":461,"w":"patient","p":"/ˈpeɪʃ(ə)nt/","c":"n.&adj. 病人；耐心的"},{"i":462,"w":"boating","p":"/ˈbəʊtɪŋ/","c":"n. 划船（游玩），泛舟"},{"i":463,"w":"base","p":"/beɪs/","c":"n.&vt. 根据地；垒&基于"},{"i":464,"w":"select","p":"/sɪˈlekt/","c":"vt.&adj. 选择；优等的，精选的"},{"i":465,"w":"reviewer","p":"/rɪˈvjuːə(r)/","c":"n. 评论者；书评家"},{"i":466,"w":"field","p":"/fiːld/","c":"n. 田地；牧场；场地"},{"i":467,"w":"rigid","p":"/ˈrɪdʒɪd/","c":"a. 死板的，僵硬的，固执的"},{"i":468,"w":"subscribe","p":"/səbˈskraɪb/","c":"v. 订阅，订购（报刊等）"},{"i":469,"w":"starvation","p":"/stɑːˈveɪʃ(ə)n/","c":"n. 饥饿；饿死"},{"i":470,"w":"park","p":"/pɑːk/","c":"n. 公园"},{"i":471,"w":"believe","p":"/bɪˈliːv/","c":"v. 相信，认为"},{"i":472,"w":"mild","p":"/maɪld/","c":"a. 温和的，暖和的，凉爽的"},{"i":473,"w":"huge","p":"/hjuːdʒ/","c":"a. 巨大的，庞大的"},{"i":474,"w":"anyhow","p":"/ˈenɪhaʊ/","c":"ad. 不管怎样"},{"i":475,"w":"length","p":"/leŋθ/","c":"n. 长，长度，段，节"},{"i":476,"w":"professor","p":"/prəˈfesə(r)/","c":"n. 教授"},{"i":477,"w":"reduce","p":"/rɪˈdjuːs/","c":"vt. 减少，缩减"},{"i":478,"w":"here","p":"/hɪə(r)/","c":"ad. 这里，在这里，向这里"},{"i":479,"w":"girl","p":"/ɡɜːl/","c":"n. 女孩"},{"i":480,"w":"mad","p":"/mæd/","c":"a. 发疯的，生气的"},{"i":481,"w":"hurt (hurt, hurt)","p":"/hɜːt/","c":"vt. 伤害，受伤；伤人感情"},{"i":482,"w":"off","p":"/ɒf/","c":"prep.&adv. 离，离开，中断"},{"i":483,"w":"fourteen","p":"/ˌfɔːˈtiːn/","c":"num. 十四"},{"i":484,"w":"simply","p":"/ˈsɪmplɪ/","c":"ad. 简单地，（加强语气）的确"},{"i":485,"w":"bottom","p":"/ˈbɒtəm/","c":"n. 底部；底"},{"i":486,"w":"note","p":"/nəʊt/","c":"n. 便条，笔记，注释；钞票，纸币；音符，音调 vt. 记下，记录；注意，留意"},{"i":487,"w":"appearance","p":"/əˈpɪərəns/","c":"n. 出现，露面；容貌"},{"i":488,"w":"website","p":"/ˈwebsaɪt/","c":"n. 网络，网站"},{"i":489,"w":"steward","p":"/ˈstjuːəd/","c":"n.（火车、飞机、轮船等）男服务员；男乘务员"},{"i":490,"w":"suppose","p":"/səˈpəʊz/","c":"vt. 猜想，假定，料想"},{"i":491,"w":"stranger","p":"/ˈstreɪndʒə(r)/","c":"n. 陌生人，外人"},{"i":492,"w":"typical","p":"/ˈtɪpɪk(ə)l/","c":"a. 典型的，有代表性的，特有的"},{"i":493,"w":"weather","p":"/ˈweðə(r)/","c":"n. 天气"},{"i":494,"w":"atom","p":"/ˈætəm/","c":"n. 原子，微粒"},{"i":495,"w":"interesting","p":"/ˈɪntrɪstɪŋ/","c":"a. 有趣的"},{"i":496,"w":"left-wing","p":"/left-wɪŋ/","c":"n. 左翼的"},{"i":497,"w":"although","p":"/ɔːlˈðəʊ/","c":"conj. 虽然，尽管"},{"i":498,"w":"against","p":"/əˈɡenst/","c":"prep. 反对；违背；倚靠；以…为背景，衬托"},{"i":499,"w":"tap","p":"/tæp/","c":"n.&v. 龙头；轻打轻拍"},{"i":500,"w":"NewZealand","p":"/njuːˈziːlənd/","c":"*n. 新西兰"}]},{"day":11,"start":501,"end":550,"words":[{"i":501,"w":"sunglasses","p":"/ˈsʌnɡlɑːsɪz/","c":"n. 太阳眼镜，墨镜"},{"i":502,"w":"theory","p":"/ˈθɪərɪ/","c":"n. 理论"},{"i":503,"w":"cube","p":"/kjuːb/","c":"n. 立方体"},{"i":504,"w":"smoking","p":"/ˈsməʊkɪŋ/","c":"n. 吸烟，抽烟；冒烟"},{"i":505,"w":"Arab","p":"/ˈærəb/","c":"*a. 阿拉伯的&n. 阿拉伯人"},{"i":506,"w":"character","p":"/ˈkærɪktə(r)/","c":"n.（汉）字，字体；品格"},{"i":507,"w":"bake","p":"/beɪk/","c":"v. 烤，烘（面包）"},{"i":508,"w":"sweep","p":"/swiːp/","c":"vt. 扫；打扫"},{"i":509,"w":"scissors","p":"/ˈsɪzəz/","c":"n. 剪刀，剪子"},{"i":510,"w":"bus","p":"/bʌs/","c":"n. 公共汽车"},{"i":511,"w":"quilt","p":"/kwɪlt/","c":"n. 被子；被状物"},{"i":512,"w":"communication","p":"/kəmjuːnɪˈkeɪʃ(ə)n/","c":"n. 交际，交往；通讯"},{"i":513,"w":"grandchild","p":"/ˈɡræntʃaɪld/","c":"n.（外）孙或孙女，孙辈"},{"i":514,"w":"stewardess","p":"/ˈstjuːədəs/","c":"n. 女乘务员，空中小姐"},{"i":515,"w":"error","p":"/ˈerə(r)/","c":"n. 错误，差错"},{"i":516,"w":"college","p":"/ˈkɒlɪdʒ/","c":"n. 学院；专科学校"},{"i":517,"w":"spare","p":"/speə(r)/","c":"adj.&vt. 空闲的&省用"},{"i":518,"w":"four","p":"/fɔː(r)/","c":"num. 四"},{"i":519,"w":"duck","p":"/dʌk/","c":"n. 鸭子"},{"i":520,"w":"thief (复thieves)","p":"/θiːf/","c":"n. 窃贼，小偷"},{"i":521,"w":"soap","p":"/səʊp/","c":"n. 肥皂"},{"i":522,"w":"bargain","p":"/ˈbɑːɡɪn/","c":"n.（经过价还价后）成交的商品；廉价货 v. 讨价还价"},{"i":523,"w":"conventional","p":"/kənˈvenʃən(ə)l/","c":"a. 依惯例的，习惯的"},{"i":524,"w":"recognize","p":"/ˈrekəɡnaɪz/","c":"（美）vt. 认出"},{"i":525,"w":"tasty","p":"/ˈteɪstɪ/","c":"a. 味道好的"},{"i":526,"w":"forgetful","p":"/fəˈɡetfʊl/","c":"a. 健忘的，不留心的"},{"i":527,"w":"wrestle","p":"/ˈres(ə)l/","c":"v. 摔跤"},{"i":528,"w":"humorous","p":"/ˈhjuːmərəs/","c":"a. 富于幽默的"},{"i":529,"w":"ambiguous","p":"/æmˈbɪɡjuəs/","c":"a. 模棱两可的"},{"i":530,"w":"expect","p":"/ɪkˈspekt/","c":"vt. 预料；盼望；认为"},{"i":531,"w":"the Atlantic Ocean","p":"/ði ətˈlæntɪk ˈəʊʃ(ə)n/","c":"大西洋"},{"i":532,"w":"primary","p":"/ˈpraɪmərɪ/","c":"a. 初等的；初级的"},{"i":533,"w":"preparation","p":"/prepəˈreɪʃ(ə)n/","c":"n. 准备"},{"i":534,"w":"rhyme","p":"/raɪm/","c":"n./v. 押韵"},{"i":535,"w":"portable","p":"/ˈpɔːtəb(ə)l/","c":"a. 手提的，便携式的"},{"i":536,"w":"monument","p":"/ˈmɒnjumənt/","c":"n. 纪念碑，纪念物"},{"i":537,"w":"place","p":"/pleɪs/","c":"n. 地方，处所 v. 放置，安置，安排"},{"i":538,"w":"wherever","p":"/weərˈevə(r)/","c":"conj.&adv. 无论在哪里&哪里"},{"i":539,"w":"ninth","p":"/naɪnθ/","c":"num. 第九"},{"i":540,"w":"defeat","p":"/dɪˈfiːt/","c":"vt.&n. 击败&失败"},{"i":541,"w":"beancurd","p":"/ˈbiːnkɜːd/","c":"n. 豆腐"},{"i":542,"w":"suit","p":"/suːt/","c":"vt. 适合 n. 一套（衣服）"},{"i":543,"w":"level","p":"/ˈlev(ə)l/","c":"n. 水平线，水平"},{"i":544,"w":"skipping","p":"/ˈskɪpɪŋ/","c":"n.（跳绳用的）绳"},{"i":545,"w":"pupil","p":"/ˈpjuːpɪl/","c":"n.（小）学生"},{"i":546,"w":"grasp","p":"/ɡrɑːsp/","c":"v. 抓住；紧握"},{"i":547,"w":"civilization","p":"/sɪvɪlaɪˈzeɪʃ(ə)n/","c":"n. 文明；开花"},{"i":548,"w":"rainfall","p":"/ˈreɪnfɔːl/","c":"n. 一场雨；降雨量"},{"i":549,"w":"drunk","p":"/drʌŋk/","c":"a. 醉的"},{"i":550,"w":"ten","p":"/ten/","c":"num. 十"}]},{"day":12,"start":551,"end":600,"words":[{"i":551,"w":"cover","p":"/ˈkʌvə(r)/","c":"n. 盖子；罩 v. 覆盖，遮盖；掩盖"},{"i":552,"w":"admission","p":"/ədˈmɪʃ(ə)n/","c":"n. 准入，接纳"},{"i":553,"w":"famous","p":"/ˈfeɪməs/","c":"a. 著名的"},{"i":554,"w":"spade","p":"/speɪd/","c":"n. 铲子；纸牌中的黑桃"},{"i":555,"w":"carrot","p":"/ˈkærət/","c":"n. 胡萝卜"},{"i":556,"w":"dollar","p":"/ˈdɒlə(r)/","c":"n. 元（美国、加拿大、澳大利亚等国货币单位）"},{"i":557,"w":"heroine","p":"/ˈherəʊɪn/","c":"n. 女英雄，女主角"},{"i":558,"w":"continue","p":"/kənˈtɪnjuː/","c":"vi. 继续"},{"i":559,"w":"battle","p":"/ˈbæt(ə)l/","c":"n. 战斗；战役"},{"i":560,"w":"coast","p":"/kəʊst/","c":"n. 海岸；海滨"},{"i":561,"w":"comment","p":"/ˈkɒment/","c":"n. 评论"},{"i":562,"w":"humanbeing","p":"/ˈhjuːmənbiːɪŋ/","c":"n. 人"},{"i":563,"w":"cotton","p":"/ˈkɒt(ə)n/","c":"n. 棉花 a. 棉花的"},{"i":564,"w":"expression","p":"/ɪkˈspreʃ(ə)n/","c":"n. 表达；词句；表示，说法；表情"},{"i":565,"w":"harmless","p":"/ˈhɑːmlɪs/","c":"a. 无害的；不致伤的"},{"i":566,"w":"actress","p":"/ˈæktrɪs/","c":"n. 女演员"},{"i":567,"w":"protect","p":"/prəˈtekt/","c":"vt. 保护"},{"i":568,"w":"spelling","p":"/ˈspelɪŋ/","c":"n. 拼写，拼读"},{"i":569,"w":"land","p":"/lænd/","c":"n. 陆地，土地 v. 登岸（陆）降落"},{"i":570,"w":"paint","p":"/peɪnt/","c":"n. 油漆 vt. 油漆，粉刷，绘画"},{"i":571,"w":"nine","p":"/naɪn/","c":"num. 九"},{"i":572,"w":"throat","p":"/θrəʊt/","c":"n. 喉咙"},{"i":573,"w":"humour","p":"/ˈhjuːmə/","c":"（美humor）n. 幽默，幽默感"},{"i":574,"w":"trainer","p":"/ˈtreɪnə(r)/","c":"n. 训练人；教练"},{"i":575,"w":"virtue","p":"/ˈvɜːtjuː/","c":"n. 美德，正直的品行，德行"},{"i":576,"w":"blouse","p":"/blaʊz/","c":"n. 宽罩衫；（妇女、儿童穿的）短上衣"},{"i":577,"w":"school-leaver","p":"/ˈskuːlˌliːvə(r)/","c":"n.（英）学校毕业生"},{"i":578,"w":"wish","p":"/wɪʃ/","c":"n. 愿望，祝愿 vt. 希望，想要，祝愿"},{"i":579,"w":"lift","p":"/lɪft/","c":"v. 举起，抬起；（云、烟等）消散 n.（英）电梯"},{"i":580,"w":"unsafe","p":"/ʌnˈseɪf/","c":"a. 不安全的；危险的"},{"i":581,"w":"being","p":"/ˈbiːɪŋ/","c":"n. 物；生物；人"},{"i":582,"w":"lamb","p":"/læm/","c":"n. 羔羊"},{"i":583,"w":"attach","p":"/əˈtætʃ/","c":"v. 把…固定，重视"},{"i":584,"w":"straightforward","p":"/streɪtˈfɔːwəd/","c":"a./ad. 简单的，坦率的"},{"i":585,"w":"coin","p":"/kɔɪn/","c":"n. 硬币"},{"i":586,"w":"power","p":"/ˈpaʊə(r)/","c":"n. 力，动力，电力"},{"i":587,"w":"ugly","p":"/ˈʌɡlɪ/","c":"a. 丑陋的，难看的"},{"i":588,"w":"fridge “= refrigerator","p":"/rɪˈfrɪdʒəreɪtə(r)/","c":"n. 冰箱"},{"i":590,"w":"irrigation","p":"/ˌɪrɪˈɡeɪʃ(ə)n/","c":"n. 灌溉"},{"i":591,"w":"toothbrush","p":"/ˈtuːθbrʌʃ/","c":"n. 牙刷"},{"i":592,"w":"blank","p":"/blæŋk/","c":"n.&a. 空格，空白（处）；空的；茫然无表情"},{"i":593,"w":"jog","p":"/dʒɒɡ/","c":"v. 慢跑"},{"i":594,"w":"shirt","p":"/ʃɜːt/","c":"n. 男衬衫"},{"i":595,"w":"kindness","p":"/ˈkaɪndnɪs/","c":"n. 仁慈；善良"},{"i":596,"w":"trap","p":"/træp/","c":"n. 陷阱 vt. 使陷入困境"},{"i":597,"w":"hometown","p":"/ˈhəʊmtaʊn/","c":"n. 故乡"},{"i":598,"w":"dig (dug, dug)","p":"/dɪɡ/","c":"v. 挖（洞沟），掘"},{"i":599,"w":"way","p":"/weɪ/","c":"n. 路；路线；方式，手段"},{"i":600,"w":"unwilling","p":"/ʌnˈwɪlɪŋ/","c":"a. 不愿意的，勉强的"}]},{"day":13,"start":601,"end":650,"words":[{"i":601,"w":"gentle","p":"/ˈdʒentl/","c":"a. 温柔的，轻轻的"},{"i":602,"w":"intelligence","p":"/ɪnˈtelɪdʒəns/","c":"n. 智力，才智，智慧"},{"i":603,"w":"plot","p":"/plɒt/","c":"v./n. 故事情节，密谋"},{"i":604,"w":"similar","p":"/ˈsɪmɪlə(r)/","c":"a. 相似的，像"},{"i":605,"w":"scarf","p":"/skɑːf/","c":"n. 领巾，围巾"},{"i":606,"w":"commitment","p":"/kəˈmɪtmənt/","c":"n. 承诺，允诺，承担"},{"i":607,"w":"sniff","p":"/snɪf/","c":"v. 抽鼻子（哭、嗅、感冒时）"},{"i":608,"w":"toast","p":"/təʊst/","c":"v./n. 烤"},{"i":609,"w":"shoe","p":"/ʃuː/","c":"n. 鞋"},{"i":610,"w":"conclusion","p":"/kənˈkluːʒ(ə)n/","c":"n. 结论；结束"},{"i":611,"w":"struck","p":"/strʌk/","c":"vt. 擦（打）火，侵袭"},{"i":612,"w":"material","p":"/məˈtɪərɪəl/","c":"n. 材料，原料"},{"i":613,"w":"this","p":"/ðɪs/","c":"a.&pron. 这个，这个"},{"i":614,"w":"wake","p":"/weɪk/","c":"v. 醒来，叫醒"},{"i":615,"w":"bookmark","p":"/ˈbʊkmɑːk/","c":"n. 书签"},{"i":616,"w":"unbelievable","p":"/ʌnbɪˈliːvəb(ə)l/","c":"a. 难以置信的"},{"i":617,"w":"pianist","p":"/ˈpɪənɪst/","c":"n. 钢琴家"},{"i":618,"w":"south","p":"/saʊθ/","c":"a. 南（方）的；向南的；从南来的 ad. 在南方；向南方；自南方 n. 南；南方；南风；南部"},{"i":619,"w":"punctuate","p":"/ˈpʌŋktjueɪt/","c":"v. 加标点"},{"i":620,"w":"clerk","p":"/klɑːk/","c":"n. 书记员；办事员；职员"},{"i":621,"w":"hopeful","p":"/ˈhəʊpfʊl/","c":"a. 有希望的，有前途的"},{"i":622,"w":"violinist","p":"/vaɪəˈlɪnɪst/","c":"n. 提琴家，提琴手"},{"i":623,"w":"century","p":"/ˈsentʃərɪ/","c":"n. 世纪，百年"},{"i":624,"w":"semicircle","p":"/ˈsemisɜːk(ə)l/","c":"n. 半圆"},{"i":625,"w":"boundary","p":"/ˈbaʊndərɪ/","c":"n. 边界，界限"},{"i":626,"w":"visitor","p":"/ˈvɪzɪtə(r)/","c":"n. 访问者，参观者"},{"i":627,"w":"lovely","p":"/ˈlʌvlɪ/","c":"a. 美好的，可爱的"},{"i":628,"w":"steep","p":"/stiːp/","c":"a. 险峻的；陡峭的"},{"i":629,"w":"overhead","p":"/ˌəʊvəˈhed/","c":"a. 在头顶上；架空的"},{"i":630,"w":"robot","p":"/ˈrəʊbɒt/","c":"n. 机器人"},{"i":631,"w":"glad","p":"/ɡlæd/","c":"a. 高兴的，乐意的"},{"i":632,"w":"explicit","p":"/ɪkˈsplɪsɪt/","c":"a. 清楚明白，易于理解的"},{"i":633,"w":"neck","p":"/nek/","c":"n. 颈，脖子"},{"i":634,"w":"forbid (forbade, forbidden)","p":"/fəˈbɪd/","c":"vt. 禁止，不许"},{"i":635,"w":"gymnastics","p":"/dʒɪmˈnæstɪks/","c":"n. 体操"},{"i":636,"w":"box","p":"/bɒks/","c":"n. 盒子，箱子"},{"i":637,"w":"problem","p":"/ˈprɒbləm/","c":"n. 问题，难题"},{"i":638,"w":"quantity","p":"/ˈkwɒntətɪ/","c":"n. 量，数"},{"i":639,"w":"camp","p":"/kæmp/","c":"n.（夏令）营 vi. 野营，宿营"},{"i":640,"w":"surprise","p":"/səˈpraɪz/","c":"vt. 使惊奇，使诧异 n. 惊奇，诧异"},{"i":641,"w":"circumstance","p":"/ˈsɜːkəmstəns/","c":"n. 条件，环境，状况"},{"i":642,"w":"lesson","p":"/ˈles(ə)n/","c":"n. 课；功课；教训"},{"i":643,"w":"November","p":"/nəʊˈvembə(r)/","c":"n. 11月"},{"i":644,"w":"parallel","p":"/ˈpærəlel/","c":"n. 极相似的人、事物；纬线"},{"i":645,"w":"afraid","p":"/əˈfreɪd/","c":"a. 害怕的，担心的"},{"i":646,"w":"insurance","p":"/ɪnˈʃʊərəns/","c":"n. 保险"},{"i":647,"w":"pattern","p":"/ˈpæt(ə)n/","c":"n. 式样"},{"i":648,"w":"correspond","p":"/ˌkɒrɪˈspɒnd/","c":"vi. 一致；与……相当；（与人）通信，有书信往来"},{"i":649,"w":"minimum","p":"/ˈmɪnɪməm/","c":"adj.&n. 最小的&最小数"},{"i":650,"w":"register","p":"/ˈredʒɪstə(r)/","c":"n. 登记簿，花名册，注册员 v. 登记，注册"}]},{"day":14,"start":651,"end":700,"words":[{"i":651,"w":"dentist","p":"/ˈdentɪst/","c":"n. 牙科医生"},{"i":652,"w":"Shanghai","p":"/ˌʃæŋˈhaɪ/","c":"n. 上海"},{"i":653,"w":"reception","p":"/rɪˈsepʃ(ə)n/","c":"n. 接待"},{"i":654,"w":"worse","p":"/wɜːs/","c":"a.（bad的比较级）更坏的"},{"i":655,"w":"Mexico","p":"/ˈmeksɪkəʊ/","c":"*n. 墨西哥"},{"i":656,"w":"risk","p":"/rɪsk/","c":"n./v. 危险&冒险"},{"i":657,"w":"anywhere","p":"/ˈenɪweə(r)/","c":"ad. 任何地方"},{"i":658,"w":"cupboard","p":"/ˈkʌbəd/","c":"n. 碗柜；橱柜"},{"i":659,"w":"spend (spent, spent)","p":"/spend/","c":"v. 度过；花费（钱、时间等）"},{"i":660,"w":"brick","p":"/brɪk/","c":"n. 砖；砖块"},{"i":661,"w":"principle","p":"/ˈprɪnsəp(ə)l/","c":"n. 道德原则，法则"},{"i":662,"w":"struggle","p":"/ˈstrʌɡ(ə)l/","c":"vi./n. 斗争，挣扎"},{"i":663,"w":"same","p":"/seɪm/","c":"a. 同样的，同一的"},{"i":664,"w":"touch","p":"/tʌtʃ/","c":"n./vt. 触摸，接触"},{"i":665,"w":"package","p":"/ˈpækɪdʒ/","c":"n.（尤指包装好或密封的容器）一包，一袋，一盒"},{"i":666,"w":"jazz","p":"/dʒæz/","c":"n. 爵士音乐，爵士舞曲"},{"i":667,"w":"happiness","p":"/ˈhæpɪnɪs/","c":"n. 幸福，愉快"},{"i":668,"w":"bean","p":"/biːn/","c":"n. 豆，豆科植物"},{"i":669,"w":"ballet","p":"/ˈbæleɪ/","c":"n. 芭蕾舞"},{"i":670,"w":"satellite","p":"/ˈsætəlaɪt/","c":"n. 卫星"},{"i":671,"w":"perform","p":"/pəˈfɔːm/","c":"v. 表演，履行；行动"},{"i":672,"w":"suspect","p":"/səˈspekt/","c":"n. 犯罪嫌疑人"},{"i":673,"w":"parrot","p":"/ˈpærət/","c":"n. 鹦鹉"},{"i":674,"w":"customs","p":"/ˈkʌstəm/","c":"n. 海关，关税"},{"i":675,"w":"superman","p":"/ˈsuːpəmən/","c":"n. 超人"},{"i":676,"w":"cycle","p":"/ˈsaɪk(ə)l/","c":"vi. 骑自行车"},{"i":677,"w":"over","p":"/ˈəʊvə(r)/","c":"prep. 在…上方，越过，遍及 ad. 翻倒，遍布，越过，结束"},{"i":678,"w":"deserve","p":"/dɪˈzɜːv/","c":"v.（不用于进行时态）应得，应受"},{"i":679,"w":"pioneer","p":"/paɪəˈnɪə(r)/","c":"n. 先锋，开拓者"},{"i":680,"w":"old","p":"/əʊld/","c":"a. 老的，旧的"},{"i":681,"w":"award","p":"/əˈwɔːd/","c":"n.&vt. 奖金&授予，判给"},{"i":682,"w":"east","p":"/iːst/","c":"a. 东方；东部的；朝东的；从东方来 ad. 在东方；向东方；从东方 n. 东，东方；东部"},{"i":683,"w":"exhibition","p":"/eksɪˈbɪʃ(ə)n/","c":"n. 展览；展览会"},{"i":684,"w":"boot","p":"/buːt/","c":"n. 长统靴；靴"},{"i":685,"w":"warmth","p":"/wɔːmθ/","c":"n. 暖和，温暖"},{"i":686,"w":"graph","p":"/ɡrɑːf/","c":"n. 图表，曲线图"},{"i":687,"w":"apart","p":"/əˈpɑːt/","c":"ad. 分离；相距"},{"i":688,"w":"ninety","p":"/ˈnaɪntɪ/","c":"num. 九十"},{"i":689,"w":"blame","p":"/bleɪm/","c":"n.&v. 责备；责怪"},{"i":690,"w":"scream","p":"/skriːm/","c":"n. 尖叫"},{"i":691,"w":"acquaintance","p":"/əˈkweɪntəns/","c":"n. 熟人，（与某人）认识"},{"i":692,"w":"constitution","p":"/kɒnstɪˈtjuːʃ(ə)n/","c":"n. 宪法，章程，身体素质"},{"i":693,"w":"easy","p":"/ˈiːzɪ/","c":"a. 容易的，不费力的"},{"i":694,"w":"immediately","p":"/ɪˈmiːdɪətlɪ/","c":"ad. 立即"},{"i":695,"w":"the","p":"/ðə, ði, ðiː/","c":"art. 这（那）个，这（那）些（用于特定人或物，序数词，最高级，专有名词，世上独一无二…）"},{"i":696,"w":"I","p":"/aɪ/","c":"pron. 我"},{"i":697,"w":"drove","p":"/drəʊv/","c":"v. 驾驶，开（车）；驱赶"},{"i":698,"w":"staff","p":"/stɑːf/","c":"n.&vt. 全体职工&为…配备"},{"i":699,"w":"hunter","p":"/ˈhʌntə(r)/","c":"n. 猎人"},{"i":700,"w":"plug","p":"/plʌɡ/","c":"n. 塞子 vt.（用塞子）把…塞住"}]},{"day":15,"start":701,"end":750,"words":[{"i":701,"w":"be","p":"/biː/","c":"v. 是（原形），其人称和时态形式有 (am, is, are, was, were, being, been)；成为"},{"i":702,"w":"goodness","p":"/ˈɡʊdnɪs/","c":"n. 善良，美德"},{"i":703,"w":"idiom","p":"/ˈɪdɪəm/","c":"n. 习语，成语"},{"i":704,"w":"leave(left, left)","p":"/liːv/","c":"v.&n. 离开；剩下&许可；准假"},{"i":705,"w":"depend","p":"/dɪˈpend/","c":"vi. 依靠，依赖，指望；取决于"},{"i":706,"w":"hydrogen","p":"/ˈhaɪdrədʒ(ə)n/","c":"n. 氢"},{"i":707,"w":"ray","p":"/reɪ/","c":"n. 光辉，光线"},{"i":708,"w":"battleground","p":"/ˈbæt(ə)lɡraʊnd/","c":"n. 战场"},{"i":709,"w":"ha","p":"/hɑː/","c":"int. 哈（笑声）"},{"i":710,"w":"film","p":"/fɪlm/","c":"n. 电影；影片；胶卷 vt. 拍摄，把……拍成电影"},{"i":711,"w":"withdraw","p":"/wɪðˈdrɔː/","c":"v. 撤回，撤离"},{"i":712,"w":"brief","p":"/briːf/","c":"a. 简洁的"},{"i":713,"w":"till","p":"/tɪl/","c":"conj.&prep. 直到，直到…为止"},{"i":714,"w":"autonomous","p":"/ɔːˈtɒnəməs/","c":"a. 自治的，自主的"},{"i":715,"w":"busstop","p":"/ˈbʌsstɒp/","c":"n. 公共汽车站"},{"i":716,"w":"unconscious","p":"/ʌnˈkɒnʃəs/","c":"a. 昏迷，不省人事的"},{"i":717,"w":"painting","p":"/ˈpeɪntɪŋ/","c":"n. 油画，水彩画"},{"i":718,"w":"boom","p":"/buːm/","c":"n.&v. 隆隆声；激增&发出隆隆声，激增"},{"i":719,"w":"dining-room","p":"/ˈdaɪnɪŋ-rʊm/","c":"食堂，饭厅"},{"i":720,"w":"into","p":"/ˈɪntu, ˈɪntə/","c":"prep. 到…里；向内；变成"},{"i":721,"w":"eastern","p":"/ˈiːst(ə)n/","c":"a. 东方的；东部的"},{"i":722,"w":"grow(grew, grown)","p":"/ɡrəʊ/","c":"v. 生长；发育；种植；变成"},{"i":723,"w":"victory","p":"/ˈvɪktərɪ/","c":"n. 胜利"},{"i":724,"w":"Paris","p":"/ˈpærɪs/","c":"n. 巴黎"},{"i":725,"w":"bring(brought, brought)","p":"/brɪŋ/","c":"vt. 拿来，带来，取来"},{"i":726,"w":"pencil","p":"/ˈpens(ə)l/","c":"n. 铅笔"},{"i":727,"w":"hear(heard, heard)","p":"/hɪə(r)/","c":"v. 听见；听说，得知"},{"i":728,"w":"print","p":"/prɪnt/","c":"vt./n. 印刷"},{"i":729,"w":"generation","p":"/dʒenəˈreɪʃ(ə)n/","c":"n. 代，一代"},{"i":730,"w":"counter","p":"/ˈkaʊntə(r)/","c":"n. 柜台，结账处"},{"i":731,"w":"guidance","p":"/ˈɡaɪdəns/","c":"n. 引导，指导"},{"i":732,"w":"private","p":"/ˈpraɪvɪt/","c":"a. 私人的"},{"i":733,"w":"biology","p":"/baɪˈɒlədʒɪ/","c":"n. 生物（学）"},{"i":734,"w":"assess","p":"/əˈses/","c":"v. 评价，评定（性质，质量）"},{"i":735,"w":"guess","p":"/ɡes/","c":"v.&n. 猜出，想&猜测"},{"i":736,"w":"able","p":"/ˈeɪb(ə)l/","c":"a. 能够；有能力的"},{"i":737,"w":"yourself","p":"/jɔːˈself/","c":"pron. 你自己"},{"i":738,"w":"outer","p":"/ˈaʊtə(r)/","c":"a. 外部的，外面的"},{"i":739,"w":"stop","p":"/stɒp/","c":"n. 停；（停车）站 v. 停，停止，阻止"},{"i":740,"w":"unit","p":"/ˈjuːnɪt/","c":"n. 单元，单位"},{"i":741,"w":"jeep","p":"/dʒiːp/","c":"n. 吉普车"},{"i":742,"w":"curious","p":"/ˈkjʊərɪəs/","c":"a. 好奇的；奇异的"},{"i":743,"w":"poem","p":"/ˈpəʊɪm/","c":"n. 诗"},{"i":744,"w":"wealth","p":"/welθ/","c":"n. 财产，财富"},{"i":745,"w":"careless","p":"/ˈkeəlɪs/","c":"a. 粗心的，漫不经心的"},{"i":746,"w":"daughter","p":"/ˈdɔːtə(r)/","c":"n. 女儿"},{"i":747,"w":"ancient","p":"/ˈeɪnʃənt/","c":"a. 古代的，古老的"},{"i":748,"w":"leading","p":"/ˈliːdɪŋ/","c":"a. 最主要的，第一位的"},{"i":749,"w":"disagreement","p":"/dɪsəˈɡriːmənt/","c":"n. 意见不一致；相违；争论"},{"i":750,"w":"system","p":"/ˈsɪstəm/","c":"n.&adj. 体系&系统化的"}]},{"day":16,"start":751,"end":800,"words":[{"i":751,"w":"possess","p":"/pəˈzes/","c":"vt. 占有；拥有"},{"i":752,"w":"cure","p":"/kjʊə(r)/","c":"n.&vt. 治疗；医好"},{"i":753,"w":"stair","p":"/steə(r)/","c":"n. 楼梯"},{"i":754,"w":"permanent","p":"/ˈpɜːmənənt/","c":"a. 永久的，永恒的"},{"i":755,"w":"P.C.","p":"/piːˈsiː/","c":"（缩）“＝”personal computer 个人电脑"},{"i":756,"w":"geography","p":"/dʒɪˈɒɡrəfɪ/","c":"n. 地理学"},{"i":757,"w":"wood","p":"/wʊd/","c":"n. 木头，木材，（复）树木，森林"},{"i":758,"w":"later","p":"/ˈleɪtə(r)/","c":"a. 晚些的，迟些的"},{"i":759,"w":"borrow","p":"/ˈbɒrəʊ/","c":"v.（向别人）借用；借"},{"i":760,"w":"U.K./UK（缩）“＝”United Kingdom","p":"/juːˈkeɪ/","c":"n. 英国，联合王国"},{"i":761,"w":"salary","p":"/ˈsæləri/","c":"n. 薪金，薪水"},{"i":762,"w":"via","p":"/ˈvaɪə/","c":"prep. 经过（某地），通过"},{"i":763,"w":"sparrow","p":"/ˈspærəʊ/","c":"n. 麻雀，雀型鸟类"},{"i":764,"w":"fur","p":"/fɜː(r)/","c":"n. 毛皮；皮子"},{"i":765,"w":"hello","p":"/həˈləʊ/","c":"int. 喂；你好（表示打招呼，问候或唤起注意）"},{"i":766,"w":"government","p":"/ˈɡʌvənmənt/","c":"n. 政府"},{"i":767,"w":"object","p":"/ˈɒbdʒɪkt/","c":"n.&v. 物体，目标；宾语&反对"},{"i":768,"w":"read","p":"/riːd/","c":"(read, read) v. 读；朗读"},{"i":769,"w":"accept","p":"/əkˈsept/","c":"vt. 接受"},{"i":770,"w":"track","p":"/træk/","c":"n. 轨道；田径"},{"i":771,"w":"niece","p":"/niːs/","c":"n. 侄女，甥女"},{"i":772,"w":"convenient","p":"/kənˈviːnɪənt/","c":"a. 便利的，方便的"},{"i":773,"w":"phone-booth","p":"/ˈfəʊn-buːð/","c":"n. 公用电话间"},{"i":774,"w":"pride","p":"/praɪd/","c":"n. 自豪，骄傲"},{"i":775,"w":"thought","p":"/θɔːt/","c":"v. 想；认为；考虑"},{"i":776,"w":"ward","p":"/wɔːd/","c":"n. 保卫，看护，病房，收容所"},{"i":777,"w":"trial","p":"/ˈtraɪəl/","c":"n. 审判；试验；试用"},{"i":778,"w":"may modal","p":"/meɪ/","c":"v. 可以；也许，可能"},{"i":779,"w":"occupation","p":"/ˌɒkjuˈpeɪʃ(ə)n/","c":"n. 职业，工作"},{"i":780,"w":"guitar","p":"/ɡɪˈtɑː(r)/","c":"n. 吉他，六弦琴"},{"i":781,"w":"talk","p":"/tɔːk/","c":"n.&v. 谈话，讲话，演讲，交谈"},{"i":782,"w":"cattle","p":"/ˈkæt(ə)l/","c":"n. 牛（总称），家畜"},{"i":783,"w":"primitive","p":"/ˈprɪmɪtɪv/","c":"adj.&n. 原始的；粗糙的&原始人"},{"i":784,"w":"road","p":"/rəʊd/","c":"n. 路，道路"},{"i":785,"w":"oral","p":"/ˈɔːrəl/","c":"a. 口述的，口头上的"},{"i":786,"w":"alarm","p":"/əˈlɑːm/","c":"n.&vt. 警报；闹钟；惊慌&恐吓，警告"},{"i":787,"w":"realize","p":"/ˈrɪəlaɪz/","c":"（美）vt. 认识到，实现"},{"i":788,"w":"calm","p":"/kɑːm/","c":"a. 镇静，沉着的 v. 镇静沉着"},{"i":789,"w":"unlike","p":"/ʌnˈlaɪk/","c":"prep. 不像，和…不同"},{"i":790,"w":"tense","p":"/tens/","c":"adj.&n. 紧张的&时态"},{"i":791,"w":"get","p":"/ɡet/","c":"(got, got) vt. 成为；得到；具有；到达"},{"i":792,"w":"string","p":"/strɪŋ/","c":"n. 细绳，线，带"},{"i":793,"w":"media","p":"/ˈmiːdɪə/","c":"n. 大众传播媒介"},{"i":794,"w":"official","p":"/əˈfɪʃ(ə)l/","c":"n.（公司、团体或政府）官员，高级职员 a. 官方、政府的"},{"i":795,"w":"mustard","p":"/ˈmʌstəd/","c":"n. 芥末，芥子粉"},{"i":796,"w":"merry","p":"/ˈmerɪ/","c":"a. 高兴的，愉快的"},{"i":797,"w":"done","p":"/dʌn/","c":"(do的过去分词) v.&aux. 做，干"},{"i":798,"w":"Belgium","p":"/ˈbeldʒəm/","c":"*n. 比利时"},{"i":799,"w":"complete","p":"/kəmˈpliːt/","c":"a. 完成 vt. 完成，结束"},{"i":800,"w":"coal","p":"/kəʊl/","c":"n. 煤；煤块"}]},{"day":17,"start":801,"end":850,"words":[{"i":801,"w":"card","p":"/kɑːd/","c":"n. 卡片；名片；纸牌"},{"i":802,"w":"three","p":"/θriː/","c":"num. 三"},{"i":803,"w":"extension","p":"/ɪkˈstenʃ(ə)n/","c":"n. 扩大，延伸"},{"i":804,"w":"shall","p":"/ʃæl, ʃ(ə)l/","c":"(should) v. aux.（表示将来）将要，会；……好吗"},{"i":805,"w":"scan","p":"/skæn/","c":"n./vt. 浏览，扫描"},{"i":806,"w":"caption","p":"/ˈkæpʃ(ə)n/","c":"n.（图片，漫画等）说明文字"},{"i":807,"w":"stubborn","p":"/ˈstʌbən/","c":"a. 固执的，倔强的"},{"i":808,"w":"chemist","p":"/ˈkemɪst/","c":"n. 药剂师；化学家"},{"i":809,"w":"shoulder","p":"/ˈʃəʊldə(r)/","c":"n. 肩膀，（道路的）路肩"},{"i":810,"w":"noisy","p":"/ˈnɔɪzɪ/","c":"a. 喧闹的，嘈杂的"},{"i":811,"w":"unless","p":"/ʌnˈles/","c":"conj. 如果不，除非"},{"i":812,"w":"canteen","p":"/kænˈtiːn/","c":"n. 餐厅；食堂"},{"i":813,"w":"choose","p":"/tʃuːz/","c":"vt. 选择"},{"i":814,"w":"relative","p":"/ˈrelətɪv/","c":"n. 亲属，亲戚"},{"i":815,"w":"alcoholic","p":"/ˌælkəˈhɒlɪk/","c":"a./n. 含酒精的，酒鬼"},{"i":816,"w":"challenging","p":"/ˈtʃælɪndʒɪŋ/","c":"a. 具有挑战性的"},{"i":817,"w":"eggplant","p":"/ˈeɡplɑːnt/","c":"n. 茄子"},{"i":818,"w":"department","p":"/dɪˈpɑːtmənt/","c":"n. 部门；（机关的）司，处；（大学的）系"},{"i":819,"w":"shortly","p":"/ˈʃɔːtlɪ/","c":"ad. 不久"},{"i":820,"w":"sightseeing","p":"/ˈsaɪtsiːɪŋ/","c":"n. 游览，观光"},{"i":821,"w":"globe","p":"/ɡləʊb/","c":"n. 地球仪，地球"},{"i":822,"w":"prairie","p":"/ˈpreərɪ/","c":"n. 大草原"},{"i":823,"w":"decade","p":"/ˈdekeɪd/","c":"n. 十年期"},{"i":824,"w":"Spain","p":"/speɪn/","c":"n. 西班牙"},{"i":825,"w":"beneath","p":"/bɪˈniːθ/","c":"prep. 在…下方（面）"},{"i":826,"w":"painter","p":"/ˈpeɪntə(r)/","c":"n. 绘画者，（油）画家"},{"i":827,"w":"jaw","p":"/dʒɔː/","c":"n. 下巴"},{"i":828,"w":"habit","p":"/ˈhæbɪt/","c":"n. 习惯，习性"},{"i":829,"w":"eighth","p":"/eɪtθ/","c":"num. 第八"},{"i":830,"w":"criterion","p":"/kraɪˈtɪərɪən/","c":"n. 标准，准则，原则"},{"i":831,"w":"loud","p":"/laʊd/","c":"a. 大声的"},{"i":832,"w":"address","p":"/əˈdres/","c":"n. 地址 vt. 写姓名、地址；向…作（正式）讲话"},{"i":833,"w":"resist","p":"/rɪˈzɪst/","c":"v. 抵抗；挡开"},{"i":834,"w":"beddings","p":"/ˈbedɪŋ/","c":"n. 卧具，铺盖"},{"i":835,"w":"upward","p":"/ˈʌpwəd/","c":"ad. 向上；往上"},{"i":836,"w":"accomplish","p":"/əˈkʌmplɪʃ/","c":"v. 完成，实现"},{"i":837,"w":"draft","p":"/drɑːft/","c":"n./v. 草稿，草案，起草，草拟"},{"i":838,"w":"pan","p":"/pæn/","c":"n. 平底锅"},{"i":839,"w":"liberty","p":"/ˈlɪbətɪ/","c":"n. 自由"},{"i":840,"w":"thing","p":"/θɪŋ/","c":"n. 东西；（复）物品，用品；事情，事件"},{"i":841,"w":"topic","p":"/ˈtɒpɪk/","c":"n. 题目，话题"},{"i":842,"w":"orbit","p":"/ˈɔːbɪt/","c":"n.（天体等的）运行轨道"},{"i":843,"w":"begin(began, begun)","p":"/bɪˈɡɪn/","c":"v. 开始，着手"},{"i":844,"w":"socialist","p":"/ˈsəʊʃəlɪst/","c":"a. 社会主义的"},{"i":845,"w":"westwards","p":"/ˈwestwədz/","c":"ad. 向西"},{"i":846,"w":"then","p":"/ðen/","c":"ad. 当时，那时，然后，那么"},{"i":847,"w":"saying","p":"/ˈseɪɪŋ/","c":"n. 说，俗话，谚语"},{"i":848,"w":"discourage","p":"/dɪsˈkʌrɪdʒ/","c":"vt.（使）气馁；打消（做…的念头）"},{"i":849,"w":"part","p":"/pɑːt/","c":"n. 部分；成分；角色；部件；零件 a. 局部的；部分的 v. 分离；分开；分割"},{"i":850,"w":"collision","p":"/kəˈlɪʒ(ə)n/","c":"n. 碰撞事故"}]},{"day":18,"start":851,"end":900,"words":[{"i":851,"w":"pipe","p":"/paɪp/","c":"n. 管子，输送管"},{"i":852,"w":"ice-cream","p":"/ˈaɪs-kriːm/","c":"n. 冰淇淋"},{"i":853,"w":"towards","p":"/təˈwɔːdz/","c":"prep. 向，朝，对于"},{"i":854,"w":"anyone","p":"/ˈenɪwʌn/","c":"pron. 任何人，无论谁"},{"i":855,"w":"granny","p":"/ˈɡrænɪ/","c":"n. 老奶奶；祖母；外婆"},{"i":856,"w":"middle","p":"/ˈmɪd(ə)l/","c":"adj.&n. 中间（等、级）的&中间"},{"i":857,"w":"married","p":"/ˈmærɪd/","c":"a. 已婚的"},{"i":858,"w":"litre","p":"/ˈliːtə(r)/","c":"（美liter）n. 升；公升"},{"i":859,"w":"emperor","p":"/ˈempərə(r)/","c":"n. 皇帝"},{"i":860,"w":"Europe*","p":"/ˈjʊərəp/","c":"n. 欧洲"},{"i":861,"w":"national","p":"/ˈnæʃən(ə)l/","c":"a. 国家的，全国性的，民族的"},{"i":862,"w":"raise","p":"/reɪz/","c":"vt. 使升高；饲养"},{"i":863,"w":"respond","p":"/rɪˈspɒnd/","c":"v. 回答，回应，作出反应"},{"i":864,"w":"storm","p":"/stɔːm/","c":"n. 风暴，暴（风）雨"},{"i":865,"w":"dog","p":"/dɒɡ/","c":"n. 狗"},{"i":866,"w":"you","p":"/juː, jʊ/","c":"pron. 你；你们"},{"i":867,"w":"save","p":"/seɪv/","c":"vt. 救，挽救，节省"},{"i":868,"w":"marathon","p":"/ˈmærəθ(ə)n/","c":"n. 马拉松"},{"i":869,"w":"take(took, taken)","p":"/teɪk/","c":"vt. 拿；拿走；做；服用；乘坐；花费"},{"i":870,"w":"evaluate","p":"/ɪˈvæljueɪt/","c":"v. 估值，评价，评估"},{"i":871,"w":"tension","p":"/ˈtenʃ(ə)n/","c":"n. 紧张局势，矛盾"},{"i":872,"w":"atmosphere","p":"/ˈætməsfɪə(r)/","c":"n. 大气；气氛"},{"i":873,"w":"bathtub","p":"/ˈbɑːθtʌb/","c":"n. 澡盆"},{"i":874,"w":"driven","p":"/ˈdrɪvn/","c":"v. 驾驶，开（车）；驱赶"},{"i":875,"w":"familiar","p":"/fəˈmɪlɪə(r)/","c":"a. 熟悉的"},{"i":876,"w":"least","p":"/liːst/","c":"adj.&n. 最少的，最小的&最少"},{"i":877,"w":"embarrass","p":"/ɪmˈbærəs/","c":"v. 使窘迫，尴尬"},{"i":878,"w":"dessert","p":"/dɪˈzɜːt/","c":"n. 甜点"},{"i":879,"w":"pm","p":"/piːˈem/","c":"n. 下午，午后"},{"i":880,"w":"check","p":"/tʃek/","c":"n. 检查；批改 vt. 校对，核对；检查；批改"},{"i":881,"w":"pollution","p":"/pəˈluːʃ(ə)n/","c":"n. 污染"},{"i":882,"w":"busy","p":"/ˈbɪzɪ/","c":"a. 忙（碌）的"},{"i":883,"w":"yet","p":"/jet/","c":"adv.&conj. 还，仍然&然而"},{"i":884,"w":"freezing","p":"/ˈfriːzɪŋ/","c":"a. 冻结的；极冷的"},{"i":885,"w":"flag","p":"/flæɡ/","c":"n. 旗；标志；旗舰"},{"i":886,"w":"Mom","p":"/mɒm/","c":"n. 妈妈"},{"i":887,"w":"knowledge","p":"/ˈnɒlɪdʒ/","c":"n. 知识，学问"},{"i":888,"w":"narrow","p":"/ˈnærəʊ/","c":"a. 狭窄的"},{"i":889,"w":"#VALUE!","p":"/—/","c":"n. a. 无声的，无对话的（原书此行单词与音标丢失）"},{"i":890,"w":"sight","p":"/saɪt/","c":"n. 情景，风景；视力"},{"i":891,"w":"flu","p":"/fluː/","c":"n. 流行性感冒"},{"i":892,"w":"tooth","p":"/tuːθ/","c":"（复teeth）n. 牙齿"},{"i":893,"w":"homeland","p":"/ˈhəʊmlænd/","c":"n. 祖国"},{"i":894,"w":"deliberately","p":"/dɪˈlɪbərətlɪ/","c":"ad. 故意，蓄意，存心"},{"i":895,"w":"Lost","p":"/lɒst/","c":"n. 失物招领处"},{"i":896,"w":"quiz","p":"/kwɪz/","c":"n. 测验，小型考试"},{"i":897,"w":"train","p":"/treɪn/","c":"n. 火车 v. 培训，训练"},{"i":898,"w":"ripen","p":"/ˈraɪpən/","c":"v. 成熟"},{"i":899,"w":"pocket","p":"/ˈpɒkɪt/","c":"n.（衣服的）口袋"},{"i":900,"w":"avoid","p":"/əˈvɔɪd/","c":"v. 避免，躲开，逃避"}]},{"day":19,"start":901,"end":950,"words":[{"i":901,"w":"match","p":"/mætʃ/","c":"vt. 使相配，使成对 n. 比赛，竞赛 n. 火柴"},{"i":902,"w":"Miss.","p":"/mɪs/","c":"n. 小姐，女士（称呼未婚妇女）"},{"i":903,"w":"dial","p":"/ˈdaɪ(ə)l/","c":"vt. 拨（电话号码）"},{"i":904,"w":"separation","p":"/sepəˈreɪʃ(ə)n/","c":"n. 分离，隔离"},{"i":905,"w":"telegraph","p":"/ˈtelɪɡrɑːf/","c":"v.&n. 发电报&电报"},{"i":906,"w":"age","p":"/eɪdʒ/","c":"n. 年龄；时代"},{"i":907,"w":"fibre","p":"/ˈfaɪbə/","c":"（美fiber）n. 纤维质"},{"i":908,"w":"grandson","p":"/ˈɡrændsʌn/","c":"n.（外）孙子"},{"i":909,"w":"policy","p":"/ˈpɒlɪsɪ/","c":"n. 政策，方针；原则"},{"i":910,"w":"statistics","p":"/stəˈtɪstɪks/","c":"n. 统计数字，统计资料，统计学"},{"i":911,"w":"ample","p":"/ˈæmp(ə)l/","c":"a. 足够的，丰裕的"},{"i":912,"w":"sentence","p":"/ˈsent(ə)ns/","c":"n.&vt. 句子&判决"},{"i":913,"w":"result","p":"/rɪˈzʌlt/","c":"n.&vi. 结果&起因，导致"},{"i":914,"w":"pint","p":"/paɪnt/","c":"n.（液量单位）品脱"},{"i":915,"w":"fold","p":"/fəʊld/","c":"vt. 折叠；合拢"},{"i":916,"w":"amaze","p":"/əˈmeɪz/","c":"v. 惊奇，惊叹；震惊"},{"i":917,"w":"advise","p":"/ədˈvaɪz/","c":"vt. 忠告，劝告，建议"},{"i":918,"w":"outstanding","p":"/aʊtˈstændɪŋ/","c":"a. 优秀的，杰出的"},{"i":919,"w":"thief","p":"/θiːf/","c":"n. 窃贼，小偷"},{"i":920,"w":"brain","p":"/breɪn/","c":"n. 脑（子）"},{"i":921,"w":"demand","p":"/dɪˈmɑːnd/","c":"n./vt. 需要"},{"i":922,"w":"facial","p":"/ˈfeɪʃ(ə)l/","c":"a. 面部用的"},{"i":923,"w":"unable","p":"/ʌnˈeɪb(ə)l/","c":"a. 不能的，不能胜任的"},{"i":924,"w":"drag","p":"/dræɡ/","c":"v. 拖；拽"},{"i":925,"w":"identity","p":"/aɪˈdentɪtɪ/","c":"n. 身份，特征"},{"i":926,"w":"questionnaire","p":"/kwestʃəˈneə(r)/","c":"n. 调查表，问卷"},{"i":927,"w":"anxiety","p":"/æŋˈzaɪətɪ/","c":"n. 担忧，焦虑"},{"i":928,"w":"it","p":"/ɪt/","c":"pron. 它"},{"i":929,"w":"expert","p":"/ˈekspɜːt/","c":"n.&adj. 专家&熟练的"},{"i":930,"w":"machine","p":"/məˈʃiːn/","c":"n. 机器"},{"i":931,"w":"tortoise","p":"/ˈtɔːtəs/","c":"n. 乌龟"},{"i":932,"w":"consensus","p":"/kənˈsensəs/","c":"n. 一致的意见，共识"},{"i":933,"w":"annual","p":"/ˈænjuəl/","c":"adj.&n. 每年的&年刊，年鉴"},{"i":934,"w":"seaside","p":"/ˈsiːsaɪd/","c":"n. 海滨"},{"i":935,"w":"help","p":"/help/","c":"n.&vt. 帮助，帮忙"},{"i":936,"w":"suggestion","p":"/səˈdʒestʃ(ə)n/","c":"n. 建议"},{"i":937,"w":"locust","p":"/ˈləʊkəst/","c":"n. 蝗虫"},{"i":938,"w":"shooting","p":"/ˈʃuːtɪŋ/","c":"n. 射击"},{"i":939,"w":"initial","p":"/ɪˈnɪʃ(ə)l/","c":"a. 开始的，最初的"},{"i":940,"w":"sink","p":"/sɪŋk/","c":"(sank, sunk) vi. 下沉；消沉"},{"i":941,"w":"even","p":"/ˈiːv(ə)n/","c":"ad. 甚至，连（…都）；更"},{"i":942,"w":"forehead","p":"/ˈfɒrɪd/","c":"n. 前额"},{"i":943,"w":"normal","p":"/ˈnɔːm(ə)l/","c":"n.&a. 正常的（状态）"},{"i":944,"w":"Greece","p":"/ɡriːs/","c":"*n. 希腊"},{"i":945,"w":"waiting-room","p":"/ˈweɪtɪŋ-rʊm/","c":"n. 候诊室，候车室"},{"i":946,"w":"happen","p":"/ˈhæpən/","c":"vi.（偶然）发生"},{"i":947,"w":"corrupt","p":"/kəˈrʌpt/","c":"a./v. 贪污的，腐败的"},{"i":948,"w":"poet","p":"/ˈpəʊɪt/","c":"n. 诗人"},{"i":949,"w":"onion","p":"/ˈʌnjən/","c":"n. 洋葱；洋葱头"},{"i":950,"w":"beaten","p":"/ˈbiːtn/","c":"v. 敲打；跳动；打赢 n.（音乐）节拍"}]},{"day":20,"start":951,"end":1000,"words":[{"i":951,"w":"polite","p":"/pəˈlaɪt/","c":"a. 有礼貌的，有教养的"},{"i":952,"w":"root","p":"/ruːt/","c":"n. 根，根源，起源"},{"i":953,"w":"disappear","p":"/ˌdɪsəˈpɪə(r)/","c":"vi. 消失"},{"i":954,"w":"drawer","p":"/ˈdrɔːə(r)/","c":"n. 抽屉"},{"i":955,"w":"motto","p":"/ˈmɒtəʊ/","c":"n. 箴言，格言"},{"i":956,"w":"Ireland","p":"/ˈaɪələnd/","c":"*n. 爱尔兰"},{"i":957,"w":"thrown","p":"/θrəʊn/","c":"v. 投，掷，扔"},{"i":958,"w":"never","p":"/ˈnevə(r)/","c":"ad. 决不，从来没有"},{"i":959,"w":"smelly","p":"/ˈsmelɪ/","c":"a. 有臭味的，发出臭味的"},{"i":960,"w":"instead","p":"/ɪnˈsted/","c":"ad. 代替，顶替"},{"i":961,"w":"slave","p":"/sleɪv/","c":"n. 奴隶"},{"i":962,"w":"tanker","p":"/ˈtæŋkə(r)/","c":"n. 油船"},{"i":963,"w":"strong","p":"/strɒŋ/","c":"a. 强（壮）的；坚固的；强烈的；坚强的"},{"i":964,"w":"firm","p":"/fɜːm/","c":"n. 公司；企业 a. 坚固的，坚定的"},{"i":965,"w":"dare","p":"/deə(r)/","c":"vt.&v. 敢于&敢"},{"i":966,"w":"darkness","p":"/ˈdɑːknɪs/","c":"n. 黑暗，阴暗"},{"i":967,"w":"worker","p":"/ˈwɜːkə(r)/","c":"n. 工人；工作者"},{"i":968,"w":"sunlight","p":"/ˈsʌnlaɪt/","c":"n. 日光，阳光"},{"i":969,"w":"backache","p":"/ˈbækeɪk/","c":"n. 背痛"},{"i":970,"w":"fourth","p":"/fɔːθ/","c":"num. 第四"},{"i":971,"w":"worth","p":"/wɜːθ/","c":"a. 有…的价值，值得…的"},{"i":972,"w":"secretary","p":"/ˈsekrətərɪ/","c":"n. 秘书；书记"},{"i":973,"w":"gown","p":"/ɡaʊn/","c":"n. 礼服，长外衣，睡衣"},{"i":974,"w":"analyze","p":"/ˈænəlaɪz/","c":"v. 分析"},{"i":975,"w":"point","p":"/pɔɪnt/","c":"v. 指，指向 n. 点；分数"},{"i":976,"w":"confuse","p":"/kənˈfjuːz/","c":"v. 使迷惑，混淆"},{"i":977,"w":"vital","p":"/ˈvaɪt(ə)l/","c":"a. 必不可少的，对…极重要的"},{"i":978,"w":"peace","p":"/piːs/","c":"n. 和平"},{"i":979,"w":"woman","p":"/ˈwʊmən/","c":"（复women）n. 妇女女人"},{"i":980,"w":"herself","p":"/hɜːˈself/","c":"pron. 她自己"},{"i":981,"w":"attentively","p":"/əˈtentɪvlɪ/","c":"ad. 注意地"},{"i":982,"w":"mature","p":"/məˈtjʊə(r)/","c":"a. 成熟的"},{"i":983,"w":"boat-race","p":"/bəʊt-reɪs/","c":"n. 划船比赛"},{"i":984,"w":"injury","p":"/ˈɪndʒərɪ/","c":"n. 受伤处"},{"i":985,"w":"Wednesday","p":"/ˈwenzdeɪ/","c":"n. 星期三"},{"i":986,"w":"meaning","p":"/ˈmiːnɪŋ/","c":"n. 意思，含意"},{"i":987,"w":"wine","p":"/waɪn/","c":"n. 酒"},{"i":988,"w":"appointment","p":"/əˈpɔɪntmənt/","c":"n. 约会"},{"i":989,"w":"rate","p":"/reɪt/","c":"n./v. 率，评估，评价"},{"i":990,"w":"architect","p":"/ˈɑːkɪtekt/","c":"n. 建筑师，设计师"},{"i":991,"w":"find","p":"/faɪnd/","c":"(found, found) vt. 找到，发现，感到"},{"i":992,"w":"listen","p":"/ˈlɪs(ə)n/","c":"vi. 听，仔细听"},{"i":993,"w":"ruler","p":"/ˈruːlə(r)/","c":"n. 统治者；直尺"},{"i":994,"w":"chorus","p":"/ˈkɔːrəs/","c":"n./v. 合唱"},{"i":995,"w":"surgeon","p":"/ˈsɜːdʒ(ə)n/","c":"n. 外科医生"},{"i":996,"w":"carbon","p":"/ˈkɑːbən/","c":"n. 碳"},{"i":997,"w":"polish","p":"/ˈpɒlɪʃ/","c":"v. 擦亮 n. 擦光剂，亮光剂"},{"i":998,"w":"unpleasant","p":"/ʌnˈplez(ə)nt/","c":"a. 使人不愉快的"},{"i":999,"w":"mistake","p":"/mɪsˈteɪk/","c":"(mistook, mistaken) n. 错误 vt. 弄错"},{"i":1000,"w":"traveler","p":"/ˈtrævələ(r)/","c":"n. 旅行者"}]}];
+  var TOTAL = 1000;
+
+  /* ============ 存储：localStorage + cookie 双保险 ============ */
+  var STORE_KEY = 'gaokao-vocab-v2';
+  var CKEY = 'gkvocab';
+  function packWords() {
+    try {
+      var bytes = new Uint8Array(251), k, i, s, bit;
+      for (k in state.words) {
+        i = +k; s = state.words[k] & 3; bit = i * 2;
+        if (i >= 0 && i <= 1000) bytes[bit >> 3] |= s << (bit & 6);
+      }
+      var str = '';
+      for (var j = 0; j < bytes.length; j++) str += String.fromCharCode(bytes[j]);
+      return btoa(str);
+    } catch (e) { return ''; }
+  }
+  function unpackWords(str) {
+    var out = {};
+    try {
+      var s = atob(str);
+      for (var i = 0; i <= 1000; i++) {
+        var bit = i * 2;
+        var v = (s.charCodeAt(bit >> 3) >> (bit & 6)) & 3;
+        if (v === 1 || v === 2) out[i] = v;
+      }
+    } catch (e) {}
+    return out;
+  }
+  function packDays() {
+    var parts = [];
+    for (var d in state.days) { if (state.days[d]) parts.push(d + ':' + (typeof state.days[d] === 'number' ? state.days[d] : 1)); }
+    return parts.join(',');
+  }
+  function unpackDays(str) {
+    var out = {};
+    if (!str) return out;
+    str.split(',').forEach(function (p) {
+      var kv = p.split(':');
+      if (kv[0]) out[kv[0]] = +kv[1] || 1;
+    });
+    return out;
+  }
+  function loadSaved() {
+    try {
+      var l = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+      if (l && l.words) return { words: l.words, days: l.days || {} };
+    } catch (e) {}
+    try {
+      var m = document.cookie.match(new RegExp('(?:^|; )' + CKEY + '=([^;]+)'));
+      if (m) {
+        var parts = decodeURIComponent(m[1]).split('|');
+        if (parts[0] === 'v1') return { words: unpackWords(parts[1] || ''), days: unpackDays(parts[2] || '') };
+      }
+    } catch (e) {}
+    return { words: {}, days: {} };
+  }
+  var saved = loadSaved();
+  var state = {
+    page: 'home',
+    day: null,
+    filter: 'all',
+    hideCn: false,
+    words: saved.words || {},
+    days: saved.days || {}
+  };
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ words: state.words, days: state.days })); } catch (e) {}
+    try {
+      document.cookie = CKEY + '=' + encodeURIComponent('v1|' + packWords() + '|' + packDays()) + '; max-age=31536000; path=/; SameSite=Lax';
+    } catch (e) {}
+  }
+
+  var phone = $('#phone');
+  var app = $('#app');
+  var toastEl = $('#toast');
+  var toastText = $('#toastText');
+  var toastTimer = null;
+
+  function pad3(n) { return String(n).padStart(3, '0'); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function haptic(ms) { if (navigator.vibrate) { try { navigator.vibrate(ms || 8); } catch (e) {} } }
+  function toast(text) {
+    toastText.textContent = text;
+    toastEl.classList.remove('show');
+    void toastEl.offsetWidth;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1700);
+  }
+  function fmtDate(ts) {
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return '';
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  }
+
+  /* ============ 弹簧指示块工厂（Dock 与目录分段条共用：阻尼弹簧 + 拖尾拉伸） ============ */
+  function makeThumbSpring(el) {
+    var st = { x: 0, w: 0, vx: 0, vw: 0, tx: 0, tw: 0, raf: null, init: false };
+    function paint(stretch) {
+      el.style.width = (st.w + stretch).toFixed(1) + 'px';
+      el.style.transform = 'translateX(' + (st.x - stretch / 2).toFixed(2) + 'px)';
+    }
+    function tick() {
+      st.vx = (st.vx + (st.tx - st.x) * 0.16) * 0.72;
+      st.x += st.vx;
+      st.vw = (st.vw + (st.tw - st.w) * 0.16) * 0.72;
+      st.w += st.vw;
+      var stretch = Math.min(Math.abs(st.vx) * 1.1, 24);
+      paint(stretch);
+      var moving = Math.abs(st.tx - st.x) > 0.05 || Math.abs(st.vx) > 0.05 ||
+                   Math.abs(st.tw - st.w) > 0.05 || Math.abs(st.vw) > 0.05;
+      if (!moving) {
+        st.x = st.tx; st.w = st.tw; st.vx = 0; st.vw = 0;
+        paint(0); st.raf = null;
+        return;
+      }
+      st.raf = requestAnimationFrame(tick);
+    }
+    return {
+      move: function (tx, tw, immediate) {
+        if (!tw) return;
+        st.tx = tx; st.tw = tw;
+        if (!st.init || immediate) {
+          st.x = tx; st.w = tw; st.vx = 0; st.vw = 0; st.init = true;
+          paint(0); return;
+        }
+        if (!st.raf) st.raf = requestAnimationFrame(tick);
+      }
+    };
+  }
+  var dock = $('#dock');
+  var dockSpring = makeThumbSpring($('#dockInd'));
+  function moveIndicator(btn, immediate) {
+    if (!btn) return;
+    var dr = dock.getBoundingClientRect();
+    var br = btn.getBoundingClientRect();
+    if (!br.width) return;
+    dockSpring.move(br.left - dr.left, br.width, immediate);
+  }
+
+  /* ============ 主页渲染 ============ */
+  var WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  var target = new Date(2027, 5, 7, 0, 0, 0); // 2027-06-07
+
+  function renderHome() {
+    var now = new Date();
+    var days = Math.max(0, Math.ceil((target - now) / 86400000));
+    $('#countDays').textContent = days;
+    $('#heroMeta').textContent = '更新于 ' + (now.getMonth() + 1) + '月' + now.getDate() + '日 ' + WEEK[now.getDay()];
+
+    var doneWords = 0, doneDays = 0, mastered = 0, warn = 0, k;
+    DAYS.forEach(function (d) {
+      if (state.days[d.day]) { doneWords += d.words.length; doneDays++; }
+    });
+    for (k in state.words) {
+      if (state.words[k] === 1) mastered++;
+      else if (state.words[k] === 2) warn++;
+    }
+    doneWords = Math.min(doneWords, TOTAL);
+    $('#progText').textContent = doneWords + '/' + TOTAL;
+    $('#progFill').style.width = Math.min(100, doneWords / TOTAL * 100).toFixed(2) + '%';
+    $('#statDays').textContent = doneDays + '/' + DAYS.length;
+    $('#statDone').textContent = mastered;
+    $('#statWarn').textContent = warn;
+  }
+
+  /* ============ 目录页 ============ */
+  var dayList = $('#dayList');
+  var seg = $('#seg');
+  var segThumb = $('#segThumb');
+
+  function dayRowHTML(d) {
+    var on = !!state.days[d.day];
+    var date = on && typeof state.days[d.day] === 'number' ? fmtDate(state.days[d.day]) : '';
+    return '<div class="day-row' + (on ? ' done' : '') + '" data-day="' + d.day + '">' +
+      '<button class="day-main" type="button">' +
+        '<span class="day-name">Day ' + d.day + '</span>' +
+        '<span class="day-info">' +
+          '<span class="day-range">' + pad3(d.start) + '-' + pad3(d.end) + '</span>' +
+          '<span class="day-cnt">' + d.words.length + ' 个词</span>' +
+        '</span>' +
+      '</button>' +
+      '<button class="ds-btn" type="button" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="Day ' + d.day + ' 完成情况">' +
+        '<span class="ds-top"><span class="ds-circle"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ds-text">' + (on ? '已完成' : '完成情况') + '</span></span>' +
+        '<span class="ds-date">' + (date || '点我打勾') + '</span>' +
+      '</button>' +
+    '</div>';
+  }
+  function buildCatalog() {
+    var html = '';
+    var shown = 0;
+    DAYS.forEach(function (d) {
+      var on = !!state.days[d.day];
+      if (state.filter === 'done' && !on) return;
+      if (state.filter === 'undone' && on) return;
+      html += dayRowHTML(d);
+      shown++;
+    });
+    if (!shown) html = '<div class="empty">这里还没有内容</div>';
+    dayList.innerHTML = html;
+  }
+  var segSpring = makeThumbSpring(segThumb);
+  function moveSegThumb(btn, immediate) {
+    if (!btn || !btn.offsetWidth) return;
+    segSpring.move(btn.offsetLeft, btn.offsetWidth, immediate);
+  }
+  seg.addEventListener('click', function (e) {
+    var btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    state.filter = btn.dataset.f;
+    $$('.seg-btn', seg).forEach(function (b) { b.classList.toggle('active', b === btn); });
+    moveSegThumb(btn);
+    buildCatalog();
+    haptic(6);
+  });
+
+  dayList.addEventListener('click', function (e) {
+    var row = e.target.closest('.day-row');
+    if (!row) return;
+    var day = +row.dataset.day;
+    if (e.target.closest('.ds-btn')) {
+      var on = !state.days[day];
+      if (on) state.days[day] = Date.now(); else delete state.days[day];
+      save();
+      haptic(9);
+      toast(on ? ('Day ' + day + ' 已完成') : ('已取消 Day ' + day + ' 完成'));
+      // 动画：先只切换这一行，再按当前筛选重建
+      var wasOn = on;
+      if (state.filter !== 'all') {
+        buildCatalog();
+      } else {
+        var fresh = document.createElement('div');
+        fresh.innerHTML = dayRowHTML(DAYS.filter(function (d) { return d.day === day; })[0]);
+        row.replaceWith(fresh.firstChild);
+        // 补充弹一下的动画
+        var ds = $('.ds-circle', row);
+        if (ds && wasOn) {
+          ds.animate(
+            [{ transform: 'scale(.4)' }, { transform: 'scale(1.28)', offset: .55 }, { transform: 'scale(1)' }],
+            { duration: 520, easing: 'cubic-bezier(.3,1.55,.5,1)' }
+          );
+        }
+      }
+      renderHome();
+      return;
+    }
+    if (e.target.closest('.day-main')) openDay(day);
+  });
+
+  /* ============ 单词页 ============ */
+  var dayView = $('#viewDay');
+  var dayScroll = $('#dayScroll');
+  var cardList = $('#cardList');
+
+  function openDay(dayNum) {
+    var d = null;
+    for (var i = 0; i < DAYS.length; i++) if (DAYS[i].day === dayNum) { d = DAYS[i]; break; }
+    if (!d) return;
+    state.day = dayNum;
+    $('#dayTitle').textContent = 'Day ' + d.day;
+    $('#dayRange').textContent = pad3(d.start) + '-' + pad3(d.end);
+
+    var html = '';
+    d.words.forEach(function (w) {
+      var st = state.words[w.i] || 0;
+      html += '<article class="wcard lg" data-state="' + st + '" data-i="' + w.i + '">' +
+        '<div class="wc-main">' +
+          '<div class="wc-num">' + pad3(w.i) + '/' + pad3(d.end) + '</div>' +
+          '<h3 class="wc-word">' + esc(w.w) + '</h3>' +
+          '<div class="wc-phon">' + esc(w.p) + '</div>' +
+          '<div class="wc-cn">' + esc(w.c) + '</div>' +
+        '</div>' +
+        '<button class="wc-btn" type="button" aria-label="标记单词">' +
+          '<svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' +
+          '<span class="wc-excl">!</span>' +
+        '</button>' +
+      '</article>';
+    });
+    cardList.innerHTML = html;
+    switchPage('day');
+    if (dayScroll) dayScroll.scrollTop = 0;
+    haptic(6);
+  }
+
+  cardList.addEventListener('click', function (e) {
+    var btn = e.target.closest('.wc-btn');
+    if (!btn) return;
+    var card = btn.closest('.wcard');
+    var idx = card.dataset.i;
+    var cur = +(state.words[idx] || 0);
+    var next = (cur + 1) % 3; // 0 初始 → 1 已掌握 → 2 待复习 → 0
+    if (next === 0) delete state.words[idx]; else state.words[idx] = next;
+    card.dataset.state = String(next);
+    save();
+    haptic(next === 0 ? 4 : 9);
+  });
+
+  /* 显示中文意思开关：打开 = 隐藏中文释义 */
+  var cnSwitch = $('#cnSwitch');
+  cnSwitch.addEventListener('click', function () {
+    var on = !cnSwitch.classList.contains('on');
+    cnSwitch.classList.toggle('on', on);
+    cnSwitch.setAttribute('aria-checked', on ? 'true' : 'false');
+    cnSwitch.classList.remove('snap');
+    void cnSwitch.offsetWidth;
+    cnSwitch.classList.add('snap');
+    setTimeout(function () { cnSwitch.classList.remove('snap'); }, 600);
+    state.hideCn = on;
+    app.classList.toggle('hide-cn', on);
+    haptic(7);
+  });
+
+  $('#backBtn').addEventListener('click', function () {
+    switchPage('catalog');
+    haptic(6);
+  });
+
+  $('#fabTop').addEventListener('click', function () {
+    dayScroll.scrollTo({ top: 0, behavior: 'smooth' });
+    haptic(5);
+  });
+
+  /* ============ 页面切换 ============ */
+  var views = { home: $('#viewHome'), catalog: $('#viewCatalog'), day: dayView };
+
+  function switchPage(name) {
+    state.page = name;
+    phone.dataset.page = name;
+    Object.keys(views).forEach(function (k) {
+      views[k].classList.toggle('active', k === name);
+    });
+    $$('.dock-btn').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.tab === name);
+    });
+    if (name === 'home') renderHome();
+    if (name === 'catalog') { buildCatalog(); requestAnimationFrame(function () { moveSegThumb($('.seg-btn.active', seg), true); }); }
+    requestAnimationFrame(function () { moveIndicator($('.dock-btn.active')); });
+  }
+
+  $$('.dock-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.dataset.tab === 'home') switchPage('home');
+      else switchPage('catalog');
+      haptic(6);
+    });
+  });
+
+  $('#goCatalog').addEventListener('click', function () { switchPage('catalog'); haptic(6); });
+
+  /* ============ 初始化 ============ */
+  buildCatalog();
+  renderHome();
+  requestAnimationFrame(function () {
+    moveIndicator($('.dock-btn.active'), true);
+    moveSegThumb($('.seg-btn.active', seg), true);
+  });
+  window.addEventListener('resize', function () {
+    moveIndicator($('.dock-btn.active'), true);
+    moveSegThumb($('.seg-btn.active', seg), true);
+  });
+  setInterval(renderHome, 60000);
+
+  /* 自动清理页面内被注入的“豆包AI生成”水印节点（仅作用于本页 DOM） */
+  (function purgeBadge() {
+    function kill() {
+      try {
+        var all = document.querySelectorAll('body *');
+        for (var i = 0; i < all.length; i++) {
+          var el = all[i];
+          if (el.children.length === 0 && el.textContent && el.textContent.trim() === '豆包AI生成') {
+            var t = el;
+            while (t.parentNode && t.parentNode !== document.body && (t.parentNode.textContent || '').trim().length <= 12) {
+              t = t.parentNode;
+            }
+            if (t.parentNode) t.parentNode.removeChild(t);
+          }
+        }
+      } catch (e) {}
+    }
+    kill();
+    setTimeout(kill, 300); setTimeout(kill, 1200); setTimeout(kill, 2500);
+    try { new MutationObserver(kill).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  })();
+})();
+</script>
+<div data-html-page-server-download-watermark="true" aria-label="Doubao AI" style="position:fixed!important;right:12px!important;bottom:12px!important;z-index:2147483647!important;pointer-events:none!important;user-select:none!important;display:block!important;margin:0!important;padding:0!important;line-height:0!important;"><svg width="60" height="14" viewBox="0 0 60 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="path-1-outside-1_266_2481" maskUnits="userSpaceOnUse" x="-0.700195" y="-0.630371" width="61" height="15" fill="black">
+<rect fill="white" x="-0.700195" y="-0.630371" width="61" height="15"/>
+<path d="M57.0182 0.441895C57.3333 0.659082 57.6573 0.911491 57.9889 1.19971L58.2242 1.40479C58.4455 1.60348 58.6264 1.78543 58.7643 1.95166L58.8297 2.03076L58.2526 2.61084H59.3912V4.12256H56.0709C56.1061 4.7453 56.152 5.35798 56.2115 5.95947L56.2819 6.58057C56.3183 6.88468 56.3573 7.17719 56.3981 7.45752C56.727 6.66033 56.9985 5.79447 57.2076 4.85889L57.233 4.74951L57.3414 4.77393L58.7438 5.09619L58.8541 5.12256L58.8258 5.23389C58.3784 6.98747 57.7658 8.52884 56.985 9.85498L56.984 9.854C56.96 9.89517 56.934 9.93538 56.9098 9.97607C56.9166 10 56.9224 10.0248 56.9293 10.0483C57.0839 10.5586 57.2379 10.9335 57.3903 11.1782C57.5466 11.4291 57.6808 11.5112 57.7838 11.5112C57.7907 11.5074 57.8097 11.4914 57.8365 11.4351C57.8743 11.3554 57.9104 11.2259 57.941 11.0415V11.0396C58.0105 10.6731 58.0598 10.0574 58.0866 9.18994L58.0944 8.94092L58.274 9.11182C58.4278 9.25772 58.6086 9.39638 58.816 9.52686L59.1315 9.70068C59.2328 9.75054 59.3316 9.79235 59.4254 9.82666L59.5055 9.85693L59.4967 9.94287C59.4163 10.7509 59.3092 11.3826 59.1725 11.8315C59.0366 12.2685 58.8492 12.5921 58.6022 12.7827C58.363 12.983 58.0455 13.0776 57.6627 13.0776C56.9083 13.0772 56.3033 12.5293 55.8317 11.5181C55.3409 12.1153 54.8096 12.6423 54.233 13.0942L54.1393 13.1675L54.0729 13.0698C53.9795 12.9333 53.827 12.7491 53.6149 12.5181C53.4122 12.2967 53.2372 12.1261 53.0914 12.0054L52.9781 11.9116L53.0992 11.8267C53.8954 11.267 54.5939 10.5509 55.1998 9.68115C54.9778 8.82956 54.7999 7.85637 54.6686 6.76318C54.568 5.92225 54.4912 5.04131 54.4342 4.12256H51.6852V5.51025H54.3317L54.3297 5.62549L54.3151 6.13525C54.2973 7.68185 54.266 8.77176 54.2213 9.40186C54.1989 9.71777 54.1664 9.98357 54.1227 10.1938C54.0796 10.4009 54.0239 10.5664 53.9498 10.6782L53.9489 10.6792C53.8435 10.8332 53.7204 10.9542 53.5787 11.0356L53.5758 11.0366C53.4472 11.1062 53.2969 11.1547 53.1276 11.1831L53.1237 11.1841C52.7849 11.2301 52.3591 11.2384 51.8483 11.2114L51.7467 11.2065L51.7428 11.105C51.7344 10.9197 51.6965 10.714 51.6276 10.4888L51.6266 10.4839C51.581 10.3139 51.523 10.166 51.4547 10.0396C51.4456 10.1073 51.439 10.1761 51.4293 10.2437C51.2677 11.425 50.9663 12.4236 50.5221 13.2349L50.4479 13.3696L50.3424 13.2573C50.225 13.1309 50.0404 12.9746 49.7848 12.7886L49.7838 12.7876C49.5362 12.6009 49.3405 12.4705 49.1969 12.394L49.1012 12.3423L49.1491 12.2456C49.4985 11.5343 49.7269 10.7089 49.8326 9.771C49.9477 8.81881 50.0055 7.75333 50.0055 6.57568V2.61084H54.36C54.337 1.95497 54.3227 1.2805 54.3199 0.588379V0.476074H55.9996L55.9987 0.589355C55.9952 0.832129 55.9939 1.07405 55.9938 1.31396L56.0504 1.25928L56.8785 0.452637L56.944 0.38916L57.0182 0.441895ZM32.4472 12.6278H30.5004L29.8159 10.2732L29.5274 9.26838H26.4192L26.1216 10.2732L25.4517 12.6278H23.5058L27.1701 1.39372H28.7665L32.4472 12.6278ZM35.3897 12.6278H33.5348V1.39372H35.3897V12.6278ZM54.1647 13.0054C54.1157 12.9338 54.052 12.8512 53.9742 12.7573C54.0521 12.8515 54.1157 12.9357 54.1647 13.0073C54.2879 12.9108 54.4079 12.8091 54.527 12.7056C54.408 12.8087 54.2876 12.909 54.1647 13.0054ZM57.526 12.9595C57.571 12.9639 57.6167 12.9663 57.6627 12.9663C57.571 12.9663 57.4809 12.9567 57.3932 12.939C57.4369 12.9478 57.4813 12.955 57.526 12.9595ZM13.6611 0.397949L15.0898 0.80127L15.2051 0.834473L15.1641 0.947754C15.0032 1.38945 14.8229 1.82213 14.626 2.24658H20.252L20.2461 2.36475L20.2197 2.92334L20.2207 2.92432C20.1851 5.14363 20.1311 6.71829 20.0596 7.64404C20.0283 8.10199 19.9861 8.47969 19.9316 8.77393C19.8778 9.0645 19.8091 9.28746 19.7217 9.42725C19.6092 9.60614 19.4827 9.74555 19.3408 9.8374C19.2007 9.92788 19.0336 9.98543 18.8438 10.0142L18.8447 10.0151C18.5653 10.0619 18.1451 10.0694 17.5918 10.0425L17.4951 10.0386L17.4863 9.94092C17.4693 9.75349 17.4268 9.54543 17.3574 9.31885L17.3564 9.31494C17.3315 9.21808 17.3027 9.12955 17.2725 9.04932H14.0625V10.6421C14.0625 10.904 14.094 11.0795 14.1436 11.1812L14.1836 11.2378C14.2327 11.2924 14.3086 11.337 14.4209 11.3667H14.4189C14.583 11.4079 14.8523 11.4302 15.2334 11.4302H18.4922C18.7895 11.4302 18.9895 11.3908 19.1064 11.3247L19.1084 11.3228C19.2257 11.2603 19.3175 11.1423 19.374 10.9478L19.375 10.9429C19.4419 10.7409 19.4986 10.4067 19.543 9.93408L19.5605 9.75049L19.7148 9.8501C19.8554 9.94152 20.0503 10.033 20.3027 10.1206C20.566 10.2088 20.7975 10.2706 20.9951 10.3052L21.1006 10.3228L21.0869 10.4282C21.0065 11.0663 20.8831 11.5624 20.7158 11.9097L20.7168 11.9106C20.5551 12.2644 20.3046 12.5174 19.9668 12.6636C19.6342 12.8163 19.1757 12.8901 18.5996 12.8901H15.2061C14.5 12.8901 13.9483 12.8263 13.5576 12.6958C13.168 12.5716 12.8825 12.3433 12.7158 12.0083C12.5535 11.6897 12.4785 11.2343 12.4785 10.6567V5.68018C12.3344 5.85152 12.188 6.01505 12.041 6.16943L11.9629 6.25146L11.8828 6.17041C11.7426 6.0295 11.5575 5.85574 11.3271 5.65088C11.0974 5.44663 10.9091 5.29955 10.7646 5.20557L10.6465 5.12842L10.75 5.02979C11.3202 4.49181 11.8533 3.81879 12.3477 3.01123C12.8415 2.20435 13.2334 1.35747 13.5244 0.471191L13.5586 0.369629L13.6611 0.397949ZM19.0029 12.7642L19.2734 12.7368C19.2929 12.7341 19.3121 12.729 19.3311 12.7261C19.2285 12.7419 19.1192 12.7559 19.0029 12.7642ZM44.528 2.98682H48.0944V4.48584H44.528V6.93311H47.6803V8.41943H44.528V11.2563H48.6559V12.7554H38.7623V11.2563H42.8629V8.41943H40.0045V6.93311H42.8629V4.48584H40.9742C40.6504 5.28189 40.3084 5.96448 39.942 6.52881L39.8746 6.63232L39.7789 6.55518C39.6505 6.45195 39.4584 6.32075 39.2018 6.16064L39.1998 6.15869C38.9437 5.98999 38.7289 5.86267 38.5563 5.77588L38.4401 5.71729L38.5162 5.61084C38.9186 5.04809 39.284 4.3365 39.611 3.4751C39.9379 2.61342 40.1947 1.70583 40.3805 0.754395L40.402 0.643066L40.5123 0.665527L41.9547 0.960449L42.0651 0.983887L42.0416 1.09521C41.8976 1.74127 41.7221 2.37157 41.5231 2.98682H42.8629V0.462402H44.528V2.98682ZM9.01758 8.29834H7.07715L8.38086 8.5874L8.50879 8.61572L8.46191 8.73779C8.06679 9.75741 7.7148 10.6018 7.41211 11.271H10.2051V12.7163H0.299805V11.271H2.72363C2.68642 10.9554 2.61443 10.5615 2.50586 10.0913C2.39088 9.59348 2.26219 9.13114 2.12109 8.70557L2.08398 8.59131L2.2002 8.56201L3.21387 8.29834H1.43457V3.5376H9.01758V8.29834ZM49.2487 12.2944L49.3776 12.0171C49.3925 11.9826 49.4052 11.9466 49.4196 11.9116C49.3659 12.0421 49.3095 12.1705 49.2487 12.2944ZM14.3926 11.4761C14.4367 11.4871 14.4873 11.4961 14.5439 11.5044L14.3926 11.4761ZM5.86133 11.3823C5.90497 11.2719 5.94952 11.1563 5.99316 11.0356L6.00098 11.0132C5.95431 11.1416 5.90761 11.2652 5.86133 11.3823ZM3.62793 8.29834C3.78892 8.73034 3.93254 9.18956 4.05762 9.67432L4.22949 10.3462C4.27666 10.5517 4.3127 10.7395 4.33984 10.9077L4.35645 11.0063L4.26074 11.0337L3.41406 11.271H5.78613C5.91707 10.9332 6.05 10.5477 6.18164 10.1147C6.38567 9.46378 6.54997 8.86517 6.67383 8.32275L6.67871 8.29834H3.62793ZM59.3864 9.93115C59.3493 10.3035 59.3059 10.6372 59.2574 10.9312C59.2797 10.7962 59.3021 10.6529 59.3219 10.5015L59.3873 9.93213L59.3864 9.93115ZM19.6543 9.9458C19.692 9.97031 19.7339 9.99315 19.7783 10.0171C19.7337 9.99279 19.6922 9.96849 19.6543 9.94385V9.9458ZM51.6783 6.94189C51.666 7.89739 51.6026 8.83469 51.4899 9.75342L51.4957 9.75439C51.8026 9.79844 52.0911 9.81982 52.361 9.81982C52.429 9.81982 52.4731 9.81136 52.4996 9.80225C52.5288 9.7869 52.5584 9.76031 52.5846 9.71436C52.6045 9.67474 52.6291 9.58033 52.651 9.41357C52.6727 9.24802 52.6914 9.02478 52.7047 8.74463C52.7234 8.3434 52.7348 7.74242 52.7448 6.94189H51.6783ZM13.7793 3.83936C13.6048 4.12788 13.4272 4.40308 13.248 4.66357H17.2813V8.58936C17.622 8.62948 17.8792 8.64161 18.0557 8.62549L18.0674 8.62451L18.0791 8.62549C18.1348 8.63245 18.1653 8.62359 18.1816 8.61377L18.1885 8.60889L18.2402 8.56982C18.2592 8.55076 18.2796 8.52419 18.3027 8.48975C18.3358 8.42166 18.3727 8.27122 18.4053 8.02002C18.4381 7.76687 18.4661 7.42653 18.4883 6.99854C18.5316 6.29521 18.568 5.19728 18.5996 3.70654H13.8574C13.8313 3.75066 13.8058 3.79544 13.7793 3.83936ZM26.8889 7.66196H29.055L27.9601 3.97674L26.8889 7.66196ZM14.0625 7.65772H15.71V6.05518H14.0625V7.65772ZM3.09961 6.85303H7.27148V4.99561H3.09961V6.85303ZM55.899 2.66553L55.901 2.72217C55.892 2.38829 55.8861 2.0511 55.8834 1.71143C55.8856 2.03193 55.8909 2.35016 55.899 2.66553ZM57.6315 2.72217L57.484 2.55029C57.4603 2.5243 57.434 2.49974 57.4088 2.47314C57.4909 2.55966 57.5659 2.64213 57.6315 2.72217ZM56.0084 2.61084H57.3864C57.2723 2.48672 57.1389 2.35438 56.9869 2.21436C56.6686 1.92106 56.3598 1.65858 56.0602 1.42822L55.9938 1.37549C55.994 1.79126 55.9984 2.20368 56.0084 2.61084ZM9.89844 2.53857H0.552734V1.10693H9.89844V2.53857Z"/>
+</mask>
+<path d="M57.0182 0.441895C57.3333 0.659082 57.6573 0.911491 57.9889 1.19971L58.2242 1.40479C58.4455 1.60348 58.6264 1.78543 58.7643 1.95166L58.8297 2.03076L58.2526 2.61084H59.3912V4.12256H56.0709C56.1061 4.7453 56.152 5.35798 56.2115 5.95947L56.2819 6.58057C56.3183 6.88468 56.3573 7.17719 56.3981 7.45752C56.727 6.66033 56.9985 5.79447 57.2076 4.85889L57.233 4.74951L57.3414 4.77393L58.7438 5.09619L58.8541 5.12256L58.8258 5.23389C58.3784 6.98747 57.7658 8.52884 56.985 9.85498L56.984 9.854C56.96 9.89517 56.934 9.93538 56.9098 9.97607C56.9166 10 56.9224 10.0248 56.9293 10.0483C57.0839 10.5586 57.2379 10.9335 57.3903 11.1782C57.5466 11.4291 57.6808 11.5112 57.7838 11.5112C57.7907 11.5074 57.8097 11.4914 57.8365 11.4351C57.8743 11.3554 57.9104 11.2259 57.941 11.0415V11.0396C58.0105 10.6731 58.0598 10.0574 58.0866 9.18994L58.0944 8.94092L58.274 9.11182C58.4278 9.25772 58.6086 9.39638 58.816 9.52686L59.1315 9.70068C59.2328 9.75054 59.3316 9.79235 59.4254 9.82666L59.5055 9.85693L59.4967 9.94287C59.4163 10.7509 59.3092 11.3826 59.1725 11.8315C59.0366 12.2685 58.8492 12.5921 58.6022 12.7827C58.363 12.983 58.0455 13.0776 57.6627 13.0776C56.9083 13.0772 56.3033 12.5293 55.8317 11.5181C55.3409 12.1153 54.8096 12.6423 54.233 13.0942L54.1393 13.1675L54.0729 13.0698C53.9795 12.9333 53.827 12.7491 53.6149 12.5181C53.4122 12.2967 53.2372 12.1261 53.0914 12.0054L52.9781 11.9116L53.0992 11.8267C53.8954 11.267 54.5939 10.5509 55.1998 9.68115C54.9778 8.82956 54.7999 7.85637 54.6686 6.76318C54.568 5.92225 54.4912 5.04131 54.4342 4.12256H51.6852V5.51025H54.3317L54.3297 5.62549L54.3151 6.13525C54.2973 7.68185 54.266 8.77176 54.2213 9.40186C54.1989 9.71777 54.1664 9.98357 54.1227 10.1938C54.0796 10.4009 54.0239 10.5664 53.9498 10.6782L53.9489 10.6792C53.8435 10.8332 53.7204 10.9542 53.5787 11.0356L53.5758 11.0366C53.4472 11.1062 53.2969 11.1547 53.1276 11.1831L53.1237 11.1841C52.7849 11.2301 52.3591 11.2384 51.8483 11.2114L51.7467 11.2065L51.7428 11.105C51.7344 10.9197 51.6965 10.714 51.6276 10.4888L51.6266 10.4839C51.581 10.3139 51.523 10.166 51.4547 10.0396C51.4456 10.1073 51.439 10.1761 51.4293 10.2437C51.2677 11.425 50.9663 12.4236 50.5221 13.2349L50.4479 13.3696L50.3424 13.2573C50.225 13.1309 50.0404 12.9746 49.7848 12.7886L49.7838 12.7876C49.5362 12.6009 49.3405 12.4705 49.1969 12.394L49.1012 12.3423L49.1491 12.2456C49.4985 11.5343 49.7269 10.7089 49.8326 9.771C49.9477 8.81881 50.0055 7.75333 50.0055 6.57568V2.61084H54.36C54.337 1.95497 54.3227 1.2805 54.3199 0.588379V0.476074H55.9996L55.9987 0.589355C55.9952 0.832129 55.9939 1.07405 55.9938 1.31396L56.0504 1.25928L56.8785 0.452637L56.944 0.38916L57.0182 0.441895ZM32.4472 12.6278H30.5004L29.8159 10.2732L29.5274 9.26838H26.4192L26.1216 10.2732L25.4517 12.6278H23.5058L27.1701 1.39372H28.7665L32.4472 12.6278ZM35.3897 12.6278H33.5348V1.39372H35.3897V12.6278ZM54.1647 13.0054C54.1157 12.9338 54.052 12.8512 53.9742 12.7573C54.0521 12.8515 54.1157 12.9357 54.1647 13.0073C54.2879 12.9108 54.4079 12.8091 54.527 12.7056C54.408 12.8087 54.2876 12.909 54.1647 13.0054ZM57.526 12.9595C57.571 12.9639 57.6167 12.9663 57.6627 12.9663C57.571 12.9663 57.4809 12.9567 57.3932 12.939C57.4369 12.9478 57.4813 12.955 57.526 12.9595ZM13.6611 0.397949L15.0898 0.80127L15.2051 0.834473L15.1641 0.947754C15.0032 1.38945 14.8229 1.82213 14.626 2.24658H20.252L20.2461 2.36475L20.2197 2.92334L20.2207 2.92432C20.1851 5.14363 20.1311 6.71829 20.0596 7.64404C20.0283 8.10199 19.9861 8.47969 19.9316 8.77393C19.8778 9.0645 19.8091 9.28746 19.7217 9.42725C19.6092 9.60614 19.4827 9.74555 19.3408 9.8374C19.2007 9.92788 19.0336 9.98543 18.8438 10.0142L18.8447 10.0151C18.5653 10.0619 18.1451 10.0694 17.5918 10.0425L17.4951 10.0386L17.4863 9.94092C17.4693 9.75349 17.4268 9.54543 17.3574 9.31885L17.3564 9.31494C17.3315 9.21808 17.3027 9.12955 17.2725 9.04932H14.0625V10.6421C14.0625 10.904 14.094 11.0795 14.1436 11.1812L14.1836 11.2378C14.2327 11.2924 14.3086 11.337 14.4209 11.3667H14.4189C14.583 11.4079 14.8523 11.4302 15.2334 11.4302H18.4922C18.7895 11.4302 18.9895 11.3908 19.1064 11.3247L19.1084 11.3228C19.2257 11.2603 19.3175 11.1423 19.374 10.9478L19.375 10.9429C19.4419 10.7409 19.4986 10.4067 19.543 9.93408L19.5605 9.75049L19.7148 9.8501C19.8554 9.94152 20.0503 10.033 20.3027 10.1206C20.566 10.2088 20.7975 10.2706 20.9951 10.3052L21.1006 10.3228L21.0869 10.4282C21.0065 11.0663 20.8831 11.5624 20.7158 11.9097L20.7168 11.9106C20.5551 12.2644 20.3046 12.5174 19.9668 12.6636C19.6342 12.8163 19.1757 12.8901 18.5996 12.8901H15.2061C14.5 12.8901 13.9483 12.8263 13.5576 12.6958C13.168 12.5716 12.8825 12.3433 12.7158 12.0083C12.5535 11.6897 12.4785 11.2343 12.4785 10.6567V5.68018C12.3344 5.85152 12.188 6.01505 12.041 6.16943L11.9629 6.25146L11.8828 6.17041C11.7426 6.0295 11.5575 5.85574 11.3271 5.65088C11.0974 5.44663 10.9091 5.29955 10.7646 5.20557L10.6465 5.12842L10.75 5.02979C11.3202 4.49181 11.8533 3.81879 12.3477 3.01123C12.8415 2.20435 13.2334 1.35747 13.5244 0.471191L13.5586 0.369629L13.6611 0.397949ZM19.0029 12.7642L19.2734 12.7368C19.2929 12.7341 19.3121 12.729 19.3311 12.7261C19.2285 12.7419 19.1192 12.7559 19.0029 12.7642ZM44.528 2.98682H48.0944V4.48584H44.528V6.93311H47.6803V8.41943H44.528V11.2563H48.6559V12.7554H38.7623V11.2563H42.8629V8.41943H40.0045V6.93311H42.8629V4.48584H40.9742C40.6504 5.28189 40.3084 5.96448 39.942 6.52881L39.8746 6.63232L39.7789 6.55518C39.6505 6.45195 39.4584 6.32075 39.2018 6.16064L39.1998 6.15869C38.9437 5.98999 38.7289 5.86267 38.5563 5.77588L38.4401 5.71729L38.5162 5.61084C38.9186 5.04809 39.284 4.3365 39.611 3.4751C39.9379 2.61342 40.1947 1.70583 40.3805 0.754395L40.402 0.643066L40.5123 0.665527L41.9547 0.960449L42.0651 0.983887L42.0416 1.09521C41.8976 1.74127 41.7221 2.37157 41.5231 2.98682H42.8629V0.462402H44.528V2.98682ZM9.01758 8.29834H7.07715L8.38086 8.5874L8.50879 8.61572L8.46191 8.73779C8.06679 9.75741 7.7148 10.6018 7.41211 11.271H10.2051V12.7163H0.299805V11.271H2.72363C2.68642 10.9554 2.61443 10.5615 2.50586 10.0913C2.39088 9.59348 2.26219 9.13114 2.12109 8.70557L2.08398 8.59131L2.2002 8.56201L3.21387 8.29834H1.43457V3.5376H9.01758V8.29834ZM49.2487 12.2944L49.3776 12.0171C49.3925 11.9826 49.4052 11.9466 49.4196 11.9116C49.3659 12.0421 49.3095 12.1705 49.2487 12.2944ZM14.3926 11.4761C14.4367 11.4871 14.4873 11.4961 14.5439 11.5044L14.3926 11.4761ZM5.86133 11.3823C5.90497 11.2719 5.94952 11.1563 5.99316 11.0356L6.00098 11.0132C5.95431 11.1416 5.90761 11.2652 5.86133 11.3823ZM3.62793 8.29834C3.78892 8.73034 3.93254 9.18956 4.05762 9.67432L4.22949 10.3462C4.27666 10.5517 4.3127 10.7395 4.33984 10.9077L4.35645 11.0063L4.26074 11.0337L3.41406 11.271H5.78613C5.91707 10.9332 6.05 10.5477 6.18164 10.1147C6.38567 9.46378 6.54997 8.86517 6.67383 8.32275L6.67871 8.29834H3.62793ZM59.3864 9.93115C59.3493 10.3035 59.3059 10.6372 59.2574 10.9312C59.2797 10.7962 59.3021 10.6529 59.3219 10.5015L59.3873 9.93213L59.3864 9.93115ZM19.6543 9.9458C19.692 9.97031 19.7339 9.99315 19.7783 10.0171C19.7337 9.99279 19.6922 9.96849 19.6543 9.94385V9.9458ZM51.6783 6.94189C51.666 7.89739 51.6026 8.83469 51.4899 9.75342L51.4957 9.75439C51.8026 9.79844 52.0911 9.81982 52.361 9.81982C52.429 9.81982 52.4731 9.81136 52.4996 9.80225C52.5288 9.7869 52.5584 9.76031 52.5846 9.71436C52.6045 9.67474 52.6291 9.58033 52.651 9.41357C52.6727 9.24802 52.6914 9.02478 52.7047 8.74463C52.7234 8.3434 52.7348 7.74242 52.7448 6.94189H51.6783ZM13.7793 3.83936C13.6048 4.12788 13.4272 4.40308 13.248 4.66357H17.2813V8.58936C17.622 8.62948 17.8792 8.64161 18.0557 8.62549L18.0674 8.62451L18.0791 8.62549C18.1348 8.63245 18.1653 8.62359 18.1816 8.61377L18.1885 8.60889L18.2402 8.56982C18.2592 8.55076 18.2796 8.52419 18.3027 8.48975C18.3358 8.42166 18.3727 8.27122 18.4053 8.02002C18.4381 7.76687 18.4661 7.42653 18.4883 6.99854C18.5316 6.29521 18.568 5.19728 18.5996 3.70654H13.8574C13.8313 3.75066 13.8058 3.79544 13.7793 3.83936ZM26.8889 7.66196H29.055L27.9601 3.97674L26.8889 7.66196ZM14.0625 7.65772H15.71V6.05518H14.0625V7.65772ZM3.09961 6.85303H7.27148V4.99561H3.09961V6.85303ZM55.899 2.66553L55.901 2.72217C55.892 2.38829 55.8861 2.0511 55.8834 1.71143C55.8856 2.03193 55.8909 2.35016 55.899 2.66553ZM57.6315 2.72217L57.484 2.55029C57.4603 2.5243 57.434 2.49974 57.4088 2.47314C57.4909 2.55966 57.5659 2.64213 57.6315 2.72217ZM56.0084 2.61084H57.3864C57.2723 2.48672 57.1389 2.35438 56.9869 2.21436C56.6686 1.92106 56.3598 1.65858 56.0602 1.42822L55.9938 1.37549C55.994 1.79126 55.9984 2.20368 56.0084 2.61084ZM9.89844 2.53857H0.552734V1.10693H9.89844V2.53857Z" fill="white" fill-opacity="0.8"/>
+<path d="M14.3926 11.4761L14.4309 11.3311C14.3957 11.3218 14.3632 11.3102 14.3348 11.2977L14.2744 11.4351L14.214 11.5724C14.2572 11.5913 14.3045 11.6079 14.3542 11.6211L14.3926 11.4761ZM2.98926 4.88428V5.03428H7.38281V4.88428V4.73428H2.98926V4.88428ZM51.5729 4.01123V4.16123H54.5367V4.01123V3.86123H51.5729V4.01123ZM57.0182 0.441895L56.8444 0.686472L56.8479 0.688894L57.0182 0.441895ZM57.9889 1.19971L58.186 0.973527L58.1857 0.97328L57.9889 1.19971ZM58.2242 1.40479L58.4247 1.18154L58.4213 1.17861L58.2242 1.40479ZM58.7643 1.95166L58.9954 1.76045L58.9952 1.76017L58.7643 1.95166ZM58.8297 2.03076L59.0424 2.24236L59.2344 2.04935L59.0609 1.83955L58.8297 2.03076ZM58.2526 2.61084L58.0399 2.39925L57.5309 2.91084H58.2526V2.61084ZM59.3912 2.61084H59.6912V2.31084H59.3912V2.61084ZM59.3912 4.12256V4.42256H59.6912V4.12256H59.3912ZM56.0709 4.12256V3.82256H55.7535L55.7714 4.13949L56.0709 4.12256ZM56.2115 5.95947L55.913 5.98902L55.9135 5.99322L56.2115 5.95947ZM56.2819 6.58057L55.9838 6.61431L55.984 6.61623L56.2819 6.58057ZM56.3981 7.45752L56.1012 7.50071L56.2585 8.58225L56.6754 7.57194L56.3981 7.45752ZM57.2076 4.85889L56.9154 4.79105L56.9149 4.79343L57.2076 4.85889ZM57.233 4.74951L57.299 4.45684L57.0082 4.39136L56.9408 4.68167L57.233 4.74951ZM57.3414 4.77393L57.4086 4.48154L57.4073 4.48126L57.3414 4.77393ZM58.7438 5.09619L58.8135 4.80439L58.811 4.80381L58.7438 5.09619ZM58.8541 5.12256L59.1449 5.19652L59.2199 4.90151L58.9238 4.83077L58.8541 5.12256ZM58.8258 5.23389L59.1165 5.30805L59.1165 5.30785L58.8258 5.23389ZM56.985 9.85498L56.773 10.0672L57.047 10.341L57.2435 10.0072L56.985 9.85498ZM56.984 9.854L57.196 9.64177L56.9207 9.36665L56.7248 9.70303L56.984 9.854ZM56.9098 9.97608L56.6521 9.82254L56.5859 9.93366L56.6212 10.0581L56.9098 9.97608ZM56.9293 10.0483L56.6413 10.1323L56.6422 10.1353L56.9293 10.0483ZM57.3903 11.1782L57.1356 11.3368L57.1357 11.3369L57.3903 11.1782ZM57.7838 11.5112L57.7838 11.8112L57.862 11.8112L57.9304 11.773L57.7838 11.5112ZM57.8365 11.4351L58.1074 11.564L58.1077 11.5635L57.8365 11.4351ZM57.941 11.0415L58.237 11.0906L58.241 11.0662V11.0415H57.941ZM57.941 11.0396L57.6463 10.9837L57.641 11.0114V11.0396H57.941ZM58.0866 9.18994L57.7867 9.18054L57.7867 9.18071L58.0866 9.18994ZM58.0944 8.94092L58.3011 8.72354L57.8155 8.2617L57.7945 8.93151L58.0944 8.94092ZM58.274 9.11182L58.0673 9.3292L58.0675 9.32941L58.274 9.11182ZM58.816 9.52686L58.6563 9.7808L58.6637 9.78542L58.6712 9.7896L58.816 9.52686ZM59.1315 9.70068L58.9865 9.96371L58.9991 9.96988L59.1315 9.70068ZM59.4254 9.82666L59.5315 9.54603L59.5284 9.5449L59.4254 9.82666ZM59.5055 9.85693L59.8039 9.88745L59.8274 9.65791L59.6116 9.57632L59.5055 9.85693ZM59.4967 9.94287L59.1983 9.91236L59.1982 9.91317L59.4967 9.94287ZM59.1725 11.8315L59.459 11.9207L59.4595 11.9189L59.1725 11.8315ZM58.6022 12.7827L58.4188 12.545L58.4096 12.5527L58.6022 12.7827ZM57.6627 13.0776L57.6626 13.3776H57.6627V13.0776ZM55.8317 11.5181L56.1035 11.3913L55.9022 10.9597L55.5999 11.3276L55.8317 11.5181ZM54.233 13.0942L54.4177 13.3306L54.4181 13.3304L54.233 13.0942ZM54.1393 13.1675L53.8912 13.3362L54.0714 13.6012L54.324 13.4039L54.1393 13.1675ZM54.0729 13.0698L54.321 12.9011L54.3205 12.9004L54.0729 13.0698ZM53.6149 12.5181L53.3936 12.7206L53.3939 12.721L53.6149 12.5181ZM53.0914 12.0054L53.2828 11.7743L53.2827 11.7743L53.0914 12.0054ZM52.9781 11.9116L52.8058 11.666L52.4838 11.892L52.7869 12.1427L52.9781 11.9116ZM53.0992 11.8267L53.2715 12.0722L53.2718 12.0721L53.0992 11.8267ZM55.1998 9.68115L55.446 9.85264L55.525 9.73923L55.4901 9.60547L55.1998 9.68115ZM54.6686 6.76318L54.3707 6.7988L54.3707 6.79898L54.6686 6.76318ZM54.4342 4.12256L54.7336 4.10397L54.7162 3.82256H54.4342V4.12256ZM51.6852 4.12256V3.82256H51.3852V4.12256H51.6852ZM51.6852 5.51025H51.3852V5.81025H51.6852V5.51025ZM54.3317 5.51025L54.6316 5.51534L54.6368 5.21025H54.3317V5.51025ZM54.3297 5.62549L54.6296 5.6341L54.6297 5.63058L54.3297 5.62549ZM54.3151 6.13525L54.0151 6.12664L54.0151 6.1318L54.3151 6.13525ZM54.2213 9.40186L54.5206 9.42313L54.5206 9.4231L54.2213 9.40186ZM54.1227 10.1938L54.4164 10.255L54.4164 10.2549L54.1227 10.1938ZM53.9498 10.6782L54.162 10.8904L54.1833 10.869L54.2 10.8438L53.9498 10.6782ZM53.9489 10.6792L53.7367 10.4671L53.717 10.4868L53.7013 10.5098L53.9489 10.6792ZM53.5787 11.0356L53.6735 11.3203L53.7022 11.3107L53.7283 11.2957L53.5787 11.0356ZM53.5758 11.0366L53.481 10.752L53.4561 10.7603L53.4331 10.7728L53.5758 11.0366ZM53.1276 11.1831L53.0779 10.8872L53.0663 10.8892L53.0548 10.8921L53.1276 11.1831ZM53.1237 11.1841L53.164 11.4814L53.1804 11.4791L53.1964 11.4751L53.1237 11.1841ZM51.8483 11.2114L51.8641 10.9118L51.8627 10.9118L51.8483 11.2114ZM51.7467 11.2065L51.4469 11.2181L51.4575 11.493L51.7323 11.5062L51.7467 11.2065ZM51.7428 11.105L52.0426 11.0935L52.0425 11.0914L51.7428 11.105ZM51.6276 10.4888L51.3334 10.5476L51.3363 10.5623L51.3407 10.5765L51.6276 10.4888ZM51.6266 10.4839L51.9208 10.425L51.9189 10.4156L51.9164 10.4062L51.6266 10.4839ZM51.4547 10.0396L51.7187 9.89708L51.2804 9.08475L51.1574 9.99959L51.4547 10.0396ZM51.4293 10.2437L51.1323 10.2011L51.1321 10.203L51.4293 10.2437ZM50.5221 13.2349L50.7849 13.3796L50.7852 13.379L50.5221 13.2349ZM50.4479 13.3696L50.2292 13.575L50.5116 13.8757L50.7107 13.5143L50.4479 13.3696ZM50.3424 13.2573L50.1226 13.4615L50.1237 13.4627L50.3424 13.2573ZM49.7848 12.7886L49.5723 13.0003L49.589 13.0171L49.6082 13.0311L49.7848 12.7886ZM49.7838 12.7876L49.9963 12.5759L49.9814 12.5608L49.9644 12.548L49.7838 12.7876ZM49.1969 12.394L49.0542 12.6579L49.0559 12.6589L49.1969 12.394ZM49.1012 12.3423L48.8323 12.2092L48.704 12.4685L48.9585 12.6062L49.1012 12.3423ZM49.1491 12.2456L49.4179 12.3787L49.4183 12.3779L49.1491 12.2456ZM49.8326 9.771L49.5348 9.735L49.5345 9.7374L49.8326 9.771ZM50.0055 6.57568L50.3055 6.57569V6.57568H50.0055ZM50.0055 2.61084V2.31084H49.7055V2.61084H50.0055ZM54.36 2.61084V2.91084H54.6707L54.6598 2.60032L54.36 2.61084ZM54.3199 0.588379H54.0199L54.02 0.589572L54.3199 0.588379ZM54.3199 0.476074V0.176074H54.0199V0.476074H54.3199ZM55.9996 0.476074L56.2996 0.478652L56.3022 0.176074H55.9996V0.476074ZM55.9987 0.589355L56.2986 0.593614L56.2986 0.591933L55.9987 0.589355ZM55.9938 1.31396L55.6938 1.31375L55.6933 2.02112L56.2022 1.52978L55.9938 1.31396ZM56.0504 1.25928L56.2588 1.4751L56.2597 1.47418L56.0504 1.25928ZM56.8785 0.452637L56.6696 0.237313L56.6692 0.237735L56.8785 0.452637ZM56.944 0.38916L57.1177 0.144607L56.9142 2.0951e-05L56.7351 0.173837L56.944 0.38916ZM32.4472 12.6278V12.9278H32.8612L32.7323 12.5344L32.4472 12.6278ZM30.5004 12.6278L30.2123 12.7115L30.2751 12.9278H30.5004V12.6278ZM29.8159 10.2732L29.5276 10.356L29.5278 10.3569L29.8159 10.2732ZM29.5274 9.26838L29.8157 9.18559L29.7534 8.96838H29.5274V9.26838ZM26.4192 9.26838V8.96838H26.1952L26.1316 9.18318L26.4192 9.26838ZM26.1216 10.2732L25.8339 10.188L25.833 10.1911L26.1216 10.2732ZM25.4517 12.6278V12.9278H25.6783L25.7403 12.7099L25.4517 12.6278ZM23.5058 12.6278L23.2206 12.5347L23.0924 12.9278H23.5058V12.6278ZM27.1701 1.39372V1.09372H26.9524L26.8849 1.30069L27.1701 1.39372ZM28.7665 1.39372L29.0516 1.30031L28.9839 1.09372H28.7665V1.39372ZM35.3897 12.6278V12.9278H35.6897V12.6278H35.3897ZM33.5348 12.6278H33.2348V12.9278H33.5348V12.6278ZM33.5348 1.39372V1.09372H33.2348V1.39372H33.5348ZM35.3897 1.39372H35.6897V1.09372H35.3897V1.39372ZM54.1647 13.0054L53.9171 13.1748L54.0978 13.439L54.3498 13.2415L54.1647 13.0054ZM53.9742 12.7573L54.2052 12.5659L53.743 12.9485L53.9742 12.7573ZM54.1647 13.0073L53.917 13.1767L54.0978 13.4409L54.3497 13.2434L54.1647 13.0073ZM54.527 12.7056L54.7238 12.932L54.3306 12.4788L54.527 12.7056ZM57.526 12.9595L57.4963 13.258L57.4964 13.258L57.526 12.9595ZM57.6627 12.9663L57.6625 13.2663L57.6629 12.6663L57.6627 12.9663ZM57.3932 12.939L57.4525 12.6449L57.3338 13.233L57.3932 12.939ZM13.6611 0.397949L13.7426 0.109228L13.741 0.108776L13.6611 0.397949ZM15.0898 0.80127L15.1729 0.512993L15.1713 0.512553L15.0898 0.80127ZM15.2051 0.834473L15.4872 0.936605L15.5964 0.635008L15.2881 0.5462L15.2051 0.834473ZM15.1641 0.947754L15.446 1.05042L15.4461 1.04989L15.1641 0.947754ZM14.626 2.24658L14.3538 2.12032L14.1561 2.54658H14.626V2.24658ZM20.252 2.24658L20.5516 2.26144L20.5672 1.94658H20.252V2.24658ZM20.2461 2.36475L19.9465 2.34989L19.9464 2.3506L20.2461 2.36475ZM20.2197 2.92334L19.9201 2.90919L19.9138 3.04173L20.0076 3.13552L20.2197 2.92334ZM20.2207 2.92432L20.5207 2.92913L20.5227 2.80201L20.4328 2.71213L20.2207 2.92432ZM20.0596 7.64404L19.7605 7.62094L19.7603 7.62359L20.0596 7.64404ZM19.9316 8.77393L20.2266 8.82854L20.2266 8.8285L19.9316 8.77393ZM19.7217 9.42725L19.9757 9.5869L19.976 9.58632L19.7217 9.42725ZM19.3408 9.8374L19.5036 10.0894L19.5038 10.0893L19.3408 9.8374ZM18.8438 10.0142L18.7989 9.71754L18.2114 9.80646L18.6317 10.2264L18.8438 10.0142ZM18.8447 10.0151L18.8942 10.311L19.4691 10.2148L19.0568 9.80291L18.8447 10.0151ZM17.5918 10.0425L17.6064 9.74283L17.6039 9.74273L17.5918 10.0425ZM17.4951 10.0386L17.1963 10.0655L17.2199 10.3277L17.483 10.3383L17.4951 10.0386ZM17.4863 9.94092L17.7851 9.91403L17.7851 9.91378L17.4863 9.94092ZM17.3574 9.31885L17.0664 9.39164L17.0683 9.3992L17.0706 9.40666L17.3574 9.31885ZM17.3564 9.31494L17.6475 9.24215L17.6469 9.23999L17.3564 9.31494ZM17.2725 9.04932L17.5532 8.94353L17.48 8.74932H17.2725V9.04932ZM14.0625 9.04932V8.74932H13.7625V9.04932H14.0625ZM14.1436 11.1812L13.8739 11.3127L13.8846 11.3345L13.8986 11.3543L14.1436 11.1812ZM14.1836 11.2378L13.9386 11.411L13.9487 11.4253L13.9604 11.4383L14.1836 11.2378ZM14.4209 11.3667V11.6667L14.4977 11.0767L14.4209 11.3667ZM14.4189 11.3667V11.0667L14.3459 11.6577L14.4189 11.3667ZM15.2334 11.4302L15.2334 11.7302H15.2334V11.4302ZM19.1064 11.3247L19.254 11.5859L19.2897 11.5658L19.3186 11.5368L19.1064 11.3247ZM19.1084 11.3228L18.9673 11.058L18.9278 11.079L18.8962 11.1107L19.1084 11.3228ZM19.374 10.9478L19.6621 11.0315L19.6657 11.0192L19.6682 11.0066L19.374 10.9478ZM19.375 10.9429L19.0902 10.8485L19.0844 10.866L19.0808 10.884L19.375 10.9429ZM19.543 9.93408L19.2443 9.90549L19.2443 9.90605L19.543 9.93408ZM19.5605 9.75049L19.7233 9.49845L19.3089 9.23096L19.2619 9.72189L19.5605 9.75049ZM19.7148 9.8501L19.8784 9.59861L19.8776 9.59806L19.7148 9.8501ZM20.3027 10.1206L20.2043 10.404L20.2074 10.4051L20.3027 10.1206ZM20.9951 10.3052L20.9434 10.6007L20.9458 10.6011L20.9951 10.3052ZM21.1006 10.3228L21.3981 10.3613L21.4353 10.0744L21.1499 10.0268L21.1006 10.3228ZM21.0869 10.4282L20.7894 10.3897L20.7893 10.3907L21.0869 10.4282ZM20.7158 11.9097L20.4456 11.7794L20.3532 11.9711L20.5035 12.1216L20.7158 11.9097ZM20.7168 11.9106L20.9896 12.0354L21.0762 11.846L20.9291 11.6987L20.7168 11.9106ZM19.9668 12.6636L19.8476 12.3882L19.8416 12.3909L19.9668 12.6636ZM18.5996 12.8901V13.1901H18.5996L18.5996 12.8901ZM15.2061 12.8901L15.206 13.1901H15.2061V12.8901ZM13.5576 12.6958L13.6527 12.4112L13.6487 12.41L13.5576 12.6958ZM12.7158 12.0083L12.9844 11.8747L12.9831 11.8721L12.7158 12.0083ZM12.4785 10.6567H12.1785V10.6568L12.4785 10.6567ZM12.4785 5.68018H12.7785V4.85747L12.2489 5.48706L12.4785 5.68018ZM12.041 6.16943L12.2583 6.37633L12.2583 6.3763L12.041 6.16943ZM11.9629 6.25146L11.7495 6.46231L11.9668 6.68232L12.1801 6.45836L11.9629 6.25146ZM11.8828 6.17041L12.0962 5.95957L12.0955 5.95882L11.8828 6.17041ZM11.3271 5.65088L11.5265 5.4267L11.5265 5.42669L11.3271 5.65088ZM10.7646 5.20557L10.6006 5.45677L10.6011 5.45705L10.7646 5.20557ZM10.6465 5.12842L10.4395 4.91123L10.1653 5.17253L10.4825 5.37962L10.6465 5.12842ZM10.75 5.02979L10.5441 4.81157L10.5431 4.81259L10.75 5.02979ZM12.3477 3.01123L12.6035 3.16787L12.6035 3.16785L12.3477 3.01123ZM13.5244 0.471191L13.2401 0.375502L13.2394 0.377612L13.5244 0.471191ZM13.5586 0.369629L13.6385 0.0804554L13.3648 0.00487688L13.2743 0.273942L13.5586 0.369629ZM19.0029 12.7642L18.9728 12.4657L19.0242 13.0634L19.0029 12.7642ZM19.2734 12.7368L19.3036 13.0355L19.3142 13.034L19.2734 12.7368ZM19.3311 12.7261L19.3771 13.0225L19.2853 12.4296L19.3311 12.7261ZM44.528 2.98682H44.228V3.28682H44.528V2.98682ZM48.0944 2.98682H48.3944V2.68682H48.0944V2.98682ZM48.0944 4.48584V4.78584H48.3944V4.48584H48.0944ZM44.528 4.48584V4.18584H44.228V4.48584H44.528ZM44.528 6.93311H44.228V7.23311H44.528V6.93311ZM47.6803 6.93311H47.9803V6.63311H47.6803V6.93311ZM47.6803 8.41943V8.71943H47.9803V8.41943H47.6803ZM44.528 8.41943V8.11943H44.228V8.41943H44.528ZM44.528 11.2563H44.228V11.5563H44.528V11.2563ZM48.6559 11.2563H48.9559V10.9563H48.6559V11.2563ZM48.6559 12.7554V13.0554H48.9559V12.7554H48.6559ZM38.7623 12.7554H38.4623V13.0554H38.7623V12.7554ZM38.7623 11.2563V10.9563H38.4623V11.2563H38.7623ZM42.8629 11.2563V11.5563H43.1629V11.2563H42.8629ZM42.8629 8.41943H43.1629V8.11943H42.8629V8.41943ZM40.0045 8.41943H39.7045V8.71943H40.0045V8.41943ZM40.0045 6.93311V6.63311H39.7045V6.93311H40.0045ZM42.8629 6.93311V7.23311H43.1629V6.93311H42.8629ZM42.8629 4.48584H43.1629V4.18584H42.8629V4.48584ZM40.9742 4.48584V4.18584H40.7724L40.6964 4.37281L40.9742 4.48584ZM39.942 6.52881L40.1934 6.69247L40.1936 6.69218L39.942 6.52881ZM39.8746 6.63232L39.6864 6.86589L39.9449 7.0743L40.1261 6.79599L39.8746 6.63232ZM39.7789 6.55518L39.9672 6.32161L39.9669 6.32136L39.7789 6.55518ZM39.2018 6.16065L38.9897 6.37283L39.0139 6.39704L39.043 6.41516L39.2018 6.16065ZM39.1998 6.15869L39.4119 5.94651L39.3903 5.92493L39.3648 5.90814L39.1998 6.15869ZM38.5563 5.77588L38.4212 6.04375L38.4215 6.04392L38.5563 5.77588ZM38.4401 5.71729L38.1961 5.5427L37.9923 5.82749L38.305 5.98516L38.4401 5.71729ZM38.5162 5.61084L38.7602 5.78542L38.7603 5.78533L38.5162 5.61084ZM39.611 3.4751L39.8914 3.58155L39.8914 3.58153L39.611 3.4751ZM40.3805 0.754395L40.6749 0.811899L40.6751 0.811244L40.3805 0.754395ZM40.402 0.643066L40.4618 0.349094L40.1648 0.288647L40.1074 0.586217L40.402 0.643066ZM40.5123 0.665527L40.5724 0.371608L40.5722 0.371555L40.5123 0.665527ZM41.9547 0.960449L42.017 0.666986L42.0148 0.66653L41.9547 0.960449ZM42.0651 0.983887L42.3586 1.0457L42.4203 0.752649L42.1274 0.690432L42.0651 0.983887ZM42.0416 1.09521L42.3345 1.16052L42.3352 1.15702L42.0416 1.09521ZM41.5231 2.98682L41.2376 2.89449L41.1107 3.28682H41.5231V2.98682ZM42.8629 2.98682V3.28682H43.1629V2.98682H42.8629ZM42.8629 0.462402V0.162402H42.5629V0.462402H42.8629ZM44.528 0.462402H44.828V0.162402H44.528V0.462402ZM9.01758 8.29834V8.59834H9.31758V8.29834H9.01758ZM7.07715 8.29834V7.99834L7.01221 8.59123L7.07715 8.29834ZM8.38086 8.5874L8.31592 8.88029L8.31602 8.88031L8.38086 8.5874ZM8.50879 8.61572L8.78885 8.72327L8.91371 8.3981L8.57363 8.32281L8.50879 8.61572ZM8.46192 8.73779L8.74165 8.8462L8.74198 8.84534L8.46192 8.73779ZM7.41211 11.271L7.13877 11.1474L6.94715 11.571H7.41211V11.271ZM10.2051 11.271H10.5051V10.971H10.2051V11.271ZM10.2051 12.7163V13.0163H10.5051V12.7163H10.2051ZM0.299805 12.7163H-0.000195324V13.0163H0.299805V12.7163ZM0.299805 11.271V10.971H-0.000195324V11.271H0.299805ZM2.72363 11.271V11.571H3.06108L3.02157 11.2359L2.72363 11.271ZM2.50586 10.0913L2.79817 10.0238L2.79816 10.0238L2.50586 10.0913ZM2.12109 8.70557L1.83576 8.79824L1.83634 8.79998L2.12109 8.70557ZM2.08398 8.59131L2.01065 8.30041L1.69955 8.37884L1.79866 8.68398L2.08398 8.59131ZM2.2002 8.56201L2.27353 8.85292L2.27572 8.85235L2.2002 8.56201ZM3.21387 8.29834L3.28939 8.58868L3.21387 7.99834V8.29834ZM1.43457 8.29834H1.13457V8.59834H1.43457V8.29834ZM1.43457 3.5376V3.2376H1.13457V3.5376H1.43457ZM9.01758 3.5376H9.31758V3.2376H9.01758V3.5376ZM49.2487 12.2944L48.9766 12.168L49.5179 12.4267L49.2487 12.2944ZM49.3776 12.0171L49.6497 12.1436L49.653 12.1359L49.3776 12.0171ZM49.4196 11.9116L49.6971 12.0256L49.1421 11.7976L49.4196 11.9116ZM14.3926 11.4761L14.4478 11.1812L14.3196 11.7671L14.3926 11.4761ZM14.5439 11.5044L14.5004 11.8012L14.5991 11.2095L14.5439 11.5044ZM5.86133 11.3823L5.58232 11.2721L6.14033 11.4926L5.86133 11.3823ZM5.99316 11.0356L6.27529 11.1377L6.27651 11.1342L5.99316 11.0356ZM6.00098 11.0132L6.28433 11.1117L5.71901 10.9107L6.00098 11.0132ZM3.62793 8.29834V7.99834H3.19598L3.34681 8.4031L3.62793 8.29834ZM4.05762 9.67432L4.34826 9.59997L4.3481 9.59937L4.05762 9.67432ZM4.22949 10.3462L4.52198 10.2791L4.52013 10.2718L4.22949 10.3462ZM4.33984 10.9077L4.04367 10.9555L4.04401 10.9575L4.33984 10.9077ZM4.35645 11.0063L4.43886 11.2948L4.69681 11.2211L4.65228 10.9566L4.35645 11.0063ZM4.26074 11.0337L4.34171 11.3226L4.34316 11.3221L4.26074 11.0337ZM3.41406 11.271L3.3331 10.9821L3.41406 11.571V11.271ZM5.78613 11.271V11.571H5.9916L6.06586 11.3794L5.78613 11.271ZM6.18164 10.1147L5.89536 10.025L5.89461 10.0275L6.18164 10.1147ZM6.67383 8.32275L6.96641 8.38957L6.968 8.38159L6.67383 8.32275ZM6.67871 8.29834L6.97289 8.35718L7.04465 7.99834H6.67871V8.29834ZM59.3864 9.93115L59.5984 9.71892L59.1505 9.27146L59.0878 9.90145L59.3864 9.93115ZM59.2574 10.9312L58.9614 10.8824L59.5535 10.9799L59.2574 10.9312ZM59.3219 10.5015L59.6194 10.5404L59.6199 10.5357L59.3219 10.5015ZM59.3873 9.93213L59.6854 9.96638L59.7019 9.82236L59.5994 9.7199L59.3873 9.93213ZM19.6543 9.9458H19.3543V10.1086L19.4908 10.1973L19.6543 9.9458ZM19.7783 10.0171L19.636 10.2812L19.9218 9.75362L19.7783 10.0171ZM19.6543 9.94385L19.8179 9.69236L19.3543 9.39084V9.94385H19.6543ZM51.6783 6.94189V6.64189H51.3822L51.3784 6.93802L51.6783 6.94189ZM51.4899 9.75342L51.1921 9.71689L51.1571 10.0021L51.4406 10.0493L51.4899 9.75342ZM51.4957 9.75439L51.4464 10.0504L51.4531 10.0514L51.4957 9.75439ZM52.361 9.81982L52.361 10.1198H52.361L52.361 9.81982ZM52.4996 9.80225L52.5972 10.0859L52.6189 10.0785L52.6392 10.0678L52.4996 9.80225ZM52.5846 9.71436L52.8453 9.8628L52.8491 9.85609L52.8526 9.8492L52.5846 9.71436ZM52.651 9.41357L52.9485 9.45256L52.9485 9.45248L52.651 9.41357ZM52.7047 8.74463L53.0044 8.75883L53.0044 8.7586L52.7047 8.74463ZM52.7448 6.94189L53.0447 6.94563L53.0485 6.64189H52.7448V6.94189ZM13.7793 3.83936L14.036 3.99459L14.0361 3.99452L13.7793 3.83936ZM13.248 4.66357L13.0009 4.49357L12.6776 4.96357H13.248V4.66357ZM17.2813 4.66357H17.5813V4.36357H17.2813V4.66357ZM17.2813 8.58936H16.9813V8.8561L17.2462 8.8873L17.2813 8.58936ZM18.0557 8.62549L18.0307 8.32652L18.0284 8.32673L18.0557 8.62549ZM18.0674 8.62451L18.0923 8.32555L18.0674 8.32347L18.0425 8.32555L18.0674 8.62451ZM18.0791 8.62549L18.1164 8.32755L18.104 8.32653L18.0791 8.62549ZM18.1816 8.61377L18.3364 8.87079L18.3464 8.86473L18.356 8.85789L18.1816 8.61377ZM18.1885 8.60889L18.3629 8.85309L18.3692 8.84835L18.1885 8.60889ZM18.2402 8.56983L18.421 8.80928L18.4381 8.79636L18.4532 8.78113L18.2402 8.56983ZM18.3027 8.48975L18.5518 8.65704L18.5634 8.63966L18.5726 8.62082L18.3027 8.48975ZM18.4053 8.02002L18.7028 8.05862L18.7028 8.05859L18.4053 8.02002ZM18.4883 6.99854L18.1888 6.98011L18.1887 6.98301L18.4883 6.99854ZM18.5996 3.70654L18.8995 3.71291L18.906 3.40654H18.5996V3.70654ZM13.8574 3.70654V3.40654H13.6864L13.5993 3.55371L13.8574 3.70654ZM26.8889 7.66196L26.6008 7.57822L26.4892 7.96196H26.8889V7.66196ZM29.055 7.66196V7.96196H29.4571L29.3426 7.57652L29.055 7.66196ZM27.9601 3.97674L28.2477 3.8913L27.957 2.91281L27.672 3.893L27.9601 3.97674ZM14.0625 7.65772H13.7625V7.95772H14.0625V7.65772ZM15.71 7.65772V7.95772H16.01V7.65772H15.71ZM15.71 6.05518H16.01V5.75518H15.71V6.05518ZM14.0625 6.05518V5.75518H13.7625V6.05518H14.0625ZM3.09961 6.85303H2.79961V7.15303H3.09961V6.85303ZM7.27148 6.85303V7.15303H7.57148V6.85303H7.27148ZM7.27148 4.99561H7.57148V4.69561H7.27148V4.99561ZM3.09961 4.99561V4.69561H2.79961V4.99561H3.09961ZM55.899 2.66553L55.5991 2.67325L55.5992 2.67587L55.899 2.66553ZM55.901 2.72217L55.6012 2.73251L56.2009 2.71411L55.901 2.72217ZM55.8834 1.71143L56.1834 1.70907L55.5834 1.71349L55.8834 1.71143ZM57.6315 2.72217L57.4038 2.91751L57.8636 2.5321L57.6315 2.72217ZM57.484 2.55029L57.7118 2.35487L57.7058 2.34833L57.484 2.55029ZM57.4088 2.47314L57.6265 2.26668L57.1911 2.67959L57.4088 2.47314ZM56.0084 2.61084L55.7085 2.61824L55.7157 2.91084H56.0084V2.61084ZM57.3864 2.61084V2.91084H58.0693L57.6073 2.40789L57.3864 2.61084ZM56.9869 2.21436L57.1902 1.99374L57.1902 1.99373L56.9869 2.21436ZM56.0602 1.42822L55.8736 1.66319L55.8773 1.66606L56.0602 1.42822ZM55.9938 1.37549L56.1803 1.14055L55.6935 0.753942L55.6938 1.37563L55.9938 1.37549ZM9.89844 2.53857V2.83857H10.1984V2.53857H9.89844ZM0.552734 2.53857H0.252734V2.83857H0.552734V2.53857ZM0.552734 1.10693V0.806934H0.252734V1.10693H0.552734ZM9.89844 1.10693H10.1984V0.806934H9.89844V1.10693ZM57.0182 0.441895L56.8479 0.688894C57.1528 0.899049 57.468 1.14444 57.7921 1.42613L57.9889 1.19971L58.1857 0.97328C57.8466 0.678541 57.5137 0.419116 57.1885 0.194895L57.0182 0.441895ZM57.9889 1.19971L57.7918 1.42589L58.0272 1.63096L58.2242 1.40479L58.4213 1.17861L58.186 0.973527L57.9889 1.19971ZM58.2242 1.40479L58.0238 1.62801C58.2388 1.82107 58.4082 1.9922 58.5333 2.14315L58.7643 1.95166L58.9952 1.76017C58.8447 1.57866 58.6522 1.38589 58.4247 1.18156L58.2242 1.40479ZM58.7643 1.95166L58.5331 2.14287L58.5985 2.22198L58.8297 2.03076L59.0609 1.83955L58.9954 1.76045L58.7643 1.95166ZM58.8297 2.03076L58.617 1.81917L58.0399 2.39925L58.2526 2.61084L58.4652 2.82243L59.0424 2.24236L58.8297 2.03076ZM58.2526 2.61084V2.91084H59.3912V2.61084V2.31084H58.2526V2.61084ZM59.3912 2.61084H59.0912V4.12256H59.3912H59.6912V2.61084H59.3912ZM59.3912 4.12256V3.82256H56.0709V4.12256V4.42256H59.3912V4.12256ZM56.0709 4.12256L55.7714 4.13949C55.8068 4.7658 55.853 5.38273 55.913 5.98901L56.2115 5.95947L56.5101 5.92993C56.451 5.33323 56.4055 4.7248 56.3704 4.10562L56.0709 4.12256ZM56.2115 5.95947L55.9135 5.99322L55.9838 6.61431L56.2819 6.58057L56.58 6.54682L56.5096 5.92573L56.2115 5.95947ZM56.2819 6.58057L55.984 6.61623C56.0207 6.92292 56.0601 7.21793 56.1012 7.50071L56.3981 7.45752L56.695 7.41433C56.6545 7.13644 56.6158 6.84645 56.5797 6.5449L56.2819 6.58057ZM56.3981 7.45752L56.6754 7.57194C57.0113 6.75775 57.2878 5.87539 57.5004 4.92434L57.2076 4.85889L56.9149 4.79343C56.7092 5.71354 56.4426 6.56292 56.1208 7.3431L56.3981 7.45752ZM57.2076 4.85889L57.4999 4.92673L57.5253 4.81735L57.233 4.74951L56.9408 4.68167L56.9154 4.79105L57.2076 4.85889ZM57.233 4.74951L57.1671 5.04218L57.2755 5.06659L57.3414 4.77393L57.4073 4.48126L57.299 4.45684L57.233 4.74951ZM57.3414 4.77393L57.2742 5.0663L58.6766 5.38857L58.7438 5.09619L58.811 4.80381L57.4086 4.48155L57.3414 4.77393ZM58.7438 5.09619L58.6741 5.38798L58.7844 5.41435L58.8541 5.12256L58.9238 4.83077L58.8135 4.8044L58.7438 5.09619ZM58.8541 5.12256L58.5634 5.04859L58.5351 5.15992L58.8258 5.23389L59.1165 5.30785L59.1449 5.19652L58.8541 5.12256ZM58.8258 5.23389L58.5351 5.15973C58.0935 6.89083 57.4905 8.40502 56.7265 9.70277L56.985 9.85498L57.2435 10.0072C58.041 8.65265 58.6634 7.08411 59.1165 5.30805L58.8258 5.23389ZM56.985 9.85498L57.197 9.64275L57.196 9.64177L56.984 9.854L56.772 10.0662L56.773 10.0672L56.985 9.85498ZM56.984 9.854L56.7248 9.70303C56.6966 9.75139 56.6891 9.7603 56.6521 9.82254L56.9098 9.97608L57.1675 10.1296C57.1789 10.1105 57.2235 10.0389 57.2433 10.005L56.984 9.854ZM56.9098 9.97608L56.6212 10.0581C56.6236 10.0664 56.6259 10.0751 56.6293 10.0883C56.6324 10.1001 56.6366 10.116 56.6413 10.1323L56.9293 10.0483L57.2173 9.96436C57.2152 9.9571 57.213 9.94879 57.2098 9.9364C57.2068 9.92528 57.2028 9.90971 57.1984 9.89407L56.9098 9.97608ZM56.9293 10.0483L56.6422 10.1353C56.7994 10.6542 56.9625 11.0587 57.1356 11.3368L57.3903 11.1782L57.6449 11.0197C57.5134 10.8083 57.3684 10.463 57.2164 9.96137L56.9293 10.0483ZM57.3903 11.1782L57.1357 11.3369C57.3028 11.605 57.5149 11.8112 57.7838 11.8112L57.7838 11.5112L57.7839 11.2112C57.8162 11.2112 57.8203 11.2249 57.7925 11.203C57.7629 11.1797 57.7119 11.1272 57.6449 11.0195L57.3903 11.1782ZM57.7838 11.5112L57.9304 11.773C58.0198 11.7229 58.0725 11.6374 58.1074 11.564L57.8365 11.4351L57.5657 11.3061C57.5589 11.3202 57.5583 11.3184 57.566 11.3084C57.5701 11.3033 57.5772 11.2948 57.588 11.2849C57.5982 11.2755 57.6145 11.2622 57.6373 11.2495L57.7838 11.5112ZM57.8365 11.4351L58.1077 11.5635C58.1634 11.4459 58.2049 11.2839 58.237 11.0906L57.941 11.0415L57.6451 10.9924C57.616 11.1679 57.5853 11.2648 57.5654 11.3066L57.8365 11.4351ZM57.941 11.0415H58.241V11.0396H57.941H57.641V11.0415H57.941ZM57.941 11.0396L58.2358 11.0954C58.31 10.704 58.3597 10.0679 58.3864 9.19917L58.0866 9.18994L57.7867 9.18071C57.76 10.0469 57.711 10.6422 57.6463 10.9837L57.941 11.0396ZM58.0866 9.18994L58.3864 9.19935L58.3942 8.95032L58.0944 8.94092L57.7945 8.93151L57.7867 9.18054L58.0866 9.18994ZM58.0944 8.94092L57.8876 9.1583L58.0673 9.3292L58.274 9.11182L58.4808 8.89443L58.3011 8.72354L58.0944 8.94092ZM58.274 9.11182L58.0675 9.32941C58.2375 9.49074 58.4345 9.64126 58.6563 9.7808L58.816 9.52686L58.9758 9.27291C58.7827 9.15149 58.618 9.0247 58.4806 8.89422L58.274 9.11182ZM58.816 9.52686L58.6712 9.7896L58.9867 9.96343L59.1315 9.70068L59.2763 9.43794L58.9608 9.26411L58.816 9.52686ZM59.1315 9.70068L58.9991 9.96988C59.11 10.0244 59.2185 10.0704 59.3224 10.1084L59.4254 9.82666L59.5284 9.5449C59.4446 9.51425 59.3557 9.47664 59.2639 9.43148L59.1315 9.70068ZM59.4254 9.82666L59.3193 10.1073L59.3994 10.1376L59.5055 9.85693L59.6116 9.57632L59.5315 9.54605L59.4254 9.82666ZM59.5055 9.85693L59.2071 9.82642L59.1983 9.91236L59.4967 9.94287L59.7952 9.97339L59.8039 9.88745L59.5055 9.85693ZM59.4967 9.94287L59.1982 9.91317C59.1185 10.7143 59.0137 11.3232 58.8855 11.7441L59.1725 11.8315L59.4595 11.9189C59.6047 11.442 59.7142 10.7874 59.7952 9.97258L59.4967 9.94287ZM59.1725 11.8315L58.886 11.7424C58.7585 12.1523 58.5961 12.4085 58.4189 12.5452L58.6022 12.7827L58.7854 13.0202C59.1023 12.7757 59.3146 12.3847 59.459 11.9207L59.1725 11.8315ZM58.6022 12.7827L58.4096 12.5527C58.239 12.6955 57.9968 12.7776 57.6627 12.7776V13.0776V13.3776C58.0941 13.3776 58.4869 13.2704 58.7947 13.0128L58.6022 12.7827ZM57.6627 13.0776L57.6629 12.7776C57.086 12.7773 56.5584 12.3665 56.1035 11.3913L55.8317 11.5181L55.5598 11.6449C56.0482 12.6921 56.7307 13.3771 57.6626 13.3776L57.6627 13.0776ZM55.8317 11.5181L55.5999 11.3276C55.1216 11.9096 54.6058 12.4209 54.048 12.8581L54.233 13.0942L54.4181 13.3304C55.0135 12.8637 55.5602 12.321 56.0634 11.7085L55.8317 11.5181ZM54.233 13.0942L54.0483 12.8578L53.9546 12.9311L54.1393 13.1675L54.324 13.4039L54.4177 13.3306L54.233 13.0942ZM54.1393 13.1675L54.3874 12.9988L54.321 12.9011L54.0729 13.0698L53.8248 13.2385L53.8912 13.3362L54.1393 13.1675ZM54.0729 13.0698L54.3205 12.9004C54.2149 12.7462 54.0511 12.5496 53.8358 12.3152L53.6149 12.5181L53.3939 12.721C53.603 12.9487 53.744 13.1204 53.8253 13.2392L54.0729 13.0698ZM53.6149 12.5181L53.8362 12.3155C53.6283 12.0884 53.443 11.907 53.2828 11.7743L53.0914 12.0054L52.9001 12.2364C53.0314 12.3451 53.1962 12.5049 53.3936 12.7206L53.6149 12.5181ZM53.0914 12.0054L53.2827 11.7743L53.1694 11.6805L52.9781 11.9116L52.7869 12.1427L52.9002 12.2365L53.0914 12.0054ZM52.9781 11.9116L53.1505 12.1572L53.2715 12.0722L53.0992 11.8267L52.9269 11.5811L52.8058 11.666L52.9781 11.9116ZM53.0992 11.8267L53.2718 12.0721C54.0995 11.4902 54.8222 10.748 55.446 9.85264L55.1998 9.68115L54.9537 9.50967C54.3657 10.3537 53.6913 11.0438 52.9267 11.5812L53.0992 11.8267ZM55.1998 9.68115L55.4901 9.60547C55.2722 8.76958 55.0965 7.81008 54.9664 6.72739L54.6686 6.76318L54.3707 6.79898C54.5034 7.90266 54.6834 8.88954 54.9095 9.75683L55.1998 9.68115ZM54.6686 6.76318L54.9665 6.72757C54.8667 5.8932 54.7904 5.01801 54.7336 4.10397L54.4342 4.12256L54.1348 4.14114C54.1921 5.0646 54.2694 5.95131 54.3707 6.7988L54.6686 6.76318ZM54.4342 4.12256V3.82256H51.6852V4.12256V4.42256H54.4342V4.12256ZM51.6852 4.12256H51.3852V5.51025H51.6852H51.9852V4.12256H51.6852ZM51.6852 5.51025V5.81025H54.3317V5.51025V5.21025H51.6852V5.51025ZM54.3317 5.51025L54.0317 5.50517L54.0298 5.6204L54.3297 5.62549L54.6297 5.63058L54.6316 5.51534L54.3317 5.51025ZM54.3297 5.62549L54.0298 5.61687L54.0152 6.12664L54.3151 6.13525L54.6149 6.14387L54.6296 5.6341L54.3297 5.62549ZM54.3151 6.13525L54.0151 6.1318C53.9973 7.67852 53.9661 8.76038 53.9221 9.38061L54.2213 9.40186L54.5206 9.4231C54.566 8.78314 54.5972 7.68517 54.615 6.13871L54.3151 6.13525ZM54.2213 9.40186L53.9221 9.38058C53.9001 9.68959 53.8689 9.94075 53.829 10.1328L54.1227 10.1938L54.4164 10.2549C54.4639 10.0264 54.4976 9.74595 54.5206 9.42313L54.2213 9.40186ZM54.1227 10.1938L53.829 10.1327C53.7882 10.3285 53.7418 10.4489 53.6997 10.5126L53.9498 10.6782L54.2 10.8438C54.3059 10.6838 54.3709 10.4734 54.4164 10.255L54.1227 10.1938ZM53.9498 10.6782L53.7377 10.4661L53.7367 10.4671L53.9489 10.6792L54.161 10.8913L54.162 10.8904L53.9498 10.6782ZM53.9489 10.6792L53.7013 10.5098C53.6158 10.6347 53.524 10.721 53.4292 10.7756L53.5787 11.0356L53.7283 11.2957C53.9167 11.1874 54.0711 11.0318 54.1965 10.8486L53.9489 10.6792ZM53.5787 11.0356L53.4839 10.751L53.481 10.752L53.5758 11.0366L53.6706 11.3213L53.6735 11.3203L53.5787 11.0356ZM53.5758 11.0366L53.4331 10.7728C53.339 10.8236 53.2214 10.8632 53.0779 10.8872L53.1276 11.1831L53.1772 11.479C53.3724 11.4462 53.5555 11.3887 53.7185 11.3005L53.5758 11.0366ZM53.1276 11.1831L53.0548 10.8921L53.0509 10.893L53.1237 11.1841L53.1964 11.4751L53.2003 11.4741L53.1276 11.1831ZM53.1237 11.1841L53.0833 10.8868C52.7703 10.9293 52.3651 10.9383 51.8641 10.9118L51.8483 11.2114L51.8324 11.511C52.3531 11.5385 52.7995 11.5308 53.164 11.4814L53.1237 11.1841ZM51.8483 11.2114L51.8627 10.9118L51.7611 10.9069L51.7467 11.2065L51.7323 11.5062L51.8339 11.5111L51.8483 11.2114ZM51.7467 11.2065L52.0465 11.195L52.0426 11.0935L51.7428 11.105L51.443 11.1165L51.4469 11.2181L51.7467 11.2065ZM51.7428 11.105L52.0425 11.0914C52.0327 10.8759 51.9891 10.645 51.9144 10.401L51.6276 10.4888L51.3407 10.5765C51.4038 10.783 51.4361 10.9635 51.4431 11.1186L51.7428 11.105ZM51.6276 10.4888L51.9217 10.4299L51.9208 10.425L51.6266 10.4839L51.3324 10.5428L51.3334 10.5476L51.6276 10.4888ZM51.6266 10.4839L51.9164 10.4062C51.8656 10.2169 51.7995 10.0468 51.7187 9.89708L51.4547 10.0396L51.1907 10.182C51.2464 10.2852 51.2964 10.4108 51.3368 10.5615L51.6266 10.4839ZM51.4547 10.0396L51.1574 9.99959C51.1445 10.0956 51.1437 10.1222 51.1324 10.2011L51.4293 10.2437L51.7263 10.2862C51.7343 10.2301 51.7467 10.119 51.752 10.0795L51.4547 10.0396ZM51.4293 10.2437L51.1321 10.203C50.974 11.3586 50.6812 12.3198 50.259 13.0908L50.5221 13.2349L50.7852 13.379C51.2515 12.5275 51.5614 11.4915 51.7266 10.2843L51.4293 10.2437ZM50.5221 13.2349L50.2593 13.0901L50.1851 13.2249L50.4479 13.3696L50.7107 13.5143L50.7849 13.3796L50.5221 13.2349ZM50.4479 13.3696L50.6666 13.1643L50.5611 13.052L50.3424 13.2573L50.1237 13.4627L50.2292 13.575L50.4479 13.3696ZM50.3424 13.2573L50.5622 13.0531C50.4255 12.906 50.2231 12.7366 49.9614 12.546L49.7848 12.7886L49.6082 13.0311C49.8577 13.2127 50.0245 13.3559 50.1226 13.4615L50.3424 13.2573ZM49.7848 12.7886L49.9973 12.5768L49.9963 12.5759L49.7838 12.7876L49.5713 12.9993L49.5723 13.0003L49.7848 12.7886ZM49.7838 12.7876L49.9644 12.548C49.7124 12.3581 49.5022 12.2167 49.3379 12.1292L49.1969 12.394L49.0559 12.6589C49.1789 12.7243 49.3599 12.8437 49.6032 13.0271L49.7838 12.7876ZM49.1969 12.394L49.3396 12.1302L49.2439 12.0784L49.1012 12.3423L48.9585 12.6062L49.0542 12.6579L49.1969 12.394ZM49.1012 12.3423L49.3701 12.4754L49.4179 12.3787L49.1491 12.2456L48.8802 12.1125L48.8323 12.2092L49.1012 12.3423ZM49.1491 12.2456L49.4183 12.3779C49.7855 11.6304 50.0219 10.7706 50.1308 9.80459L49.8326 9.771L49.5345 9.7374C49.432 10.6472 49.2115 11.4381 48.8798 12.1133L49.1491 12.2456ZM49.8326 9.771L50.1305 9.80699C50.2473 8.84057 50.3055 7.76281 50.3055 6.57569L50.0055 6.57568L49.7055 6.57568C49.7055 7.74386 49.6482 8.79705 49.5348 9.735L49.8326 9.771ZM50.0055 6.57568H50.3055V2.61084H50.0055H49.7055V6.57568H50.0055ZM50.0055 2.61084V2.91084H54.36V2.61084V2.31084H50.0055V2.61084ZM54.36 2.61084L54.6598 2.60032C54.6369 1.94731 54.6227 1.27596 54.6199 0.587185L54.3199 0.588379L54.02 0.589572C54.0227 1.28504 54.0371 1.96264 54.0602 2.62136L54.36 2.61084ZM54.3199 0.588379H54.6199V0.476074H54.3199H54.0199V0.588379H54.3199ZM54.3199 0.476074V0.776074H55.9996V0.476074V0.176074H54.3199V0.476074ZM55.9996 0.476074L55.6996 0.473496L55.6987 0.586778L55.9987 0.589355L56.2986 0.591933L56.2996 0.478652L55.9996 0.476074ZM55.9987 0.589355L55.6987 0.585097C55.6952 0.829619 55.6939 1.07296 55.6938 1.31375L55.9938 1.31396L56.2938 1.31418C56.2939 1.07514 56.2952 0.834639 56.2986 0.593614L55.9987 0.589355ZM55.9938 1.31396L56.2022 1.52978L56.2588 1.4751L56.0504 1.25928L55.842 1.04346L55.7854 1.09814L55.9938 1.31396ZM56.0504 1.25928L56.2597 1.47418L57.0879 0.667538L56.8785 0.452637L56.6692 0.237735L55.8411 1.04438L56.0504 1.25928ZM56.8785 0.452637L57.0874 0.66796L57.1529 0.604483L56.944 0.38916L56.7351 0.173837L56.6697 0.237313L56.8785 0.452637ZM56.944 0.38916L56.7702 0.633713L56.8444 0.686447L57.0182 0.441895L57.192 0.197342L57.1177 0.144607L56.944 0.38916ZM32.4472 12.6278V12.3278H30.5004V12.6278V12.9278H32.4472V12.6278ZM30.5004 12.6278L30.7884 12.544L30.104 10.1895L29.8159 10.2732L29.5278 10.3569L30.2123 12.7115L30.5004 12.6278ZM29.8159 10.2732L30.1043 10.1904L29.8157 9.18559L29.5274 9.26838L29.239 9.35118L29.5276 10.356L29.8159 10.2732ZM29.5274 9.26838V8.96838H26.4192V9.26838V9.56838H29.5274V9.26838ZM26.4192 9.26838L26.1316 9.18318L25.8339 10.188L26.1216 10.2732L26.4092 10.3584L26.7069 9.35358L26.4192 9.26838ZM26.1216 10.2732L25.833 10.1911L25.1632 12.5457L25.4517 12.6278L25.7403 12.7099L26.4101 10.3553L26.1216 10.2732ZM25.4517 12.6278V12.3278H23.5058V12.6278V12.9278H25.4517V12.6278ZM23.5058 12.6278L23.791 12.7208L27.4553 1.48675L27.1701 1.39372L26.8849 1.30069L23.2206 12.5347L23.5058 12.6278ZM27.1701 1.39372V1.69372H28.7665V1.39372V1.09372H27.1701V1.39372ZM28.7665 1.39372L28.4814 1.48712L32.1621 12.7212L32.4472 12.6278L32.7323 12.5344L29.0516 1.30031L28.7665 1.39372ZM35.3897 12.6278V12.3278H33.5348V12.6278V12.9278H35.3897V12.6278ZM33.5348 12.6278H33.8348V1.39372H33.5348H33.2348V12.6278H33.5348ZM33.5348 1.39372V1.69372H35.3897V1.39372V1.09372H33.5348V1.39372ZM35.3897 1.39372H35.0897V12.6278H35.3897H35.6897V1.39372H35.3897ZM54.1647 13.0054L54.4123 12.836C54.3563 12.7541 54.2863 12.6637 54.2052 12.5659L53.9742 12.7573L53.7433 12.9488C53.8177 13.0386 53.8752 13.1136 53.9171 13.1748L54.1647 13.0054ZM53.9742 12.7573L53.743 12.9485C53.8163 13.0372 53.8742 13.114 53.917 13.1767L54.1647 13.0073L54.4123 12.838C54.3572 12.7574 54.2879 12.6659 54.2055 12.5662L53.9742 12.7573ZM54.1647 13.0073L54.3497 13.2434C54.4787 13.1424 54.6031 13.0369 54.7238 12.932L54.527 12.7056L54.3302 12.4791C54.2127 12.5812 54.097 12.6792 53.9796 12.7712L54.1647 13.0073ZM54.527 12.7056L54.3306 12.4788C54.2143 12.5795 54.0978 12.6766 53.9796 12.7693L54.1647 13.0054L54.3498 13.2415C54.4774 13.1414 54.6016 13.0378 54.7234 12.9323L54.527 12.7056ZM57.526 12.9595L57.4964 13.258C57.551 13.2634 57.6065 13.2663 57.6625 13.2663L57.6627 12.9663L57.6629 12.6663C57.6269 12.6663 57.591 12.6645 57.5556 12.6609L57.526 12.9595ZM57.6627 12.9663L57.6629 12.6663C57.592 12.6663 57.5218 12.6589 57.4525 12.6449L57.3932 12.939L57.3338 13.233C57.4401 13.2545 57.55 13.2662 57.6625 13.2663L57.6627 12.9663ZM57.3932 12.939L57.3338 13.233C57.3848 13.2433 57.4394 13.2523 57.4963 13.258L57.526 12.9595L57.5557 12.6609C57.5233 12.6577 57.489 12.6523 57.4526 12.6449L57.3932 12.939ZM13.6611 0.397949L13.5796 0.686666L15.0083 1.08999L15.0898 0.80127L15.1713 0.512553L13.7426 0.109233L13.6611 0.397949ZM15.0898 0.80127L15.0068 1.08954L15.122 1.12274L15.2051 0.834473L15.2881 0.5462L15.1729 0.512997L15.0898 0.80127ZM15.2051 0.834473L14.923 0.732341L14.882 0.845622L15.1641 0.947754L15.4461 1.04989L15.4872 0.936605L15.2051 0.834473ZM15.1641 0.947754L14.8822 0.84509C14.7244 1.27826 14.5474 1.70307 14.3538 2.12032L14.626 2.24658L14.8981 2.37284C15.0984 1.9412 15.282 1.50065 15.446 1.05042L15.1641 0.947754ZM14.626 2.24658V2.54658H20.252V2.24658V1.94658H14.626V2.24658ZM20.252 2.24658L19.9523 2.23172L19.9465 2.34989L20.2461 2.36475L20.5457 2.3796L20.5516 2.26144L20.252 2.24658ZM20.2461 2.36475L19.9464 2.3506L19.9201 2.90919L20.2197 2.92334L20.5194 2.93749L20.5458 2.37889L20.2461 2.36475ZM20.2197 2.92334L20.0076 3.13552L20.0086 3.1365L20.2207 2.92432L20.4328 2.71213L20.4318 2.71116L20.2197 2.92334ZM20.2207 2.92432L19.9207 2.9195C19.8851 5.13868 19.8312 6.70521 19.7605 7.62094L20.0596 7.64404L20.3587 7.66715C20.431 6.73136 20.4851 5.14858 20.5207 2.92913L20.2207 2.92432ZM20.0596 7.64404L19.7603 7.62359C19.7294 8.07597 19.6881 8.441 19.6366 8.71936L19.9316 8.77393L20.2266 8.8285C20.284 8.51838 20.3272 8.12801 20.3589 7.6645L20.0596 7.64404ZM19.9316 8.77393L19.6367 8.71931C19.5843 9.00223 19.5234 9.17849 19.4673 9.26818L19.7217 9.42725L19.976 9.58632C20.0948 9.39643 20.1714 9.12678 20.2266 8.82854L19.9316 8.77393ZM19.7217 9.42725L19.4677 9.26759C19.3707 9.42192 19.2725 9.52429 19.1778 9.58554L19.3408 9.8374L19.5038 10.0893C19.693 9.96681 19.8478 9.79037 19.9757 9.5869L19.7217 9.42725ZM19.3408 9.8374L19.1781 9.58537C19.081 9.64806 18.9563 9.6937 18.7989 9.71754L18.8438 10.0142L18.8886 10.3108C19.1108 10.2772 19.3204 10.2077 19.5036 10.0894L19.3408 9.8374ZM18.8438 10.0142L18.6317 10.2264L18.6327 10.2274L18.8447 10.0151L19.0568 9.80291L19.0558 9.80193L18.8438 10.0142ZM18.8447 10.0151L18.7952 9.71925C18.5493 9.76039 18.1561 9.76957 17.6064 9.74284L17.5918 10.0425L17.5772 10.3421C18.1341 10.3692 18.5813 10.3634 18.8942 10.311L18.8447 10.0151ZM17.5918 10.0425L17.6039 9.74273L17.5072 9.73882L17.4951 10.0386L17.483 10.3383L17.5797 10.3422L17.5918 10.0425ZM17.4951 10.0386L17.7939 10.0117L17.7851 9.91403L17.4863 9.94092L17.1875 9.96781L17.1963 10.0655L17.4951 10.0386ZM17.4863 9.94092L17.7851 9.91378C17.7659 9.70202 17.7185 9.47342 17.6443 9.23104L17.3574 9.31885L17.0706 9.40666C17.1351 9.61744 17.1727 9.80496 17.1876 9.96806L17.4863 9.94092ZM17.3574 9.31885L17.6485 9.24606L17.6475 9.24215L17.3564 9.31494L17.0654 9.38773L17.0664 9.39164L17.3574 9.31885ZM17.3564 9.31494L17.6469 9.23999C17.6191 9.13201 17.587 9.03319 17.5532 8.94353L17.2725 9.04932L16.9917 9.1551C17.0184 9.22591 17.0438 9.30414 17.066 9.3899L17.3564 9.31494ZM17.2725 9.04932V8.74932H14.0625V9.04932V9.34932H17.2725V9.04932ZM14.0625 9.04932H13.7625V10.6421H14.0625H14.3625V9.04932H14.0625ZM14.0625 10.6421H13.7625C13.7625 10.9162 13.7936 11.148 13.8739 11.3127L14.1436 11.1812L14.4132 11.0496C14.3944 11.011 14.3625 10.8919 14.3625 10.6421H14.0625ZM14.1436 11.1812L13.8986 11.3543L13.9386 11.411L14.1836 11.2378L14.4286 11.0646L14.3885 11.008L14.1436 11.1812ZM14.1836 11.2378L13.9604 11.4383C14.0597 11.5488 14.194 11.617 14.3441 11.6567L14.4209 11.3667L14.4977 11.0767C14.4608 11.0669 14.4376 11.0567 14.4239 11.0491C14.4171 11.0454 14.4128 11.0424 14.4103 11.0404C14.4078 11.0385 14.4068 11.0374 14.4068 11.0373L14.1836 11.2378ZM14.4209 11.3667V11.0667H14.4189V11.3667V11.6667H14.4209V11.3667ZM14.4189 11.3667L14.3459 11.6577C14.548 11.7084 14.8486 11.7302 15.2334 11.7302L15.2334 11.4302L15.2334 11.1302C14.856 11.1302 14.6181 11.1074 14.492 11.0757L14.4189 11.3667ZM15.2334 11.4302V11.7302H18.4922V11.4302V11.1302H15.2334V11.4302ZM18.4922 11.4302V11.7302C18.8025 11.7302 19.0674 11.6914 19.254 11.5859L19.1064 11.3247L18.9589 11.0635C18.9116 11.0902 18.7764 11.1302 18.4922 11.1302V11.4302ZM19.1064 11.3247L19.3186 11.5368L19.3206 11.5348L19.1084 11.3228L18.8962 11.1107L18.8943 11.1126L19.1064 11.3247ZM19.1084 11.3228L19.2495 11.5875C19.4577 11.4765 19.59 11.2794 19.6621 11.0315L19.374 10.9478L19.0859 10.864C19.0449 11.0051 18.9936 11.044 18.9673 11.058L19.1084 11.3228ZM19.374 10.9478L19.6682 11.0066L19.6692 11.0017L19.375 10.9429L19.0808 10.884L19.0799 10.8889L19.374 10.9478ZM19.375 10.9429L19.6598 11.0372C19.7381 10.8009 19.797 10.4379 19.8417 9.96212L19.543 9.93408L19.2443 9.90605C19.2002 10.3755 19.1458 10.6809 19.0902 10.8485L19.375 10.9429ZM19.543 9.93408L19.8416 9.96268L19.8592 9.77908L19.5605 9.75049L19.2619 9.72189L19.2443 9.90549L19.543 9.93408ZM19.5605 9.75049L19.3978 10.0025L19.5521 10.1021L19.7148 9.8501L19.8776 9.59806L19.7233 9.49845L19.5605 9.75049ZM19.7148 9.8501L19.5513 10.1016C19.719 10.2107 19.9383 10.3116 20.2043 10.404L20.3027 10.1206L20.4011 9.8372C20.1624 9.7543 19.9918 9.67235 19.8784 9.59861L19.7148 9.8501ZM20.3027 10.1206L20.2074 10.4051C20.4799 10.4964 20.7265 10.5627 20.9434 10.6007L20.9951 10.3052L21.0469 10.0097C20.8684 9.97843 20.6521 9.92128 20.398 9.83615L20.3027 10.1206ZM20.9951 10.3052L20.9458 10.6011L21.0513 10.6187L21.1006 10.3228L21.1499 10.0268L21.0444 10.0093L20.9951 10.3052ZM21.1006 10.3228L20.8031 10.2842L20.7894 10.3897L21.0869 10.4282L21.3844 10.4668L21.3981 10.3613L21.1006 10.3228ZM21.0869 10.4282L20.7893 10.3907C20.7105 11.0158 20.5923 11.4748 20.4456 11.7794L20.7158 11.9097L20.9861 12.0399C21.1739 11.65 21.3025 11.1168 21.3846 10.4658L21.0869 10.4282ZM20.7158 11.9097L20.5035 12.1216L20.5045 12.1226L20.7168 11.9106L20.9291 11.6987L20.9282 11.6977L20.7158 11.9097ZM20.7168 11.9106L20.4439 11.7859C20.3108 12.0773 20.1123 12.2737 19.8477 12.3882L19.9668 12.6636L20.0859 12.9389C20.4968 12.7611 20.7995 12.4514 20.9896 12.0354L20.7168 11.9106ZM19.9668 12.6636L19.8416 12.3909C19.5654 12.5178 19.1564 12.5901 18.5996 12.5901L18.5996 12.8901L18.5996 13.1901C19.195 13.1901 19.703 13.1148 20.092 12.9362L19.9668 12.6636ZM18.5996 12.8901V12.5901H15.2061V12.8901V13.1901H18.5996V12.8901ZM15.2061 12.8901L15.2061 12.5901C14.5118 12.5901 13.998 12.5266 13.6527 12.4113L13.5576 12.6958L13.4626 12.9803C13.8986 13.126 14.4881 13.1901 15.206 13.1901L15.2061 12.8901ZM13.5576 12.6958L13.6487 12.41C13.3251 12.3068 13.1099 12.127 12.9844 11.8747L12.7158 12.0083L12.4472 12.1419C12.655 12.5596 13.011 12.8364 13.4665 12.9816L13.5576 12.6958ZM12.7158 12.0083L12.9831 11.8721C12.8527 11.6161 12.7785 11.2171 12.7785 10.6567L12.4785 10.6567L12.1785 10.6568C12.1786 11.2516 12.2542 11.7632 12.4485 12.1445L12.7158 12.0083ZM12.4785 10.6567H12.7785V5.68018H12.4785H12.1785V10.6567H12.4785ZM12.4785 5.68018L12.2489 5.48706C12.1087 5.65381 11.9664 5.81275 11.8237 5.96256L12.041 6.16943L12.2583 6.3763C12.4096 6.21735 12.5601 6.04923 12.7081 5.87329L12.4785 5.68018ZM12.041 6.16943L11.8238 5.96254L11.7457 6.04457L11.9629 6.25146L12.1801 6.45836L12.2583 6.37633L12.041 6.16943ZM11.9629 6.25146L12.1763 6.04062L12.0962 5.95957L11.8828 6.17041L11.6694 6.38125L11.7495 6.46231L11.9629 6.25146ZM11.8828 6.17041L12.0955 5.95882C11.9497 5.81226 11.7598 5.63416 11.5265 5.4267L11.3271 5.65088L11.1278 5.87506C11.3553 6.07733 11.5356 6.24675 11.6701 6.382L11.8828 6.17041ZM11.3271 5.65088L11.5265 5.42669C11.291 5.21726 11.0902 5.05943 10.9282 4.95408L10.7646 5.20557L10.6011 5.45705C10.7281 5.53967 10.9039 5.67599 11.1278 5.87507L11.3271 5.65088ZM10.7646 5.20557L10.9287 4.95437L10.8105 4.87722L10.6465 5.12842L10.4825 5.37962L10.6006 5.45677L10.7646 5.20557ZM10.6465 5.12842L10.8534 5.34561L10.9569 5.24698L10.75 5.02979L10.5431 4.81259L10.4395 4.91123L10.6465 5.12842ZM10.75 5.02979L10.9559 5.248C11.5489 4.68855 12.098 3.99364 12.6035 3.16787L12.3477 3.01123L12.0918 2.85459C11.6086 3.64393 11.0916 4.29507 10.5441 4.81157L10.75 5.02979ZM12.3477 3.01123L12.6035 3.16785C13.1094 2.34133 13.5112 1.47331 13.8094 0.564771L13.5244 0.471191L13.2394 0.377612C12.9557 1.24163 12.5736 2.06738 12.0918 2.85462L12.3477 3.01123ZM13.5244 0.471191L13.8087 0.566878L13.8429 0.465316L13.5586 0.369629L13.2743 0.273942L13.2401 0.375504L13.5244 0.471191ZM13.5586 0.369629L13.4787 0.658802L13.5813 0.687123L13.6611 0.397949L13.741 0.108776L13.6385 0.0804554L13.5586 0.369629ZM19.0029 12.7642L19.0331 13.0626L19.3036 13.0353L19.2734 12.7368L19.2433 12.4383L18.9728 12.4657L19.0029 12.7642ZM19.2734 12.7368L19.3142 13.034C19.3351 13.0312 19.3539 13.0273 19.3631 13.0253C19.3689 13.0241 19.3717 13.0236 19.3746 13.023C19.3771 13.0225 19.3776 13.0224 19.3771 13.0225L19.3311 12.7261L19.285 12.4296C19.2665 12.4325 19.2485 12.4363 19.2417 12.4378C19.2318 12.4398 19.2312 12.4398 19.2327 12.4396L19.2734 12.7368ZM19.3311 12.7261L19.2853 12.4296C19.188 12.4446 19.0874 12.4574 18.9817 12.4649L19.0029 12.7642L19.0242 13.0634C19.1511 13.0544 19.2689 13.0392 19.3768 13.0226L19.3311 12.7261ZM44.528 2.98682V3.28682H48.0944V2.98682V2.68682H44.528V2.98682ZM48.0944 2.98682H47.7944V4.48584H48.0944H48.3944V2.98682H48.0944ZM48.0944 4.48584V4.18584H44.528V4.48584V4.78584H48.0944V4.48584ZM44.528 4.48584H44.228V6.93311H44.528H44.828V4.48584H44.528ZM44.528 6.93311V7.23311H47.6803V6.93311V6.63311H44.528V6.93311ZM47.6803 6.93311H47.3803V8.41943H47.6803H47.9803V6.93311H47.6803ZM47.6803 8.41943V8.11943H44.528V8.41943V8.71943H47.6803V8.41943ZM44.528 8.41943H44.228V11.2563H44.528H44.828V8.41943H44.528ZM44.528 11.2563V11.5563H48.6559V11.2563V10.9563H44.528V11.2563ZM48.6559 11.2563H48.3559V12.7554H48.6559H48.9559V11.2563H48.6559ZM48.6559 12.7554V12.4554H38.7623V12.7554V13.0554H48.6559V12.7554ZM38.7623 12.7554H39.0623V11.2563H38.7623H38.4623V12.7554H38.7623ZM38.7623 11.2563V11.5563H42.8629V11.2563V10.9563H38.7623V11.2563ZM42.8629 11.2563H43.1629V8.41943H42.8629H42.5629V11.2563H42.8629ZM42.8629 8.41943V8.11943H40.0045V8.41943V8.71943H42.8629V8.41943ZM40.0045 8.41943H40.3045V6.93311H40.0045H39.7045V8.41943H40.0045ZM40.0045 6.93311V7.23311H42.8629V6.93311V6.63311H40.0045V6.93311ZM42.8629 6.93311H43.1629V4.48584H42.8629H42.5629V6.93311H42.8629ZM42.8629 4.48584V4.18584H40.9742V4.48584V4.78584H42.8629V4.48584ZM40.9742 4.48584L40.6964 4.37281C40.3774 5.15692 40.0436 5.82141 39.6904 6.36544L39.942 6.52881L40.1936 6.69218C40.5732 6.10754 40.9235 5.40686 41.2521 4.59887L40.9742 4.48584ZM39.942 6.52881L39.6906 6.36515L39.6232 6.46866L39.8746 6.63232L40.1261 6.79599L40.1934 6.69247L39.942 6.52881ZM39.8746 6.63232L40.0629 6.39876L39.9672 6.32161L39.7789 6.55518L39.5907 6.78874L39.6864 6.86589L39.8746 6.63232ZM39.7789 6.55518L39.9669 6.32136C39.8244 6.20682 39.6203 6.06815 39.3606 5.90613L39.2018 6.16065L39.043 6.41516C39.2965 6.57334 39.4766 6.69707 39.591 6.78899L39.7789 6.55518ZM39.2018 6.16065L39.4139 5.94846L39.4119 5.94651L39.1998 6.15869L38.9877 6.37087L38.9897 6.37283L39.2018 6.16065ZM39.1998 6.15869L39.3648 5.90814C39.1034 5.73599 38.878 5.60183 38.691 5.50784L38.5563 5.77588L38.4215 6.04392C38.5799 6.12351 38.7839 6.24399 39.0348 6.40924L39.1998 6.15869ZM38.5563 5.77588L38.6913 5.508L38.5751 5.44941L38.4401 5.71729L38.305 5.98516L38.4212 6.04375L38.5563 5.77588ZM38.4401 5.71729L38.684 5.89187L38.7602 5.78542L38.5162 5.61084L38.2723 5.43626L38.1961 5.5427L38.4401 5.71729ZM38.5162 5.61084L38.7603 5.78533C39.1816 5.1961 39.5581 4.45988 39.8914 3.58155L39.611 3.4751L39.3305 3.36864C39.01 4.21311 38.6556 4.90009 38.2722 5.43635L38.5162 5.61084ZM39.611 3.4751L39.8914 3.58153C40.2248 2.70318 40.486 1.77916 40.6749 0.811899L40.3805 0.754395L40.0861 0.69689C39.9033 1.63249 39.6511 2.52365 39.3305 3.36866L39.611 3.4751ZM40.3805 0.754395L40.6751 0.811244L40.6965 0.699916L40.402 0.643066L40.1074 0.586217L40.0859 0.697545L40.3805 0.754395ZM40.402 0.643066L40.3421 0.937039L40.4525 0.9595L40.5123 0.665527L40.5722 0.371555L40.4618 0.349094L40.402 0.643066ZM40.5123 0.665527L40.4522 0.959446L41.8946 1.25437L41.9547 0.960449L42.0148 0.66653L40.5724 0.371608L40.5123 0.665527ZM41.9547 0.960449L41.8924 1.2539L42.0027 1.27734L42.0651 0.983887L42.1274 0.690432L42.017 0.666995L41.9547 0.960449ZM42.0651 0.983887L41.7715 0.922077L41.7481 1.03341L42.0416 1.09521L42.3352 1.15702L42.3586 1.0457L42.0651 0.983887ZM42.0416 1.09521L41.7488 1.02992C41.607 1.66593 41.4341 2.28719 41.2376 2.89449L41.5231 2.98682L41.8085 3.07915C42.0101 2.45596 42.1881 1.81661 42.3344 1.16051L42.0416 1.09521ZM41.5231 2.98682V3.28682H42.8629V2.98682V2.68682H41.5231V2.98682ZM42.8629 2.98682H43.1629V0.462402H42.8629H42.5629V2.98682H42.8629ZM42.8629 0.462402V0.762402H44.528V0.462402V0.162402H42.8629V0.462402ZM44.528 0.462402H44.228V2.98682H44.528H44.828V0.462402H44.528ZM9.01758 8.29834V7.99834H7.07715V8.29834V8.59834H9.01758V8.29834ZM7.07715 8.29834L7.01221 8.59123L8.31592 8.88029L8.38086 8.5874L8.4458 8.29452L7.14209 8.00545L7.07715 8.29834ZM8.38086 8.5874L8.31602 8.88031L8.44395 8.90863L8.50879 8.61572L8.57363 8.32281L8.4457 8.29449L8.38086 8.5874ZM8.50879 8.61572L8.22873 8.50818L8.18185 8.63025L8.46192 8.73779L8.74198 8.84534L8.78885 8.72327L8.50879 8.61572ZM8.46192 8.73779L8.18218 8.62939C7.78845 9.64541 7.4386 10.4845 7.13877 11.1474L7.41211 11.271L7.68545 11.3946C7.991 10.7191 8.34512 9.8694 8.74164 8.8462L8.46192 8.73779ZM7.41211 11.271V11.571H10.2051V11.271V10.971H7.41211V11.271ZM10.2051 11.271H9.90508V12.7163H10.2051H10.5051V11.271H10.2051ZM10.2051 12.7163V12.4163H0.299805V12.7163V13.0163H10.2051V12.7163ZM0.299805 12.7163H0.599805V11.271H0.299805H-0.000195324V12.7163H0.299805ZM0.299805 11.271V11.571H2.72363V11.271V10.971H0.299805V11.271ZM2.72363 11.271L3.02157 11.2359C2.98265 10.9058 2.90823 10.5005 2.79817 10.0238L2.50586 10.0913L2.21355 10.1588C2.32064 10.6226 2.39019 11.005 2.4257 11.3061L2.72363 11.271ZM2.50586 10.0913L2.79816 10.0238C2.68132 9.51792 2.5502 9.04653 2.40585 8.61116L2.12109 8.70557L1.83634 8.79998C1.97419 9.21576 2.10043 9.66904 2.21356 10.1588L2.50586 10.0913ZM2.12109 8.70557L2.40642 8.6129L2.36931 8.49864L2.08398 8.59131L1.79866 8.68398L1.83577 8.79824L2.12109 8.70557ZM2.08398 8.59131L2.15732 8.88221L2.27353 8.85291L2.2002 8.56201L2.12686 8.27111L2.01065 8.30041L2.08398 8.59131ZM2.2002 8.56201L2.27572 8.85235L3.28939 8.58868L3.21387 8.29834L3.13835 8.008L2.12467 8.27167L2.2002 8.56201ZM3.21387 8.29834V7.99834H1.43457V8.29834V8.59834H3.21387V8.29834ZM1.43457 8.29834H1.73457V3.5376H1.43457H1.13457V8.29834H1.43457ZM1.43457 3.5376V3.8376H9.01758V3.5376V3.2376H1.43457V3.5376ZM9.01758 3.5376H8.71758V8.29834H9.01758H9.31758V3.5376H9.01758ZM49.2487 12.2944L49.5207 12.4209L49.6496 12.1435L49.3776 12.0171L49.1055 11.8906L48.9766 12.168L49.2487 12.2944ZM49.3776 12.0171L49.653 12.1359C49.6655 12.107 49.6939 12.0332 49.6971 12.0256L49.4196 11.9116L49.1421 11.7976C49.1164 11.86 49.1194 11.8581 49.1021 11.8982L49.3776 12.0171ZM49.4196 11.9116L49.1421 11.7976C49.0902 11.9239 49.0365 12.0458 48.9794 12.1622L49.2487 12.2944L49.5179 12.4267C49.5826 12.2951 49.6417 12.1604 49.697 12.0256L49.4196 11.9116ZM14.3926 11.4761L14.3196 11.7671C14.3779 11.7817 14.4397 11.7923 14.5004 11.8012L14.5439 11.5044L14.5875 11.2076C14.5348 11.1998 14.4955 11.1926 14.4655 11.1851L14.3926 11.4761ZM14.5439 11.5044L14.5991 11.2095L14.4478 11.1812L14.3926 11.4761L14.3374 11.771L14.4888 11.7993L14.5439 11.5044ZM5.86133 11.3823L6.14033 11.4926C6.18461 11.3806 6.23029 11.262 6.27527 11.1377L5.99316 11.0356L5.71106 10.9336C5.66875 11.0505 5.62534 11.1632 5.58233 11.2721L5.86133 11.3823ZM5.99316 11.0356L6.27651 11.1342L6.28433 11.1117L6.00098 11.0132L5.71763 10.9146L5.70982 10.9371L5.99316 11.0356ZM6.00098 11.0132L5.71901 10.9107C5.67318 11.0369 5.62746 11.1578 5.58232 11.2721L5.86133 11.3823L6.14033 11.4926C6.18775 11.3726 6.23544 11.2464 6.28295 11.1156L6.00098 11.0132ZM3.62793 8.29834L3.34681 8.4031C3.50391 8.82466 3.64447 9.27389 3.76713 9.74927L4.05762 9.67432L4.3481 9.59937C4.22061 9.10524 4.07392 8.63601 3.90904 8.19358L3.62793 8.29834ZM4.05762 9.67432L3.76698 9.74867L3.93885 10.4205L4.22949 10.3462L4.52013 10.2718L4.34826 9.59997L4.05762 9.67432ZM4.22949 10.3462L3.9371 10.4133C3.9828 10.6124 4.01759 10.7938 4.04368 10.9555L4.33984 10.9077L4.63601 10.8599C4.60782 10.6852 4.57051 10.4909 4.52189 10.2791L4.22949 10.3462ZM4.33984 10.9077L4.04401 10.9575L4.06061 11.0561L4.35645 11.0063L4.65228 10.9566L4.63568 10.8579L4.33984 10.9077ZM4.35645 11.0063L4.27403 10.7179L4.17833 10.7452L4.26074 11.0337L4.34316 11.3221L4.43886 11.2948L4.35645 11.0063ZM4.26074 11.0337L4.17978 10.7448L3.3331 10.9821L3.41406 11.271L3.49503 11.5599L4.34171 11.3226L4.26074 11.0337ZM3.41406 11.271V11.571H5.78613V11.271V10.971H3.41406V11.271ZM5.78613 11.271L6.06586 11.3794C6.1998 11.0338 6.33513 10.6413 6.46867 10.202L6.18164 10.1147L5.89461 10.0275C5.76487 10.4542 5.63434 10.8325 5.50641 11.1626L5.78613 11.271ZM6.18164 10.1147L6.46791 10.2045C6.67382 9.54751 6.84035 8.94112 6.9663 8.38954L6.67383 8.32275L6.38136 8.25597C6.25959 8.78921 6.09752 9.38006 5.89537 10.025L6.18164 10.1147ZM6.67383 8.32275L6.968 8.38159L6.97289 8.35718L6.67871 8.29834L6.38454 8.23951L6.37965 8.26392L6.67383 8.32275ZM6.67871 8.29834V7.99834H3.62793V8.29834V8.59834H6.67871V8.29834ZM59.3864 9.93115L59.0878 9.90145C59.0513 10.2686 59.0087 10.5958 58.9614 10.8824L59.2574 10.9312L59.5535 10.9799C59.6031 10.6786 59.6473 10.3385 59.6849 9.96085L59.3864 9.93115ZM59.2574 10.9312L59.5535 10.9799C59.576 10.8433 59.5989 10.6964 59.6194 10.5404L59.3219 10.5015L59.0244 10.4625C59.0052 10.6094 58.9834 10.7491 58.9614 10.8824L59.2574 10.9312ZM59.3219 10.5015L59.6199 10.5357L59.6854 9.96638L59.3873 9.93213L59.0893 9.89788L59.0239 10.4672L59.3219 10.5015ZM59.3873 9.93213L59.5994 9.7199L59.5984 9.71892L59.3864 9.93115L59.1743 10.1434L59.1753 10.1444L59.3873 9.93213ZM19.6543 9.9458L19.4908 10.1973C19.5404 10.2295 19.5928 10.2579 19.636 10.2812L19.7783 10.0171L19.9207 9.75301C19.8751 9.72843 19.8437 9.71108 19.8178 9.69426L19.6543 9.9458ZM19.7783 10.0171L19.9218 9.75362C19.8821 9.732 19.8476 9.71169 19.8179 9.69236L19.6543 9.94385L19.4907 10.1953C19.5368 10.2253 19.5853 10.2536 19.6349 10.2806L19.7783 10.0171ZM19.6543 9.94385H19.3543V9.9458H19.6543H19.9543V9.94385H19.6543ZM51.6783 6.94189L51.3784 6.93802C51.3662 7.88277 51.3035 8.80916 51.1921 9.71689L51.4899 9.75342L51.7876 9.78995C51.9017 8.86022 51.9658 7.91202 51.9783 6.94577L51.6783 6.94189ZM51.4899 9.75342L51.4406 10.0493L51.4464 10.0503L51.4957 9.75439L51.545 9.45847L51.5392 9.4575L51.4899 9.75342ZM51.4957 9.75439L51.4531 10.0514C51.7726 10.0972 52.0753 10.1198 52.361 10.1198L52.361 9.81982L52.361 9.51982C52.1068 9.51982 51.8327 9.49968 51.5383 9.45744L51.4957 9.75439ZM52.361 9.81982L52.361 10.1198C52.4518 10.1198 52.5307 10.1088 52.5972 10.0859L52.4996 9.80225L52.4021 9.51855C52.4097 9.51594 52.4109 9.51641 52.4036 9.51745C52.3965 9.51846 52.3827 9.51982 52.361 9.51982L52.361 9.81982ZM52.4996 9.80225L52.6392 10.0678C52.7251 10.0227 52.7943 9.95241 52.8453 9.8628L52.5846 9.71436L52.3239 9.56591C52.3226 9.56814 52.3245 9.56424 52.3312 9.55758C52.3381 9.55066 52.3478 9.54312 52.3601 9.53669L52.4996 9.80225ZM52.5846 9.71436L52.8526 9.8492C52.898 9.75901 52.9268 9.61768 52.9485 9.45256L52.651 9.41357L52.3535 9.37459C52.3435 9.45147 52.3334 9.50684 52.3247 9.54431C52.315 9.58675 52.3102 9.59226 52.3166 9.57951L52.5846 9.71436ZM52.651 9.41357L52.9485 9.45248C52.9715 9.27597 52.9909 9.04391 53.0044 8.75883L52.7047 8.74463L52.405 8.73043C52.392 9.00564 52.3738 9.22007 52.3535 9.37467L52.651 9.41357ZM52.7047 8.74463L53.0044 8.7586C53.0234 8.35149 53.0348 7.74554 53.0447 6.94563L52.7448 6.94189L52.4448 6.93816C52.4348 7.73929 52.4235 8.33532 52.405 8.73066L52.7047 8.74463ZM52.7448 6.94189V6.64189H51.6783V6.94189V7.24189H52.7448V6.94189ZM13.7793 3.83936L13.5226 3.68412C13.351 3.9678 13.1766 4.23806 13.0009 4.49357L13.248 4.66357L13.4952 4.83358C13.6778 4.56809 13.8586 4.28796 14.036 3.99459L13.7793 3.83936ZM13.248 4.66357V4.96357H17.2813V4.66357V4.36357H13.248V4.66357ZM17.2813 4.66357H16.9813V8.58936H17.2813H17.5813V4.66357H17.2813ZM17.2813 8.58936L17.2462 8.8873C17.592 8.92802 17.8744 8.9433 18.083 8.92424L18.0557 8.62549L18.0284 8.32673C17.884 8.33993 17.652 8.33094 17.3163 8.29142L17.2813 8.58936ZM18.0557 8.62549L18.0806 8.92445L18.0923 8.92347L18.0674 8.62451L18.0425 8.32555L18.0307 8.32653L18.0557 8.62549ZM18.0674 8.62451L18.0425 8.92347L18.0542 8.92445L18.0791 8.62549L18.104 8.32653L18.0923 8.32555L18.0674 8.62451ZM18.0791 8.62549L18.0419 8.92317C18.1392 8.93533 18.244 8.92641 18.3364 8.87079L18.1816 8.61377L18.0269 8.35675C18.0867 8.32077 18.1304 8.32956 18.1163 8.32781L18.0791 8.62549ZM18.1816 8.61377L18.356 8.85789L18.3628 8.85301L18.1885 8.60889L18.0141 8.36476L18.0073 8.36965L18.1816 8.61377ZM18.1885 8.60889L18.3692 8.84835L18.421 8.80928L18.2402 8.56983L18.0595 8.33037L18.0078 8.36943L18.1885 8.60889ZM18.2402 8.56983L18.4532 8.78113C18.4918 8.74227 18.5245 8.69761 18.5518 8.65704L18.3027 8.48975L18.0537 8.32245C18.0449 8.33561 18.0381 8.34494 18.0331 8.35138C18.028 8.35797 18.0261 8.35972 18.0273 8.35852L18.2402 8.56983ZM18.3027 8.48975L18.5726 8.62082C18.6295 8.5037 18.6704 8.30808 18.7028 8.05862L18.4053 8.02002L18.1078 7.98142C18.0923 8.10096 18.0763 8.19181 18.0615 8.25775C18.0541 8.29064 18.0474 8.31552 18.0418 8.33356C18.0359 8.35244 18.0325 8.3595 18.0329 8.35867L18.3027 8.48975ZM18.4053 8.02002L18.7028 8.05859C18.737 7.79463 18.7655 7.44574 18.7879 7.01406L18.4883 6.99854L18.1887 6.98301C18.1667 7.40732 18.1392 7.73911 18.1078 7.98145L18.4053 8.02002ZM18.4883 6.99854L18.7877 7.01696C18.8314 6.30714 18.8679 5.20401 18.8995 3.71291L18.5996 3.70654L18.2997 3.70018C18.268 5.19056 18.2317 6.28329 18.1888 6.98011L18.4883 6.99854ZM18.5996 3.70654V3.40654H13.8574V3.70654V4.00654H18.5996V3.70654ZM13.8574 3.70654L13.5993 3.55371C13.5686 3.60544 13.5491 3.64024 13.5225 3.68419L13.7793 3.83936L14.0361 3.99452C14.0626 3.95065 14.094 3.89588 14.1156 3.85938L13.8574 3.70654ZM26.8889 7.66196V7.96196H29.055V7.66196V7.36196H26.8889V7.66196ZM29.055 7.66196L29.3426 7.57652L28.2477 3.8913L27.9601 3.97674L27.6725 4.06218L28.7674 7.7474L29.055 7.66196ZM27.9601 3.97674L27.672 3.893L26.6008 7.57822L26.8889 7.66196L27.1769 7.7457L28.2482 4.06048L27.9601 3.97674ZM14.0625 7.65772V7.95772H15.71V7.65772V7.35772H14.0625V7.65772ZM15.71 7.65772H16.01V6.05518H15.71H15.41V7.65772H15.71ZM15.71 6.05518V5.75518H14.0625V6.05518V6.35518H15.71V6.05518ZM14.0625 6.05518H13.7625V7.65772H14.0625H14.3625V6.05518H14.0625ZM3.09961 6.85303V7.15303H7.27148V6.85303V6.55303H3.09961V6.85303ZM7.27148 6.85303H7.57148V4.99561H7.27148H6.97148V6.85303H7.27148ZM7.27148 4.99561V4.69561H3.09961V4.99561V5.29561H7.27148V4.99561ZM3.09961 4.99561H2.79961V6.85303H3.09961H3.39961V4.99561H3.09961ZM55.899 2.66553L55.5992 2.67587L55.6012 2.73251L55.901 2.72217L56.2008 2.71182L56.1989 2.65518L55.899 2.66553ZM55.901 2.72217L56.2009 2.71411C56.192 2.3821 56.1861 2.04681 56.1834 1.70907L55.8834 1.71143L55.5834 1.71378C55.5861 2.05539 55.5921 2.39448 55.6011 2.73023L55.901 2.72217ZM55.8834 1.71143L55.5834 1.71349C55.5857 2.03593 55.591 2.35604 55.5991 2.67325L55.899 2.66553L56.1989 2.65781C56.1909 2.34427 56.1856 2.02792 56.1834 1.70936L55.8834 1.71143ZM57.6315 2.72217L57.8592 2.52683L57.7117 2.35495L57.484 2.55029L57.2563 2.74564L57.4038 2.91751L57.6315 2.72217ZM57.484 2.55029L57.7058 2.34833C57.6889 2.32976 57.6721 2.31285 57.6593 2.30002C57.6452 2.28583 57.6358 2.27649 57.6265 2.2667L57.4088 2.47314L57.1911 2.67959C57.2071 2.69639 57.2234 2.71263 57.2347 2.72387C57.2472 2.73647 57.2554 2.74483 57.2622 2.75225L57.484 2.55029ZM57.4088 2.47314L57.1912 2.67961C57.2711 2.76383 57.3405 2.84031 57.3994 2.91224L57.6315 2.72217L57.8636 2.5321C57.7914 2.44394 57.7107 2.35549 57.6265 2.26668L57.4088 2.47314ZM56.0084 2.61084V2.91084H57.3864V2.61084V2.31084H56.0084V2.61084ZM57.3864 2.61084L57.6073 2.40789C57.4865 2.27636 57.3469 2.1381 57.1902 1.99374L56.9869 2.21436L56.7836 2.43497C56.9309 2.57067 57.0582 2.69708 57.1654 2.81379L57.3864 2.61084ZM56.9869 2.21436L57.1902 1.99373C56.8665 1.69546 56.5509 1.42706 56.243 1.19038L56.0602 1.42822L55.8773 1.66606C56.1688 1.89011 56.4708 2.14666 56.7837 2.43498L56.9869 2.21436ZM56.0602 1.42822L56.2467 1.19329L56.1803 1.14055L55.9938 1.37549L55.8072 1.61042L55.8736 1.66316L56.0602 1.42822ZM55.9938 1.37549L55.6938 1.37563C55.694 1.7934 55.6984 2.20828 55.7085 2.61824L56.0084 2.61084L56.3083 2.60344C56.2984 2.19909 56.294 1.78912 56.2938 1.37535L55.9938 1.37549ZM9.89844 2.53857V2.23857H0.552734V2.53857V2.83857H9.89844V2.53857ZM0.552734 2.53857H0.852734V1.10693H0.552734H0.252734V2.53857H0.552734ZM0.552734 1.10693V1.40693H9.89844V1.10693V0.806934H0.552734V1.10693ZM9.89844 1.10693H9.59844V2.53857H9.89844H10.1984V1.10693H9.89844Z" fill="black" fill-opacity="0.2" mask="url(#path-1-outside-1_266_2481)"/>
+</svg></div>
+</body>
+</html>
